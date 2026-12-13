@@ -1,0 +1,35 @@
+{
+  "$comentario": "Solo tokens: ningún color ni medida escrito a mano. Los valores viven en src/tokens/tokens.css (generado). Para una excepción: /* stylelint-disable-next-line <regla> -- motivo */",
+  "reportDescriptionlessDisables": true,
+  "reportNeedlessDisables": true,
+  "ignoreFiles": ["src/tokens/tokens.css", "node_modules/**", "dist/**", "storybook-static/**"],
+  "rules": {
+    "color-no-hex": [
+      true,
+      { "message": "Color hex escrito a mano: usa un token de color, var(--color-…)" }
+    ],
+    "color-named": [
+      "never",
+      { "message": "Color con nombre escrito a mano: usa un token de color, var(--color-…)" }
+    ],
+    "function-disallowed-list": [
+      ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color"],
+      { "message": "Función de color escrita a mano (%s): usa un token de color, var(--color-…)" }
+    ],
+    "unit-disallowed-list": [
+      ["px", "rem", "em", "pt", "pc", "cm", "mm", "in", "q", "ch", "ex", "cap", "ic", "lh", "rlh"],
+      { "message": "Medida escrita a mano (%s): usa un token, var(--espacio-…), var(--radio-…), var(--borde-…), var(--tipo-…)…" }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/componentes/**/*.css", ".agents/skills/crear-componente-storybook/plantillas/**/*.css"],
+      "rules": {
+        "declaration-property-value-disallowed-list": [
+          { "opacity": ["/.*/"] },
+          { "message": "Opacidad en una componente: el estado Deshabilitado usa colores propios, nunca opacidad" }
+        ]
+      }
+    }
+  ]
+}

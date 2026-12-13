@@ -7,7 +7,7 @@
 // - Las historias hacen fallar los tests con cualquier violación de axe (a11y.test 'error')
 //   y tienen una historia en modo oscuro.
 // - La documentación pinta el contrato (<Accesibilidad />).
-// - El CSS solo usa tokens: ni colores ni medidas escritos a mano.
+// - El CSS solo usa tokens: ni colores ni medidas escritos a mano (scripts/verificar-tokens.mjs).
 //
 // Uso: node scripts/verificar-accesibilidad.mjs [carpeta de componentes o de una componente]…
 // Sin argumentos revisa src/componentes. Sale con 1 si algo falla.
@@ -15,6 +15,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { comprobarTokens } from './verificar-tokens.mjs';
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
 const POR_DEFECTO = path.join(RAIZ, 'src', 'componentes');
@@ -58,28 +59,6 @@ function bloqueHistoria(fuente, nombre) {
   const resto = fuente.slice(m.index + m[0].length);
   const siguiente = resto.search(/^export /m);
   return siguiente === -1 ? resto : resto.slice(0, siguiente);
-}
-
-/** Valores escritos a mano en CSS: colores y medidas que no salen de un token. */
-function valoresEnCrudo(css) {
-  const sinComentarios = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  const hallazgos = [];
-  sinComentarios.split('\n').forEach((linea, i) => {
-    const decl = linea.includes(':') ? linea.slice(linea.indexOf(':') + 1) : '';
-    if (!decl || /^\s*[{}]?\s*$/.test(decl)) return;
-    const problemas = [
-      [/#[0-9a-f]{3,8}\b/i, 'color hex'],
-      [/\b(rgb|rgba|hsl|hsla|oklch|lab|lch)\(/i, 'función de color'],
-      [/(?<![\w-])\d*\.?\d+(px|rem|em|vh|vw|pt)\b/, 'medida en crudo'],
-      [/\bopacity\s*:/i, 'opacidad (Deshabilitado usa colores propios)'],
-    ];
-    for (const [re, que] of problemas) {
-      if (re.test(decl) || (que.startsWith('opacidad') && re.test(linea))) {
-        hallazgos.push(`línea ${i + 1}: ${que} → ${linea.trim()}`);
-      }
-    }
-  });
-  return hallazgos;
 }
 
 async function revisar(dir) {
@@ -156,7 +135,9 @@ async function revisar(dir) {
 
   // Solo tokens
   if (existsSync(archivo('.css'))) {
-    for (const h of valoresEnCrudo(readFileSync(archivo('.css'), 'utf8'))) errores.push(`${nombre}.css ${h}`);
+    for (const h of await comprobarTokens([archivo('.css')])) {
+      errores.push(`${nombre}.css línea ${h.linea}: ${h.problema}${h.sugerencia ? ` → ${h.sugerencia}` : ''}`);
+    }
   }
 
   return errores;
