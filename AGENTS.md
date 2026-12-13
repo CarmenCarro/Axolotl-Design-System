@@ -7,6 +7,10 @@
 - Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano.
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
 
+## Componentes en Figma
+
+Para crear una componente nueva en Figma, invoca `/crear-componente-figma` antes de tocar el archivo. La skill crea la página `↳ Nombre`, el componente maestro, la Ficha del componente con sus cinco apartados y la fila en el Índice de componentes, siempre con el mismo patrón. Pasarla a código es un paso posterior y sigue las reglas de Storybook de abajo.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
