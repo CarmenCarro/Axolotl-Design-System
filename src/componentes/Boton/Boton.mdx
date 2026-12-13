@@ -1,0 +1,94 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas } from '../_docs/Ficha';
+import { accesibilidad } from './Boton.accesibilidad';
+import { Boton } from './Boton';
+import * as BotonStories from './Boton.stories';
+
+<Meta of={BotonStories} name="Especificación" />
+
+<CabeceraFicha
+  nombre="Botón"
+  descripcion="Lanza una acción en la página: buscar, conocer a un ejemplar, continuar o enviar la solicitud. Si lleva a otra página sin hacer nada más, usa Enlace."
+  figma="https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1425"
+/>
+
+## Variantes
+
+Tres variantes y cuatro estados. Propiedades: Texto, Con icono (muestra un Icono antes del texto).
+
+### Principal
+
+Para la acción más importante de la pantalla. Solo una por pantalla.
+
+<Canvas of={BotonStories.Principal} />
+
+### Secundario
+
+Para acciones de apoyo.
+
+<Canvas of={BotonStories.Secundario} />
+
+### Neutro
+
+Para acciones repetidas en listas, como «Conocerle» en cada tarjeta.
+
+<Canvas of={BotonStories.Neutro} />
+
+### Con icono
+
+<Canvas of={BotonStories.ConIcono} />
+
+### Deshabilitado
+
+Deshabilitado no recibe foco y solo se usa cuando la acción no existe, nunca por validación.
+
+<Canvas of={BotonStories.Deshabilitado} />
+
+### Matriz en claro y en oscuro
+
+<Canvas of={BotonStories.MatrizVariantes} />
+
+<Canvas of={BotonStories.ModoOscuro} />
+
+## Anatomía
+
+<Anatomia
+  ejemplo={<Boton icono={<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" /></svg>}>Enviar solicitud</Boton>}
+  partes={[
+    { nombre: 'Icono', explicacion: 'Opcional y decorativo. El nombre lo da el texto.' },
+    { nombre: 'Texto', explicacion: 'Un verbo que dice qué pasa: «Enviar solicitud», «Conocerle». Estilo Botón.' },
+    { nombre: 'Contenedor', explicacion: 'Mínimo 44 px de alto (objetivo/minimo), radio/control, relleno espacio/5 a los lados.' },
+  ]}
+/>
+
+## Uso
+
+<HazNoHagas
+  haz={[
+    'Una sola acción Principal por pantalla: «Continuar» o «Enviar solicitud».',
+    'Usa Neutro para acciones repetidas en listas, como «Conocerle» en cada tarjeta.',
+    'Deja el botón Enviar siempre activo y explica los errores al pulsarlo.',
+  ]}
+  noHagas={[
+    'No pongas dos botones Principales juntos.',
+    'No deshabilites un botón para indicar que falta información: no se sabe por qué.',
+    'No uses un botón para navegar a otra página; usa Enlace.',
+  ]}
+/>
+
+## Accesibilidad
+
+<Accesibilidad contrato={accesibilidad} />
+
+## Código
+
+<Source
+  language="tsx"
+  code={`import { Boton } from './componentes';
+
+<Boton variante="principal" icono={<IconoEnviar />}>
+  Enviar solicitud
+</Boton>`}
+/>
+
+<Controls of={BotonStories.Principal} />
