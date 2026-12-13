@@ -24,6 +24,7 @@
 - [ ] `parameters.a11y.test: 'error'` en el meta.
 - [ ] `MatrizVariantes` y `ModoOscuro`.
 - [ ] Las historias de teclado empiezan sin foco y buscan por rol y nombre.
+- [ ] `Foco` llama a `expectAnilloDeFoco` y `MatrizVariantes` a `expectObjetivoMinimo`.
 
 ## Documentación
 

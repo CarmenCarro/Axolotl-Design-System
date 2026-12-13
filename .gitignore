@@ -28,3 +28,6 @@ storybook-static
 debug-storybook.log
 .vercel
 .env*
+
+# Copias temporales de scripts/puerta-accesibilidad.test.mjs
+src/componentes/_puerta-*/

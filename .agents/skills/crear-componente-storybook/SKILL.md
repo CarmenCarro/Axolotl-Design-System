@@ -91,6 +91,7 @@ Sigue [references/historias.md](references/historias.md) y la plantilla [Boton.s
 - Una por estado alcanzable con props (`Deshabilitado`, `Error`, `Seleccionado`…) y por propiedad booleana (`ConIcono`, con `name: 'Con icono'`).
 - Una por fila del contrato de teclado, con `play`, `userEvent.tab()` o `userEvent.keyboard()` y `expect`.
 - `MatrizVariantes` (todas las variantes por todos los estados que se pueden pintar) y `ModoOscuro` (`globals: { theme: 'oscuro' }`).
+- Lo que axe no mira: `Foco` llama a `expectAnilloDeFoco` y `MatrizVariantes` a `expectObjetivoMinimo` (`src/componentes/_pruebas/accesibilidad.ts`).
 
 ### 7. Página de especificación
 
@@ -115,6 +116,8 @@ npm run lint
 ```
 
 Si axe da una violación de contraste, no cambies colores: pregunta, porque el diseño está en Figma.
+
+Si has cambiado el verificador, las ayudas de `_pruebas` o esta plantilla, pasa también `npm run test:reglas` y `npm run test:puerta`: demuestran que cada regla sigue parando lo que tiene que parar.
 
 ### 10. Informar
 
