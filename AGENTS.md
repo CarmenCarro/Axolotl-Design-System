@@ -17,7 +17,9 @@ Para pasar una componente de Figma a código y a Storybook, invoca `/crear-compo
 
 - Ninguna componente está terminada sin un contrato APG aprobado y sin una historia con `play` por cada tecla del contrato.
 - Las historias de componentes llevan `parameters: { a11y: { test: 'error' } }`: una violación de axe hace fallar el test.
+- Lo que axe no mira se prueba en los `play` con `expectAnilloDeFoco` y `expectObjetivoMinimo` (`src/componentes/_pruebas/accesibilidad.ts`).
 - `npm run a11y:contratos` comprueba todo esto en `src/componentes/`.
+- Si cambias el verificador o la plantilla de la skill, pasa `npm run test:reglas` y `npm run test:puerta`.
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->

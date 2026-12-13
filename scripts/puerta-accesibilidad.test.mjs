@@ -1,0 +1,147 @@
+// Prueba de punta a punta: las reglas de accesibilidad paran de verdad una componente rota.
+//
+// Copia la plantilla del Botón de la skill crear-componente-storybook en varias carpetas
+// temporales de src/componentes (_puerta-*), mete un fallo de accesibilidad real en cada una
+// y pasa los tests de Storybook (axe + play) sobre todas a la vez. Comprueba que:
+//
+// - la copia sin cambios pasa;
+// - cada copia rota falla exactamente en la historia y por el motivo esperados.
+//
+// Tarda alrededor de un minuto, porque arranca Vitest con el navegador. Borra las copias al acabar.
+// Uso: npm run test:puerta
+
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { after, before, describe, test } from 'node:test';
+
+const RAIZ = path.resolve(import.meta.dirname, '..');
+const PLANTILLA = path.join(RAIZ, '.claude', 'skills', 'crear-componente-storybook', 'plantillas', 'Boton');
+const COMPONENTES = path.join(RAIZ, 'src', 'componentes');
+
+/** Cada caso rompe una regla y dice dónde y cómo tiene que fallar. */
+const CASOS = {
+  bien: { cambios: {} },
+  contraste: {
+    descripcion: 'texto Secundario casi del color del fondo (WCAG 1.4.3)',
+    cambios: {
+      'Boton.css': [
+        /(\.boton-ds--secundario \{[^}]*?)color: var\(--color-texto-neutra-acento\);/,
+        '$1color: var(--color-fondos-neutro-sutil);',
+      ],
+    },
+    a11y: { secundario: 'color-contrast', 'matriz-variantes': 'color-contrast', 'modo-oscuro': 'color-contrast' },
+  },
+  nombre: {
+    descripcion: 'botón sin nombre accesible (WCAG 4.1.2)',
+    cambios: {
+      'Boton.stories.tsx': [
+        "export const Principal = meta.story({ args: { variante: 'principal' } });",
+        "export const Principal = meta.story({ args: { variante: 'principal', children: '' } });",
+      ],
+    },
+    a11y: { principal: 'button-name' },
+  },
+  teclado: {
+    descripcion: 'botón fuera del orden de tabulación (WCAG 2.1.1)',
+    cambios: { 'Boton.tsx': ['<Button {...props}', '<Button {...props} excludeFromTabOrder'] },
+    play: ['foco', 'teclado-intro', 'teclado-espacio'],
+  },
+  'foco-oculto': {
+    descripcion: 'anillo de foco quitado (WCAG 2.4.7)',
+    cambios: {
+      'Boton.css': ['outline: var(--foco-ancho) solid var(--color-bordes-foco);', 'outline: none;'],
+    },
+    play: ['foco'],
+  },
+  objetivo: {
+    descripcion: 'botón más bajo que --objetivo-minimo (WCAG 2.5.8)',
+    cambios: { 'Boton.css': ['min-block-size: var(--objetivo-minimo);', 'min-block-size: var(--espacio-6);'] },
+    play: ['matriz-variantes'],
+  },
+};
+
+const carpeta = (caso) => path.join(COMPONENTES, `_puerta-${caso}`);
+
+function limpiar() {
+  for (const caso of Object.keys(CASOS)) rmSync(carpeta(caso), { recursive: true, force: true });
+}
+
+let informe;
+
+before(() => {
+  limpiar();
+  for (const [caso, { cambios }] of Object.entries(CASOS)) {
+    cpSync(PLANTILLA, carpeta(caso), { recursive: true });
+    for (const [archivo, [de, a]] of Object.entries(cambios)) {
+      const ruta = path.join(carpeta(caso), archivo);
+      const antes = readFileSync(ruta, 'utf8');
+      const despues = antes.replace(de, a);
+      assert.notEqual(despues, antes, `Caso ${caso}: el cambio en ${archivo} no ha modificado nada`);
+      writeFileSync(ruta, despues);
+    }
+  }
+
+  const r = spawnSync(
+    'npx',
+    ['storybook', 'tools', 'test', 'run', ...Object.keys(CASOS).map((c) => path.relative(RAIZ, carpeta(c))), '--json'],
+    { cwd: RAIZ, encoding: 'utf8', timeout: 10 * 60 * 1000, maxBuffer: 64 * 1024 * 1024 },
+  );
+  const inicio = r.stdout.indexOf('{');
+  assert.ok(inicio >= 0, `Storybook no ha devuelto JSON:\n${r.stdout}\n${r.stderr}`);
+  informe = JSON.parse(r.stdout.slice(inicio)).result;
+  // Hay copias rotas: la ejecución tiene que acabar en fallo.
+  assert.equal(r.status, 1, 'Con componentes rotas, los tests de Storybook tendrían que fallar');
+});
+
+after(limpiar);
+process.on('exit', limpiar);
+
+/** Estados de las historias de un caso: { historia: { play, a11y, violaciones } }. */
+function historias(caso) {
+  const prefijo = `puerta-${caso}-boton--`;
+  const res = {};
+  const de = (id) => (res[id.split('--')[1]] ??= { play: null, a11y: null, violaciones: [] });
+  for (const s of informe.componentTestStatuses) if (s.storyId.includes(prefijo)) de(s.storyId).play = s.value;
+  for (const s of informe.a11yStatuses) if (s.storyId.includes(prefijo)) de(s.storyId).a11y = s.value;
+  for (const [id, informes] of Object.entries(informe.a11yReports ?? {})) {
+    if (!id.includes(prefijo)) continue;
+    for (const i of informes) de(id).violaciones.push(...(i.violations ?? []).map((v) => v.id));
+  }
+  return res;
+}
+
+const BIEN = 'status-value:success';
+const MAL = 'status-value:error';
+
+describe('Puerta de accesibilidad en Storybook', () => {
+  test('la plantilla sin cambios pasa axe y todos los play', () => {
+    const h = historias('bien');
+    assert.ok(Object.keys(h).length >= 10, `Faltan historias: ${Object.keys(h)}`);
+    for (const [nombre, estado] of Object.entries(h)) {
+      assert.equal(estado.play, BIEN, `${nombre}: play`);
+      assert.equal(estado.a11y, BIEN, `${nombre}: axe (${estado.violaciones})`);
+    }
+  });
+
+  for (const [caso, { descripcion, a11y = {}, play = [] }] of Object.entries(CASOS)) {
+    if (caso === 'bien') continue;
+    test(`para una componente con ${descripcion}`, () => {
+      const h = historias(caso);
+      for (const [historia, regla] of Object.entries(a11y)) {
+        assert.equal(h[historia]?.a11y, MAL, `${historia}: axe tendría que fallar`);
+        assert.ok(h[historia].violaciones.includes(regla), `${historia}: falta la violación ${regla} (${h[historia].violaciones})`);
+      }
+      for (const historia of play) {
+        assert.equal(h[historia]?.play, MAL, `${historia}: el play tendría que fallar`);
+      }
+      // Lo demás sigue en verde: el fallo se detecta donde toca, no por casualidad.
+      for (const [historia, estado] of Object.entries(h)) {
+        // Si falla el play, Storybook no llega a pasar axe en esa historia.
+        if (!(historia in a11y) && !play.includes(historia)) assert.equal(estado.a11y, BIEN, `${historia}: axe no tendría que fallar (${estado.violaciones})`);
+        if (!play.includes(historia)) assert.equal(estado.play, BIEN, `${historia}: el play no tendría que fallar`);
+      }
+    });
+  }
+});

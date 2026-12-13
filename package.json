@@ -12,7 +12,9 @@
     "build-storybook": "storybook build",
     "tokens": "node scripts/build-tokens.mjs",
     "test": "vitest --project storybook run",
-    "a11y:contratos": "node scripts/verificar-accesibilidad.mjs"
+    "a11y:contratos": "node scripts/verificar-accesibilidad.mjs",
+    "test:reglas": "node --test scripts/verificar-accesibilidad.test.mjs",
+    "test:puerta": "node --test scripts/puerta-accesibilidad.test.mjs"
   },
   "dependencies": {
     "@fontsource/cabin": "^5.3.1",

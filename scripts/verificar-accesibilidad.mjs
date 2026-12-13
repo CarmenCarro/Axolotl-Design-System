@@ -6,6 +6,8 @@
 // - Cada fila de teclado apunta a una historia que existe y tiene `play`.
 // - Las historias hacen fallar los tests con cualquier violación de axe (a11y.test 'error')
 //   y tienen una historia en modo oscuro.
+// - Si es interactiva, alguna historia comprueba el anillo de foco y el objetivo mínimo
+//   (expectAnilloDeFoco y expectObjetivoMinimo de src/componentes/_pruebas), que axe no mira.
 // - La documentación pinta el contrato (<Accesibilidad />).
 // - El CSS solo usa tokens: ni colores ni medidas escritos a mano.
 //
@@ -144,6 +146,13 @@ async function revisar(dir) {
       else if (!/userEvent\.(keyboard|tab)\(/.test(bloque)) {
         errores.push(`Teclado «${fila.teclas}»: ${fila.historia} no pulsa ninguna tecla (userEvent.keyboard o userEvent.tab)`);
       }
+    }
+    // Lo que axe no comprueba: anillo de foco visible y objetivo mínimo.
+    if (interactiva && !/\bexpectAnilloDeFoco\(/.test(historias)) {
+      errores.push(`${nombre}.stories.tsx: ninguna historia comprueba el anillo de foco (expectAnilloDeFoco)`);
+    }
+    if (interactiva && !/\bexpectObjetivoMinimo\(/.test(historias)) {
+      errores.push(`${nombre}.stories.tsx: ninguna historia comprueba el objetivo mínimo (expectObjetivoMinimo)`);
     }
   }
 
