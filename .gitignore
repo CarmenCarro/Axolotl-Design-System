@@ -26,3 +26,5 @@ dist-ssr
 *storybook.log
 storybook-static
 debug-storybook.log
+.vercel
+.env*
