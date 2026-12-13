@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Pendientes, Resumen } from './componentes/Fundamentos';
+
+<Meta title="Fundamentos/Introducción" />
+
+# Fundamentos
+
+Los fundamentos son las decisiones de base de Axolotl: color, tipografía, espacio y forma. Todos los componentes se construyen con ellos, así que cambiar un fundamento cambia la librería entera de forma coherente.
+
+<Resumen />
+
+## Figma es la fuente de verdad
+
+El diseño vive en el archivo **Axolotl Design System** de Figma. Lo que está en Figma manda: el código copia sus variables y estilos con los **mismos nombres**. Si el código y Figma no coinciden, se pregunta antes de cambiar nada.
+
+## Las cuatro reglas
+
+1. **El diseño está en Figma.** Cualquier cambio de color, medida o estilo de texto empieza allí.
+2. **Mismos nombres que en Figma** en tokens, componentes y propiedades. `Color/Fondos/Neutro/Base` en Figma es `--color-fondos-neutro-base` en código: es el nombre que Figma da a cada variable para web.
+3. **Solo tokens.** Ningún componente escribe a mano un color, un tamaño o una medida. Si falta un token, se pide en Figma.
+4. **Si no coinciden, se pregunta.** Nadie "arregla" el código ni Figma por su cuenta.
+
+## Cómo están organizados los tokens
+
+Los tokens forman tres capas, igual que las colecciones de Figma:
+
+- **Paleta** (colección Primitivos): los colores en bruto, por escala y paso, como `--color-primary-700`. **Los componentes no la usan nunca**: solo la usan los roles.
+- **Roles** (colección Semanticos): colores con significado, como `--color-texto-neutra-primaria`, y las familias tipográficas. **Es lo único de color que usan los componentes.**
+- **Medidas** (colección Medidas): espacios, radios, foco, objetivo mínimo, bordes y tipo. Los componentes las usan directamente.
+
+Los nueve **estilos de texto** de Figma (Título/1, Cuerpo/Base…) se usan como clases CSS (`.titulo-1`, `.cuerpo-base`) construidas con las medidas de tipo.
+
+### Por qué los componentes no usan la paleta
+
+Un rol dice *para qué* es un color, no *qué* color es. Si el morado de marca cambia, basta con cambiar `primary/700` en Figma y todos los roles que apuntan a él se actualizan. Y si un componente usara `--color-primary-700` directamente, el modo oscuro no sabría que ese morado es "fondo de botón" y no podría adaptarlo bien.
+
+## Modos claro y oscuro
+
+La colección Primitivos tiene dos modos, **Light** y **Dark**. En oscuro las escalas se invierten (el paso 50 pasa a ser el más oscuro) y `neutral/0` pasa de blanco a negro. Los roles no cambian: siguen apuntando al mismo paso, y es el paso el que cambia de valor.
+
+En código, el modo lo decide el atributo `data-theme` (`light` o `dark`) en cualquier elemento, por ejemplo `<html data-theme="dark">`. En Storybook se cambia con el selector de tema de la barra superior. En estas páginas de documentación cada token se muestra en los dos modos a la vez.
+
+## Medidas en rem
+
+Figma mide en px y el código usa **rem**, con una base de 16 px: `espacio/5`, que son 24 px en Figma, es `1.5rem` en código. Así toda la interfaz crece si la persona aumenta el tamaño de letra del navegador. Las tablas de esta documentación enseñan los dos valores.
+
+## Cómo usar los tokens
+
+```css
+.tarjeta {
+  padding: var(--espacio-5);
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-fondos-neutro-base);
+  color: var(--color-texto-neutra-primaria);
+}
+```
+
+```tsx
+<h2 className="titulo-2">Cada uno tiene una historia distinta</h2>
+```
+
+Los archivos que cargan los fundamentos son `src/tokens/fuentes.ts` (fuentes Cabin y Roboto) y `src/tokens/tokens.css` (todos los tokens).
+
+## Cómo se sincroniza con Figma
+
+1. Las variables de Figma se copian en `src/tokens/figma.json`, que guarda los nombres, los valores de cada modo y los alias tal como están en Figma.
+2. `npm run tokens` genera `src/tokens/tokens.css` a partir de ese archivo.
+3. Esta documentación también lee `figma.json`, así que siempre enseña lo mismo que hay en el CSS.
+
+`tokens.css` no se edita nunca a mano.
+
+## Pendientes en Figma
+
+Incoherencias encontradas al leer Figma que aún hay que corregir allí:
+
+<Pendientes />

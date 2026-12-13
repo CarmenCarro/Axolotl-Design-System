@@ -1,0 +1,19 @@
+/* Estilos base de la librería. Solo usan tokens de src/tokens/tokens.css. */
+
+body {
+  margin: 0;
+  background-color: var(--color-fondos-neutro-base);
+  color: var(--color-texto-neutra-primaria);
+  font-family: var(--tipografia-cuerpo);
+  font-size: var(--tipo-tamano-base);
+  line-height: var(--tipo-interlineado-base);
+  font-weight: var(--tipo-peso-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Anillo de foco: solo con teclado y nunca se quita. */
+:focus-visible {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+}

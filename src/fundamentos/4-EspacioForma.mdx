@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Bordes, DemoFoco, EscalaEspacio, ObjetivoMinimo, Radios, TablaMedidas } from './componentes/Fundamentos';
+
+<Meta title="Fundamentos/Espacio y forma" />
+
+# Espacio y forma
+
+Los espacios salen de una escala con base de 4 px. Los radios, el foco, el ancho de borde y el objetivo mínimo son variables de la colección Medidas. En código todo va en **rem** (base 16 px).
+
+## Espacio
+
+Úsalo para márgenes, rellenos y huecos entre elementos. Los pasos pequeños (1 a 3) separan elementos relacionados; los grandes (6 a 8) separan secciones.
+
+<EscalaEspacio />
+
+<TablaMedidas grupo="Espacio" />
+
+## Radio
+
+<Radios />
+
+## Foco
+
+El anillo de foco usa el rol `Bordes/Foco` (5,5:1 sobre blanco), mide `foco/ancho` y se separa del control `foco/separacion`. **Nunca se quita.** Aparece solo al navegar con teclado (`:focus-visible`). Los estilos base de la librería ya lo aplican a todo elemento enfocable.
+
+<DemoFoco />
+
+<TablaMedidas grupo="Foco" />
+
+## Objetivo mínimo
+
+WCAG 2.2 AA pide 24 px (criterio 2.5.8). Axolotl usa **44 px** porque su público incluye personas mayores. Se aplica a todo lo que se pueda pulsar, aunque el icono mida 24 px.
+
+<ObjetivoMinimo />
+
+<TablaMedidas grupo="Objetivo mínimo" />
+
+## Borde
+
+<Bordes />

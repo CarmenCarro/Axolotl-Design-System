@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { OtrosRoles, Paleta, Roles } from './componentes/Fundamentos';
+
+<Meta title="Fundamentos/Color" />
+
+# Color
+
+Los componentes usan siempre un **rol** (colección Semanticos), nunca un color de la paleta. Cada rol apunta a un color de la paleta, que cambia entre modo claro y oscuro, y llega al código como variable CSS.
+
+## Accesibilidad
+
+Mínimos de contraste WCAG 2.2 AA:
+
+- **4,5:1** para texto normal.
+- **3:1** para bordes de controles, iconos, anillo de foco y texto grande.
+- Los controles deshabilitados están exentos, pero su estado nunca se comunica solo con el color.
+
+Cada rol con un requisito de contraste muestra el valor **calculado** a partir de los tokens en los dos modos (✓ si cumple el mínimo), junto al valor escrito en la página de Fundamentos de Figma. Si alguna vez no coinciden, hay que revisar Figma.
+
+## Paleta
+
+Morado como color de marca y neutros con un toque violeta. Cada muestra enseña el modo claro (izquierda) y el oscuro (derecha). Sobre blanco, el paso 600 llega a 4,5:1 en todas las escalas salvo `success` y `error`, que necesitan el 700. Por eso los textos de estado usan el 700.
+
+<Paleta />
+
+## Fondos
+
+<Roles grupo="Fondos" />
+
+`Fondos/Superposición` es `neutral/900-fijo` al **60 % de opacidad**, igual que en Figma. `neutral/900-fijo` es el único color de la paleta que no se invierte con el modo, para que la capa detrás de los diálogos sea **oscura en los dos modos**. En código se escribe `color-mix(in srgb, var(--color-neutral-900-fijo) 60%, transparent)`.
+
+## Texto
+
+<Roles grupo="Texto" />
+
+## Bordes y foco
+
+<Roles grupo="Bordes y foco" />
+
+`Bordes/Neutro/Base` es decorativo (divisores, contornos de tarjeta): no tiene requisito de contraste. Los bordes de controles (campos, casillas, radios) usan `UI/Borde`, que sí cumple 3:1.
+
+## Acción
+
+<Roles grupo="Acción" />
+
+## Estado
+
+Cada estado tiene tres roles que van juntos: fondo (`Fondos/Semánticos/*`), texto (`Texto/Semántica/*`) y borde (`Bordes/Semánticos/*`). El estado se comunica siempre también con texto o icono, no solo con el color.
+
+<Roles grupo="Estado" />
+
+## Otros roles
+
+Roles que existen en la colección Semanticos pero que la página de Fundamentos de Figma no enseña.
+
+<OtrosRoles />

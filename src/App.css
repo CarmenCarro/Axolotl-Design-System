@@ -1,0 +1,16 @@
+.app {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: var(--espacio-8) var(--espacio-6);
+  background-color: var(--color-fondos-neutro-sutil);
+}
+
+.app__titulo {
+  margin: 0 0 var(--espacio-3);
+  color: var(--color-texto-neutra-acento);
+}
+
+.app__texto {
+  margin: 0;
+  color: var(--color-texto-neutra-secundaria);
+}
