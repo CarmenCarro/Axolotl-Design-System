@@ -4,6 +4,12 @@
     {
       "name": "storybook",
       "url": "http://127.0.0.1:6006"
+    },
+    {
+      "name": "storybook-worktree",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["storybook", "dev", "-p", "6008", "--no-open", "--ci"],
+      "port": 6008
     }
   ]
 }
