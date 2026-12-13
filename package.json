@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "lint:tokens": "node scripts/verificar-tokens.mjs",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -39,6 +40,7 @@
     "playwright": "latest",
     "react-docgen": "^8.0.2",
     "storybook": "^11.0.5",
+    "stylelint": "^17.16.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.0",
     "vitest": "latest"
