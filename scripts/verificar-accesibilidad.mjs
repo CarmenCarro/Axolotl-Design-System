@@ -1,0 +1,189 @@
+#!/usr/bin/env node
+// Comprueba que cada componente de src/componentes cumple la puerta de accesibilidad:
+//
+// - Tiene sus cinco archivos: Nombre.tsx, .css, .stories.tsx, .mdx y .accesibilidad.ts.
+// - Su contrato cita un patrón de la APG (o justifica por qué no hay ninguno).
+// - Cada fila de teclado apunta a una historia que existe y tiene `play`.
+// - Las historias hacen fallar los tests con cualquier violación de axe (a11y.test 'error')
+//   y tienen una historia en modo oscuro.
+// - La documentación pinta el contrato (<Accesibilidad />).
+// - El CSS solo usa tokens: ni colores ni medidas escritos a mano.
+//
+// Uso: node scripts/verificar-accesibilidad.mjs [carpeta de componentes o de una componente]…
+// Sin argumentos revisa src/componentes. Sale con 1 si algo falla.
+
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const RAIZ = path.resolve(import.meta.dirname, '..');
+const POR_DEFECTO = path.join(RAIZ, 'src', 'componentes');
+const URL_APG = 'https://www.w3.org/WAI/ARIA/apg/patterns/';
+const PRACTICAS = new Set([
+  'landmark-regions',
+  'names-and-descriptions',
+  'keyboard-interface',
+  'grid-and-table-properties',
+  'range-related-properties',
+  'structural-roles',
+  'hiding-semantics',
+]);
+
+/** Carpetas de componente: las que tienen un Nombre.accesibilidad.ts o un Nombre.tsx con su mismo nombre. */
+function carpetas(entradas) {
+  const res = [];
+  for (const e of entradas) {
+    const abs = path.resolve(e);
+    if (!existsSync(abs) || !statSync(abs).isDirectory()) {
+      res.push({ abs, error: `No existe la carpeta ${e}` });
+      continue;
+    }
+    const nombre = path.basename(abs);
+    if (existsSync(path.join(abs, `${nombre}.tsx`)) || existsSync(path.join(abs, `${nombre}.accesibilidad.ts`))) {
+      res.push({ abs });
+      continue;
+    }
+    for (const hijo of readdirSync(abs, { withFileTypes: true })) {
+      if (hijo.isDirectory() && !hijo.name.startsWith('_')) res.push({ abs: path.join(abs, hijo.name) });
+    }
+  }
+  return res;
+}
+
+/** Trozo de código de una historia exportada: desde su `export const` hasta el siguiente. */
+function bloqueHistoria(fuente, nombre) {
+  const re = new RegExp(`^export const ${nombre}\\s*=`, 'm');
+  const m = re.exec(fuente);
+  if (!m) return null;
+  const resto = fuente.slice(m.index + m[0].length);
+  const siguiente = resto.search(/^export /m);
+  return siguiente === -1 ? resto : resto.slice(0, siguiente);
+}
+
+/** Valores escritos a mano en CSS: colores y medidas que no salen de un token. */
+function valoresEnCrudo(css) {
+  const sinComentarios = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const hallazgos = [];
+  sinComentarios.split('\n').forEach((linea, i) => {
+    const decl = linea.includes(':') ? linea.slice(linea.indexOf(':') + 1) : '';
+    if (!decl || /^\s*[{}]?\s*$/.test(decl)) return;
+    const problemas = [
+      [/#[0-9a-f]{3,8}\b/i, 'color hex'],
+      [/\b(rgb|rgba|hsl|hsla|oklch|lab|lch)\(/i, 'función de color'],
+      [/(?<![\w-])\d*\.?\d+(px|rem|em|vh|vw|pt)\b/, 'medida en crudo'],
+      [/\bopacity\s*:/i, 'opacidad (Deshabilitado usa colores propios)'],
+    ];
+    for (const [re, que] of problemas) {
+      if (re.test(decl) || (que.startsWith('opacidad') && re.test(linea))) {
+        hallazgos.push(`línea ${i + 1}: ${que} → ${linea.trim()}`);
+      }
+    }
+  });
+  return hallazgos;
+}
+
+async function revisar(dir) {
+  const nombre = path.basename(dir);
+  const errores = [];
+  const archivo = (ext) => path.join(dir, `${nombre}${ext}`);
+  const necesarios = ['.tsx', '.css', '.stories.tsx', '.mdx', '.accesibilidad.ts'];
+  for (const ext of necesarios) {
+    if (!existsSync(archivo(ext))) errores.push(`Falta ${nombre}${ext}`);
+  }
+  if (!existsSync(archivo('.accesibilidad.ts'))) return errores;
+
+  // Contrato
+  let contrato;
+  try {
+    const mod = await import(pathToFileURL(archivo('.accesibilidad.ts')).href);
+    contrato = mod.accesibilidad;
+  } catch (e) {
+    errores.push(`No se puede leer ${nombre}.accesibilidad.ts: ${e.message}`);
+    return errores;
+  }
+  if (!contrato) {
+    errores.push(`${nombre}.accesibilidad.ts no exporta \`accesibilidad\``);
+    return errores;
+  }
+
+  const { patron, sinPatron, practicas = [], interactiva, teclado = [], aria = [], wcag = [], desviaciones = [] } =
+    contrato;
+  if (patron) {
+    if (!patron.url?.startsWith(URL_APG)) errores.push(`El patrón no enlaza a la APG (${URL_APG}…): ${patron.url}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(patron.consultado ?? '')) {
+      errores.push('Falta la fecha en que se consultó la APG (patron.consultado, AAAA-MM-DD)');
+    }
+  } else {
+    if (!sinPatron?.trim()) errores.push('Sin patrón APG: hace falta `sinPatron` con la justificación');
+    if (practicas.length === 0) errores.push('Sin patrón APG: hace falta al menos una práctica de la APG');
+  }
+  for (const p of practicas) if (!PRACTICAS.has(p)) errores.push(`Práctica de la APG desconocida: ${p}`);
+  if (typeof interactiva !== 'boolean') errores.push('Falta `interactiva` (true o false)');
+  if (interactiva && teclado.length === 0) errores.push('Es interactiva y el contrato no tiene filas de teclado');
+  if (aria.length === 0) errores.push('El contrato no tiene roles, estados ni propiedades (aria)');
+  if (wcag.length === 0) errores.push('El contrato no cita criterios WCAG');
+  for (const c of wcag) if (!/^\d\.\d+\.\d+$/.test(c)) errores.push(`Criterio WCAG mal escrito: ${c}`);
+  for (const d of desviaciones) {
+    if (!d.motivo?.trim() || !d.aprobada?.trim()) errores.push(`Desviación sin motivo o sin aprobación: ${d.que}`);
+  }
+  if (!contrato.pruebasManuales?.length) errores.push('Faltan las pruebas manuales con lector de pantalla');
+
+  // Historias
+  if (existsSync(archivo('.stories.tsx'))) {
+    const historias = readFileSync(archivo('.stories.tsx'), 'utf8');
+    if (!/a11y\s*:\s*\{[^}]*test\s*:\s*['"]error['"]/.test(historias)) {
+      errores.push(`${nombre}.stories.tsx: el meta no tiene parameters.a11y.test = 'error'`);
+    }
+    if (!/theme\s*:\s*['"]oscuro['"]/.test(historias)) {
+      errores.push(`${nombre}.stories.tsx: falta una historia en modo oscuro (globals: { theme: 'oscuro' })`);
+    }
+    for (const fila of teclado) {
+      const bloque = bloqueHistoria(historias, fila.historia);
+      if (!bloque) errores.push(`Teclado «${fila.teclas}»: no existe la historia ${fila.historia}`);
+      else if (!/\bplay\s*:/.test(bloque)) errores.push(`Teclado «${fila.teclas}»: la historia ${fila.historia} no tiene play`);
+      else if (!/userEvent\.(keyboard|tab)\(/.test(bloque)) {
+        errores.push(`Teclado «${fila.teclas}»: ${fila.historia} no pulsa ninguna tecla (userEvent.keyboard o userEvent.tab)`);
+      }
+    }
+  }
+
+  // Documentación
+  if (existsSync(archivo('.mdx'))) {
+    const mdx = readFileSync(archivo('.mdx'), 'utf8');
+    if (!/<Meta\s+of=/.test(mdx)) errores.push(`${nombre}.mdx: falta <Meta of={…Stories} />`);
+    if (!/<Accesibilidad\s+contrato=/.test(mdx)) errores.push(`${nombre}.mdx: no pinta el contrato (<Accesibilidad contrato={…} />)`);
+  }
+
+  // Solo tokens
+  if (existsSync(archivo('.css'))) {
+    for (const h of valoresEnCrudo(readFileSync(archivo('.css'), 'utf8'))) errores.push(`${nombre}.css ${h}`);
+  }
+
+  return errores;
+}
+
+const entradas = process.argv.slice(2);
+if (entradas.length === 0 && !existsSync(POR_DEFECTO)) {
+  console.log('No hay componentes en src/componentes.');
+  process.exit(0);
+}
+const lista = carpetas(entradas.length ? entradas : [POR_DEFECTO]);
+if (lista.length === 0) {
+  console.log('No hay componentes que revisar.');
+  process.exit(0);
+}
+
+let fallos = 0;
+for (const { abs, error } of lista) {
+  const errores = error ? [error] : await revisar(abs);
+  const rel = path.relative(RAIZ, abs).startsWith('..') ? abs : path.relative(RAIZ, abs);
+  if (errores.length === 0) {
+    console.log(`✓ ${rel}`);
+  } else {
+    fallos++;
+    console.log(`✗ ${rel}`);
+    for (const e of errores) console.log(`  - ${e}`);
+  }
+}
+console.log(fallos ? `\n${fallos} de ${lista.length} componentes no pasan la puerta de accesibilidad.` : `\nTodas las componentes pasan (${lista.length}).`);
+process.exit(fallos ? 1 : 0);

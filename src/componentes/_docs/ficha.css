@@ -1,0 +1,205 @@
+/* Estilos de la página de especificación de las componentes. Solo tokens.
+   Siguen la Ficha del componente de Figma: mismos roles de color, radios y estilos de texto. */
+
+.ficha {
+  /* Cada bloque pinta su fondo: la página de Storybook no cambia de color con el tema,
+     y así el bloque se lee bien en claro y en oscuro. */
+  padding: var(--espacio-4);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-fondos-neutro-base);
+  font-family: var(--tipografia-cuerpo);
+  color: var(--color-texto-neutra-primaria);
+  margin-block: var(--espacio-5);
+}
+
+.ficha h1,
+.ficha h3,
+.ficha p,
+.ficha ul,
+.ficha ol {
+  margin: 0;
+}
+
+.ficha ul {
+  display: grid;
+  gap: var(--espacio-2);
+  padding-inline-start: var(--espacio-5);
+}
+
+.ficha__apoyo {
+  color: var(--color-texto-neutra-secundaria);
+}
+
+.ficha__acento {
+  color: var(--color-texto-neutra-acento);
+}
+
+.ficha__enlace {
+  color: var(--color-texto-neutra-acento);
+  text-decoration-line: underline;
+}
+
+.ficha__codigo {
+  padding: 0 var(--espacio-1);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-medio);
+  font-size: var(--tipo-tamano-pequeno);
+  line-height: var(--tipo-interlineado-pequeno);
+  overflow-wrap: anywhere;
+}
+
+/* 1. Cabecera */
+.ficha__cabecera {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.ficha__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-4);
+}
+
+.ficha__estado {
+  padding: var(--espacio-1) var(--espacio-3);
+  border-radius: var(--radio-completo);
+  background-color: var(--color-fondos-semanticos-exito);
+  color: var(--color-texto-semantica-exito);
+}
+
+.ficha__nota {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-semanticos-informacion);
+  color: var(--color-texto-semantica-informacion);
+}
+
+.ficha__nota .ficha__enlace {
+  color: inherit;
+}
+
+/* 3. Anatomía */
+.ficha__anatomia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-6);
+}
+
+.ficha__lienzo {
+  display: grid;
+  place-items: center;
+  flex: 1 1 calc(var(--espacio-8) * 5);
+  min-block-size: calc(var(--espacio-8) * 3);
+  padding: var(--espacio-6);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-fondos-neutro-sutil);
+}
+
+.ficha__leyenda {
+  display: grid;
+  flex: 1 1 calc(var(--espacio-8) * 5);
+  align-content: start;
+  gap: var(--espacio-4);
+  padding: 0;
+  list-style: none;
+}
+
+.ficha__parte {
+  display: flex;
+  gap: var(--espacio-3);
+}
+
+.ficha__numero {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--espacio-6);
+  block-size: var(--espacio-6);
+  border-radius: var(--radio-completo);
+  background-color: var(--color-fondos-marca-base);
+  color: var(--color-texto-sobre-marca);
+}
+
+/* 4. Uso */
+.ficha__uso {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--espacio-8) * 5), 1fr));
+  gap: var(--espacio-5);
+}
+
+.ficha__tarjeta-uso {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-5);
+  border-radius: var(--radio-tarjeta);
+}
+
+.ficha__tarjeta-uso--haz {
+  background-color: var(--color-fondos-semanticos-exito);
+}
+
+.ficha__tarjeta-uso--haz h3 {
+  color: var(--color-texto-semantica-exito);
+}
+
+.ficha__tarjeta-uso--no {
+  background-color: var(--color-fondos-semanticos-error);
+}
+
+.ficha__tarjeta-uso--no h3 {
+  color: var(--color-texto-semantica-error);
+}
+
+/* 5. Accesibilidad */
+.ficha__guia {
+  display: grid;
+  gap: var(--espacio-5);
+}
+
+.ficha__tarjeta {
+  display: grid;
+  gap: var(--espacio-3);
+  padding: var(--espacio-5);
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  border-radius: var(--radio-tarjeta);
+}
+
+.ficha__tarjeta--aviso {
+  border-color: var(--color-bordes-semanticos-alerta);
+  background-color: var(--color-fondos-semanticos-alerta);
+}
+
+.ficha__tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.ficha__tabla th,
+.ficha__tabla td {
+  padding: var(--espacio-2) var(--espacio-3);
+  border-block-end: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  text-align: start;
+  vertical-align: top;
+}
+
+.ficha__tabla th {
+  background-color: var(--color-fondos-neutro-medio);
+  font-weight: var(--tipo-peso-medio);
+}
+
+.ficha__tecla {
+  display: inline-block;
+  padding: 0 var(--espacio-2);
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-medio);
+  white-space: nowrap;
+}
+
+/* En las tablas, el código no se parte a mitad de atributo. */
+.ficha__tabla .ficha__codigo {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}

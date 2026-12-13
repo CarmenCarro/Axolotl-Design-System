@@ -5,6 +5,7 @@ Librería de componentes en React para el sistema de diseño Axolotl, documentad
 > Proyecto académico del Curso intensivo de diseño accesible. Marca y datos ficticios; no es un sitio oficial.
 
 - **Accesibilidad:** WCAG 2.2 nivel AA. Objetivo mínimo de 44 px y anillo de foco visible.
+- **Patrones:** cada componente sigue su patrón de la [APG](https://www.w3.org/WAI/ARIA/apg/patterns/) y se construye sobre React Aria Components.
 - **Modos:** claro y oscuro.
 - **Fuente de verdad:** el diseño está en Figma. El código usa los mismos nombres que Figma y solo tokens.
 
@@ -25,6 +26,7 @@ Storybook se abre en http://localhost:6006.
 | --- | --- |
 | `npm run storybook` | Arranca Storybook con la documentación. |
 | `npm test` | Pasa los tests de Storybook, incluida la comprobación de que los tokens coinciden con Figma. |
+| `npm run a11y:contratos` | Comprueba que cada componente tiene su contrato de accesibilidad (patrón APG) y una historia por cada tecla. |
 | `npm run tokens` | Genera `src/tokens/tokens.css` a partir de `src/tokens/figma.json`. |
 | `npm run build` | Compila el proyecto. |
 | `npm run build-storybook` | Genera el Storybook estático en `storybook-static/`. |
@@ -63,7 +65,9 @@ El modo se elige con `data-theme="light"` o `data-theme="dark"` en cualquier ele
 src/
   tokens/        figma.json (copia de Figma), tokens.css (generado), fuentes
   fundamentos/   páginas de Storybook: Portada, Introducción, Color, Tipografía, Espacio y forma
-scripts/         generador de tokens
+  componentes/   una carpeta por componente: Nombre.tsx, .css, .stories.tsx, .mdx y .accesibilidad.ts
+    _docs/       bloques de la página de especificación y tipo del contrato de accesibilidad
+scripts/         generador de tokens y verificador de contratos de accesibilidad
 ```
 
 ## Estado
