@@ -1,0 +1,63 @@
+/* Botón · solo tokens. Los estados vienen de React Aria como atributos data-*:
+   [data-hovered] = Sobre, [data-focus-visible] = Foco, [data-disabled] = Deshabilitado.
+   La clase .boton es el estilo de texto «Botón» de Figma. */
+
+.boton-ds {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-block-size: var(--objetivo-minimo);
+  padding-inline: var(--espacio-5);
+  border: var(--borde-ancho-fuerte) solid transparent;
+  border-radius: var(--radio-control);
+  cursor: pointer;
+}
+
+.boton-ds[data-focus-visible] {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+}
+
+.boton-ds__icono {
+  display: inline-flex;
+}
+
+/* Principal */
+.boton-ds--principal {
+  background-color: var(--color-ui-boton-fondo-primario);
+  color: var(--color-ui-boton-texto-base);
+}
+
+.boton-ds--principal[data-hovered] {
+  background-color: var(--color-ui-boton-fondo-primario-sobre);
+}
+
+/* Secundario */
+.boton-ds--secundario {
+  border-color: var(--color-bordes-acento-primario);
+  background-color: var(--color-fondos-neutro-base);
+  color: var(--color-texto-neutra-acento);
+}
+
+.boton-ds--secundario[data-hovered] {
+  background-color: var(--color-fondos-acento-primario);
+}
+
+/* Neutro */
+.boton-ds--neutro {
+  background-color: var(--color-ui-boton-fondo-base);
+  color: var(--color-ui-boton-texto-base);
+}
+
+.boton-ds--neutro[data-hovered] {
+  background-color: var(--color-ui-boton-fondo-sobre);
+}
+
+/* Deshabilitado: colores propios, nunca opacidad. */
+.boton-ds[data-disabled] {
+  border-color: transparent;
+  background-color: var(--color-ui-boton-fondo-deshabilitado);
+  color: var(--color-ui-texto-deshabilitado);
+  cursor: not-allowed;
+}

@@ -11,6 +11,14 @@
 
 Para crear una componente nueva en Figma, invoca `/crear-componente-figma` antes de tocar el archivo. La skill crea la página `↳ Nombre`, el componente maestro, la Ficha del componente con sus cinco apartados y la fila en el Índice de componentes, siempre con el mismo patrón. Pasarla a código es un paso posterior y sigue las reglas de Storybook de abajo.
 
+## Componentes en código
+
+Para pasar una componente de Figma a código y a Storybook, invoca `/crear-componente-storybook` antes de tocar ningún archivo. La skill lee en vivo el patrón de la APG (WAI-ARIA Authoring Practices), escribe el contrato de accesibilidad (`Nombre.accesibilidad.ts`) y lo enseña para su aprobación antes de escribir código. Después crea la componente sobre React Aria, sus historias y su página de especificación.
+
+- Ninguna componente está terminada sin un contrato APG aprobado y sin una historia con `play` por cada tecla del contrato.
+- Las historias de componentes llevan `parameters: { a11y: { test: 'error' } }`: una violación de axe hace fallar el test.
+- `npm run a11y:contratos` comprueba todo esto en `src/componentes/`.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
