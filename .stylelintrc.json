@@ -23,7 +23,11 @@
   },
   "overrides": [
     {
-      "files": ["src/componentes/**/*.css", ".agents/skills/crear-componente-storybook/plantillas/**/*.css"],
+      "files": [
+        "src/componentes/**/*.css",
+        ".agents/skills/crear-componente-storybook/plantillas/**/*.css",
+        ".claude/skills/crear-componente-storybook/plantillas/**/*.css"
+      ],
       "rules": {
         "declaration-property-value-disallowed-list": [
           { "opacity": ["/.*/"] },
