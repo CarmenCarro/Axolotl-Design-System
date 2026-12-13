@@ -1,0 +1,1662 @@
+{
+  "$comentario": "Copia de las variables de Figma. No edites los valores a mano: cámbialos en Figma y vuelve a sincronizar. Después ejecuta `npm run tokens`.",
+  "figma": {
+    "archivo": "Axolotl Design System",
+    "url": "https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System",
+    "paginaFundamentos": "https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1423",
+    "sincronizado": "2026-12-12",
+    "portada": {
+      "marca": "weAAAre",
+      "titulo": "Axolotl Design System",
+      "datos": "Versión 1.0 · Diciembre 2026 · WCAG 2.2 nivel AA · Escritorio · Modo claro y oscuro",
+      "aviso": "Proyecto académico del Curso intensivo de diseño accesible. Marca y datos ficticios; no es un sitio oficial."
+    }
+  },
+  "baseRem": 16,
+  "modos": {
+    "claro": "Light",
+    "oscuro": "Dark"
+  },
+  "primitivos": [
+    {
+      "nombre": "primary/50",
+      "css": "--color-primary-50",
+      "escala": "primary",
+      "paso": 50,
+      "claro": "#F8F5FF",
+      "oscuro": "#420072",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/100",
+      "css": "--color-primary-100",
+      "escala": "primary",
+      "paso": 100,
+      "claro": "#F0E8FF",
+      "oscuro": "#5E009E",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/200",
+      "css": "--color-primary-200",
+      "escala": "primary",
+      "paso": 200,
+      "claro": "#E3D1FF",
+      "oscuro": "#7A02CC",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/300",
+      "css": "--color-primary-300",
+      "escala": "primary",
+      "paso": 300,
+      "claro": "#D2B4FF",
+      "oscuro": "#9810FA",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/400",
+      "css": "--color-primary-400",
+      "escala": "primary",
+      "paso": 400,
+      "claro": "#BE8EFF",
+      "oscuro": "#AB63FD",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/500",
+      "css": "--color-primary-500",
+      "escala": "primary",
+      "paso": 500,
+      "claro": "#AB63FD",
+      "oscuro": "#BE8EFF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/600",
+      "css": "--color-primary-600",
+      "escala": "primary",
+      "paso": 600,
+      "claro": "#9810FA",
+      "oscuro": "#D2B4FF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/700",
+      "css": "--color-primary-700",
+      "escala": "primary",
+      "paso": 700,
+      "claro": "#7A02CC",
+      "oscuro": "#E3D1FF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/800",
+      "css": "--color-primary-800",
+      "escala": "primary",
+      "paso": 800,
+      "claro": "#5E009E",
+      "oscuro": "#F0E8FF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "primary/900",
+      "css": "--color-primary-900",
+      "escala": "primary",
+      "paso": 900,
+      "claro": "#420072",
+      "oscuro": "#F8F5FF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/50",
+      "css": "--color-secondary-50",
+      "escala": "secondary",
+      "paso": 50,
+      "claro": "#FFF2FC",
+      "oscuro": "#55004E",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/100",
+      "css": "--color-secondary-100",
+      "escala": "secondary",
+      "paso": 100,
+      "claro": "#FFE2F9",
+      "oscuro": "#77006E",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/200",
+      "css": "--color-secondary-200",
+      "escala": "secondary",
+      "paso": 200,
+      "claro": "#F7CBEF",
+      "oscuro": "#9A048E",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/300",
+      "css": "--color-secondary-300",
+      "escala": "secondary",
+      "paso": 300,
+      "claro": "#EDACE2",
+      "oscuro": "#BE10B0",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/400",
+      "css": "--color-secondary-400",
+      "escala": "secondary",
+      "paso": 400,
+      "claro": "#DE86D1",
+      "oscuro": "#CF5CC1",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/500",
+      "css": "--color-secondary-500",
+      "escala": "secondary",
+      "paso": 500,
+      "claro": "#CF5CC1",
+      "oscuro": "#DE86D1",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/600",
+      "css": "--color-secondary-600",
+      "escala": "secondary",
+      "paso": 600,
+      "claro": "#BE10B0",
+      "oscuro": "#EDACE2",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/700",
+      "css": "--color-secondary-700",
+      "escala": "secondary",
+      "paso": 700,
+      "claro": "#9A048E",
+      "oscuro": "#F7CBEF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/800",
+      "css": "--color-secondary-800",
+      "escala": "secondary",
+      "paso": 800,
+      "claro": "#77006E",
+      "oscuro": "#FFE2F9",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "secondary/900",
+      "css": "--color-secondary-900",
+      "escala": "secondary",
+      "paso": 900,
+      "claro": "#55004E",
+      "oscuro": "#FFF2FC",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/50",
+      "css": "--color-accent-50",
+      "escala": "accent",
+      "paso": 50,
+      "claro": "#F5F9ED",
+      "oscuro": "#2A3600",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/100",
+      "css": "--color-accent-100",
+      "escala": "accent",
+      "paso": 100,
+      "claro": "#E9EFDD",
+      "oscuro": "#3D4D00",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/200",
+      "css": "--color-accent-200",
+      "escala": "accent",
+      "paso": 200,
+      "claro": "#D6DFC4",
+      "oscuro": "#516500",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/300",
+      "css": "--color-accent-300",
+      "escala": "accent",
+      "paso": 300,
+      "claro": "#BECBA3",
+      "oscuro": "#667F00",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/400",
+      "css": "--color-accent-400",
+      "escala": "accent",
+      "paso": 400,
+      "claro": "#A1B27A",
+      "oscuro": "#859A4F",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/500",
+      "css": "--color-accent-500",
+      "escala": "accent",
+      "paso": 500,
+      "claro": "#859A4F",
+      "oscuro": "#A1B27A",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/600",
+      "css": "--color-accent-600",
+      "escala": "accent",
+      "paso": 600,
+      "claro": "#667F00",
+      "oscuro": "#BECBA3",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/700",
+      "css": "--color-accent-700",
+      "escala": "accent",
+      "paso": 700,
+      "claro": "#516500",
+      "oscuro": "#D6DFC4",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/800",
+      "css": "--color-accent-800",
+      "escala": "accent",
+      "paso": 800,
+      "claro": "#3D4D00",
+      "oscuro": "#E9EFDD",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "accent/900",
+      "css": "--color-accent-900",
+      "escala": "accent",
+      "paso": 900,
+      "claro": "#2A3600",
+      "oscuro": "#F5F9ED",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/0",
+      "css": "--color-neutral-0",
+      "escala": "neutral",
+      "paso": 0,
+      "claro": "#FFFFFF",
+      "oscuro": "#000000",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/50",
+      "css": "--color-neutral-50",
+      "escala": "neutral",
+      "paso": 50,
+      "claro": "#F7F6F8",
+      "oscuro": "#312F37",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/100",
+      "css": "--color-neutral-100",
+      "escala": "neutral",
+      "paso": 100,
+      "claro": "#EDECEF",
+      "oscuro": "#47444E",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/200",
+      "css": "--color-neutral-200",
+      "escala": "neutral",
+      "paso": 200,
+      "claro": "#DBDADF",
+      "oscuro": "#5E5A66",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/300",
+      "css": "--color-neutral-300",
+      "escala": "neutral",
+      "paso": 300,
+      "claro": "#C6C3CA",
+      "oscuro": "#767180",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/400",
+      "css": "--color-neutral-400",
+      "escala": "neutral",
+      "paso": 400,
+      "claro": "#ABA8B2",
+      "oscuro": "#928E9A",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/500",
+      "css": "--color-neutral-500",
+      "escala": "neutral",
+      "paso": 500,
+      "claro": "#928E9A",
+      "oscuro": "#ABA8B2",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/600",
+      "css": "--color-neutral-600",
+      "escala": "neutral",
+      "paso": 600,
+      "claro": "#767180",
+      "oscuro": "#C6C3CA",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/700",
+      "css": "--color-neutral-700",
+      "escala": "neutral",
+      "paso": 700,
+      "claro": "#5E5A66",
+      "oscuro": "#DBDADF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/800",
+      "css": "--color-neutral-800",
+      "escala": "neutral",
+      "paso": 800,
+      "claro": "#47444E",
+      "oscuro": "#EDECEF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/900",
+      "css": "--color-neutral-900",
+      "escala": "neutral",
+      "paso": 900,
+      "claro": "#312F37",
+      "oscuro": "#F7F6F8",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "neutral/900-fijo",
+      "css": "--color-neutral-900-fijo",
+      "escala": "neutral",
+      "paso": 900,
+      "claro": "#312F37",
+      "oscuro": "#312F37",
+      "coleccion": "Primitivos",
+      "nota": "Igual en modo claro y oscuro. Solo para Fondos/Superposición, que debe ser oscura en los dos modos."
+    },
+    {
+      "nombre": "success/50",
+      "css": "--color-success-50",
+      "escala": "success",
+      "paso": 50,
+      "claro": "#EEFBEF",
+      "oscuro": "#003C13",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/100",
+      "css": "--color-success-100",
+      "escala": "success",
+      "paso": 100,
+      "claro": "#DEF3E0",
+      "oscuro": "#00571F",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/200",
+      "css": "--color-success-200",
+      "escala": "success",
+      "paso": 200,
+      "claro": "#C3E6C7",
+      "oscuro": "#0B732D",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/300",
+      "css": "--color-success-300",
+      "escala": "success",
+      "paso": 300,
+      "claro": "#A0D6A6",
+      "oscuro": "#1F8F3F",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/400",
+      "css": "--color-success-400",
+      "escala": "success",
+      "paso": 400,
+      "claro": "#71C17E",
+      "oscuro": "#30AD51",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/500",
+      "css": "--color-success-500",
+      "escala": "success",
+      "paso": 500,
+      "claro": "#30AD51",
+      "oscuro": "#71C17E",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/600",
+      "css": "--color-success-600",
+      "escala": "success",
+      "paso": 600,
+      "claro": "#1F8F3F",
+      "oscuro": "#A0D6A6",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/700",
+      "css": "--color-success-700",
+      "escala": "success",
+      "paso": 700,
+      "claro": "#0B732D",
+      "oscuro": "#C3E6C7",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/800",
+      "css": "--color-success-800",
+      "escala": "success",
+      "paso": 800,
+      "claro": "#00571F",
+      "oscuro": "#DEF3E0",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "success/900",
+      "css": "--color-success-900",
+      "escala": "success",
+      "paso": 900,
+      "claro": "#003C13",
+      "oscuro": "#EEFBEF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/50",
+      "css": "--color-warning-50",
+      "escala": "warning",
+      "paso": 50,
+      "claro": "#FEF6E8",
+      "oscuro": "#402C00",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/100",
+      "css": "--color-warning-100",
+      "escala": "warning",
+      "paso": 100,
+      "claro": "#FBE8C8",
+      "oscuro": "#5C4100",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/200",
+      "css": "--color-warning-200",
+      "escala": "warning",
+      "paso": 200,
+      "claro": "#F6D18E",
+      "oscuro": "#795700",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/300",
+      "css": "--color-warning-300",
+      "escala": "warning",
+      "paso": 300,
+      "claro": "#F2B100",
+      "oscuro": "#986E00",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/400",
+      "css": "--color-warning-400",
+      "escala": "warning",
+      "paso": 400,
+      "claro": "#D49B00",
+      "oscuro": "#B78500",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/500",
+      "css": "--color-warning-500",
+      "escala": "warning",
+      "paso": 500,
+      "claro": "#B78500",
+      "oscuro": "#D49B00",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/600",
+      "css": "--color-warning-600",
+      "escala": "warning",
+      "paso": 600,
+      "claro": "#986E00",
+      "oscuro": "#F2B100",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/700",
+      "css": "--color-warning-700",
+      "escala": "warning",
+      "paso": 700,
+      "claro": "#795700",
+      "oscuro": "#F6D18E",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/800",
+      "css": "--color-warning-800",
+      "escala": "warning",
+      "paso": 800,
+      "claro": "#5C4100",
+      "oscuro": "#FBE8C8",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "warning/900",
+      "css": "--color-warning-900",
+      "escala": "warning",
+      "paso": 900,
+      "claro": "#402C00",
+      "oscuro": "#FEF6E8",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/50",
+      "css": "--color-error-50",
+      "escala": "error",
+      "paso": 50,
+      "claro": "#FFF4F2",
+      "oscuro": "#591411",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/100",
+      "css": "--color-error-100",
+      "escala": "error",
+      "paso": 100,
+      "claro": "#FFE8E5",
+      "oscuro": "#812823",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/200",
+      "css": "--color-error-200",
+      "escala": "error",
+      "paso": 200,
+      "claro": "#FDD4CE",
+      "oscuro": "#AC3D37",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/300",
+      "css": "--color-error-300",
+      "escala": "error",
+      "paso": 300,
+      "claro": "#F7BBB3",
+      "oscuro": "#D9544B",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/400",
+      "css": "--color-error-400",
+      "escala": "error",
+      "paso": 400,
+      "claro": "#EE9C93",
+      "oscuro": "#E47D72",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/500",
+      "css": "--color-error-500",
+      "escala": "error",
+      "paso": 500,
+      "claro": "#E47D72",
+      "oscuro": "#EE9C93",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/600",
+      "css": "--color-error-600",
+      "escala": "error",
+      "paso": 600,
+      "claro": "#D9544B",
+      "oscuro": "#F7BBB3",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/700",
+      "css": "--color-error-700",
+      "escala": "error",
+      "paso": 700,
+      "claro": "#AC3D37",
+      "oscuro": "#FDD4CE",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/800",
+      "css": "--color-error-800",
+      "escala": "error",
+      "paso": 800,
+      "claro": "#812823",
+      "oscuro": "#FFE8E5",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "error/900",
+      "css": "--color-error-900",
+      "escala": "error",
+      "paso": 900,
+      "claro": "#591411",
+      "oscuro": "#FFF4F2",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/50",
+      "css": "--color-info-50",
+      "escala": "info",
+      "paso": 50,
+      "claro": "#F0F8FF",
+      "oscuro": "#003258",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/100",
+      "css": "--color-info-100",
+      "escala": "info",
+      "paso": 100,
+      "claro": "#DDEEFF",
+      "oscuro": "#00487B",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/200",
+      "css": "--color-info-200",
+      "escala": "info",
+      "paso": 200,
+      "claro": "#BDDEFE",
+      "oscuro": "#005FA0",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/300",
+      "css": "--color-info-300",
+      "escala": "info",
+      "paso": 300,
+      "claro": "#96C8F8",
+      "oscuro": "#0078C6",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/400",
+      "css": "--color-info-400",
+      "escala": "info",
+      "paso": 400,
+      "claro": "#62ADF2",
+      "oscuro": "#0991ED",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/500",
+      "css": "--color-info-500",
+      "escala": "info",
+      "paso": 500,
+      "claro": "#0991ED",
+      "oscuro": "#62ADF2",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/600",
+      "css": "--color-info-600",
+      "escala": "info",
+      "paso": 600,
+      "claro": "#0078C6",
+      "oscuro": "#96C8F8",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/700",
+      "css": "--color-info-700",
+      "escala": "info",
+      "paso": 700,
+      "claro": "#005FA0",
+      "oscuro": "#BDDEFE",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/800",
+      "css": "--color-info-800",
+      "escala": "info",
+      "paso": 800,
+      "claro": "#00487B",
+      "oscuro": "#DDEEFF",
+      "coleccion": "Primitivos"
+    },
+    {
+      "nombre": "info/900",
+      "css": "--color-info-900",
+      "escala": "info",
+      "paso": 900,
+      "claro": "#003258",
+      "oscuro": "#F0F8FF",
+      "coleccion": "Primitivos"
+    }
+  ],
+  "roles": [
+    {
+      "nombre": "Color/Fondos/Neutro/Base",
+      "css": "--color-fondos-neutro-base",
+      "alias": "neutral/0",
+      "aliasCss": "--color-neutral-0",
+      "grupo": "Fondos",
+      "uso": "Fondo general de las pantallas.",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Neutro/Sutil",
+      "css": "--color-fondos-neutro-sutil",
+      "alias": "neutral/50",
+      "aliasCss": "--color-neutral-50",
+      "grupo": "Fondos",
+      "uso": "Fondo de la página detrás de tarjetas.",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Neutro/Medio",
+      "css": "--color-fondos-neutro-medio",
+      "alias": "neutral/100",
+      "aliasCss": "--color-neutral-100",
+      "grupo": "Fondos",
+      "uso": "Cabeceras de tabla, chips neutros.",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Marca/Base",
+      "css": "--color-fondos-marca-base",
+      "alias": "primary/700",
+      "aliasCss": "--color-primary-700",
+      "grupo": "Fondos",
+      "uso": "Barra de navegación.",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Acento/Primario",
+      "css": "--color-fondos-acento-primario",
+      "alias": "primary/50",
+      "aliasCss": "--color-primary-50",
+      "grupo": "Fondos",
+      "uso": "Pie de página y zonas destacadas.",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Superposición",
+      "css": "--color-fondos-superposicion",
+      "alias": "neutral/900-fijo",
+      "aliasCss": "--color-neutral-900-fijo",
+      "grupo": "Fondos",
+      "uso": "Capa detrás de diálogos. Oscura en los dos modos.",
+      "contraste": null,
+      "opacidad": 60
+    },
+    {
+      "nombre": "Color/Texto/Neutra/Primaria",
+      "css": "--color-texto-neutra-primaria",
+      "alias": "neutral/900",
+      "aliasCss": "--color-neutral-900",
+      "grupo": "Texto",
+      "uso": "Títulos y texto principal.",
+      "contraste": {
+        "sobre": "Color/Fondos/Neutro/Base",
+        "minimo": 4.5,
+        "figma": "13,2:1 claro · 19,5:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Texto/Neutra/Secundaria",
+      "css": "--color-texto-neutra-secundaria",
+      "alias": "neutral/700",
+      "aliasCss": "--color-neutral-700",
+      "grupo": "Texto",
+      "uso": "Texto de apoyo y descripciones.",
+      "contraste": {
+        "sobre": "Color/Fondos/Neutro/Base",
+        "minimo": 4.5,
+        "figma": "6,7:1 claro · 15,1:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Texto/Neutra/Acento",
+      "css": "--color-texto-neutra-acento",
+      "alias": "primary/700",
+      "aliasCss": "--color-primary-700",
+      "grupo": "Texto",
+      "uso": "Títulos de marca y enlaces.",
+      "contraste": {
+        "sobre": "Color/Fondos/Neutro/Base",
+        "minimo": 4.5,
+        "figma": "7,8:1 claro · 14,8:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Texto/Solo lectura",
+      "css": "--color-ui-texto-solo-lectura",
+      "alias": "neutral/700",
+      "aliasCss": "--color-neutral-700",
+      "grupo": "Texto",
+      "uso": "Valores que no se pueden editar.",
+      "contraste": {
+        "sobre": "Color/Fondos/Neutro/Sutil",
+        "minimo": 4.5,
+        "figma": "6,2:1 claro · 9,5:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Texto/Deshabilitado",
+      "css": "--color-ui-texto-deshabilitado",
+      "alias": "neutral/500",
+      "aliasCss": "--color-neutral-500",
+      "grupo": "Texto",
+      "uso": "Solo controles deshabilitados (exentos).",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Texto/Sobre marca",
+      "css": "--color-texto-sobre-marca",
+      "alias": "neutral/0",
+      "aliasCss": "--color-neutral-0",
+      "grupo": "Texto",
+      "uso": "Texto sobre la barra de marca.",
+      "contraste": {
+        "sobre": "Color/Fondos/Marca/Base",
+        "minimo": 4.5,
+        "figma": "7,8:1 claro · 14,8:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Borde",
+      "css": "--color-ui-borde",
+      "alias": "neutral/600",
+      "aliasCss": "--color-neutral-600",
+      "grupo": "Bordes y foco",
+      "uso": "Borde de campos, casillas y radios.",
+      "contraste": {
+        "sobre": "Color/Fondos/Neutro/Sutil",
+        "minimo": 3,
+        "figma": "4,4:1 claro · 7,6:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Neutro/Base",
+      "css": "--color-bordes-neutro-base",
+      "alias": "neutral/500",
+      "aliasCss": "--color-neutral-500",
+      "grupo": "Bordes y foco",
+      "uso": "Divisores y contornos de tarjeta (decorativos).",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Foco",
+      "css": "--color-bordes-foco",
+      "alias": "primary/600",
+      "aliasCss": "--color-primary-600",
+      "grupo": "Bordes y foco",
+      "uso": "Anillo de foco de 3 px.",
+      "contraste": {
+        "sobre": "Color/Fondos/Neutro/Base",
+        "minimo": 3,
+        "figma": "5,5:1 claro · 11,7:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Acento/Primario",
+      "css": "--color-bordes-acento-primario",
+      "alias": "primary/600",
+      "aliasCss": "--color-primary-600",
+      "grupo": "Bordes y foco",
+      "uso": "Seleccionado y activo.",
+      "contraste": {
+        "sobre": "Color/Fondos/Neutro/Base",
+        "minimo": 3,
+        "figma": "5,5:1 claro · 11,7:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Botón/Fondo/Primario",
+      "css": "--color-ui-boton-fondo-primario",
+      "alias": "primary/700",
+      "aliasCss": "--color-primary-700",
+      "grupo": "Acción",
+      "uso": "Botón principal.",
+      "contraste": {
+        "sobre": "Color/UI/Botón/Texto/Base",
+        "minimo": 4.5,
+        "figma": "7,8:1 claro · 14,8:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Botón/Fondo/Primario sobre",
+      "css": "--color-ui-boton-fondo-primario-sobre",
+      "alias": "primary/800",
+      "aliasCss": "--color-primary-800",
+      "grupo": "Acción",
+      "uso": "Botón principal al pasar el puntero.",
+      "contraste": {
+        "sobre": "Color/UI/Botón/Texto/Base",
+        "minimo": 4.5,
+        "figma": "10,7:1 claro · 17,7:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Botón/Fondo/Base",
+      "css": "--color-ui-boton-fondo-base",
+      "alias": "neutral/700",
+      "aliasCss": "--color-neutral-700",
+      "grupo": "Acción",
+      "uso": "Botón secundario relleno.",
+      "contraste": {
+        "sobre": "Color/UI/Botón/Texto/Base",
+        "minimo": 4.5,
+        "figma": "6,7:1 claro · 15,1:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Botón/Fondo/Deshabilitado",
+      "css": "--color-ui-boton-fondo-deshabilitado",
+      "alias": "neutral/200",
+      "aliasCss": "--color-neutral-200",
+      "grupo": "Acción",
+      "uso": "Botón deshabilitado.",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Botón/Texto/Base",
+      "css": "--color-ui-boton-texto-base",
+      "alias": "neutral/0",
+      "aliasCss": "--color-neutral-0",
+      "grupo": "Acción",
+      "uso": "Texto sobre botones rellenos.",
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Texto/Semántica/Éxito",
+      "css": "--color-texto-semantica-exito",
+      "alias": "success/700",
+      "aliasCss": "--color-success-700",
+      "grupo": "Estado",
+      "uso": "Texto de éxito sobre su fondo.",
+      "contraste": {
+        "sobre": "Color/Fondos/Semánticos/Éxito",
+        "minimo": 4.5,
+        "figma": "5,1:1 claro · 6,5:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Texto/Semántica/Alerta",
+      "css": "--color-texto-semantica-alerta",
+      "alias": "warning/700",
+      "aliasCss": "--color-warning-700",
+      "grupo": "Estado",
+      "uso": "Texto de alerta sobre su fondo.",
+      "contraste": {
+        "sobre": "Color/Fondos/Semánticos/Alerta",
+        "minimo": 4.5,
+        "figma": "6,2:1 claro · 9,1:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Texto/Semántica/Error",
+      "css": "--color-texto-semantica-error",
+      "alias": "error/700",
+      "aliasCss": "--color-error-700",
+      "grupo": "Estado",
+      "uso": "Texto de error sobre su fondo.",
+      "contraste": {
+        "sobre": "Color/Fondos/Semánticos/Error",
+        "minimo": 4.5,
+        "figma": "5,6:1 claro · 10,1:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Texto/Semántica/Información",
+      "css": "--color-texto-semantica-informacion",
+      "alias": "info/700",
+      "aliasCss": "--color-info-700",
+      "grupo": "Estado",
+      "uso": "Texto informativo sobre su fondo.",
+      "contraste": {
+        "sobre": "Color/Fondos/Semánticos/Información",
+        "minimo": 4.5,
+        "figma": "6,2:1 claro · 9,4:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Semánticos/Éxito",
+      "css": "--color-bordes-semanticos-exito",
+      "alias": "success/600",
+      "aliasCss": "--color-success-600",
+      "grupo": "Estado",
+      "uso": "Borde de avisos y estado Disponible.",
+      "contraste": {
+        "sobre": "Color/Fondos/Semánticos/Éxito",
+        "minimo": 3,
+        "figma": "3,6:1 claro · 5,3:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Semánticos/Error",
+      "css": "--color-bordes-semanticos-error",
+      "alias": "error/600",
+      "aliasCss": "--color-error-600",
+      "grupo": "Estado",
+      "uso": "Borde de campos con error.",
+      "contraste": {
+        "sobre": "Color/Fondos/Semánticos/Error",
+        "minimo": 3,
+        "figma": "3,7:1 claro · 8,3:1 oscuro"
+      },
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Neutro/Intenso",
+      "css": "--color-fondos-neutro-intenso",
+      "alias": "neutral/200",
+      "aliasCss": "--color-neutral-200",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Inverso/Base",
+      "css": "--color-fondos-inverso-base",
+      "alias": "neutral/900",
+      "aliasCss": "--color-neutral-900",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Inverso/Medio",
+      "css": "--color-fondos-inverso-medio",
+      "alias": "neutral/800",
+      "aliasCss": "--color-neutral-800",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Inverso/Sutil",
+      "css": "--color-fondos-inverso-sutil",
+      "alias": "neutral/700",
+      "aliasCss": "--color-neutral-700",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Acento/Secundario",
+      "css": "--color-fondos-acento-secundario",
+      "alias": "secondary/50",
+      "aliasCss": "--color-secondary-50",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Acento/Acento",
+      "css": "--color-fondos-acento-acento",
+      "alias": "accent/50",
+      "aliasCss": "--color-accent-50",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Semánticos/Éxito",
+      "css": "--color-fondos-semanticos-exito",
+      "alias": "success/100",
+      "aliasCss": "--color-success-100",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Semánticos/Alerta",
+      "css": "--color-fondos-semanticos-alerta",
+      "alias": "warning/50",
+      "aliasCss": "--color-warning-50",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Semánticos/Error",
+      "css": "--color-fondos-semanticos-error",
+      "alias": "error/50",
+      "aliasCss": "--color-error-50",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Fondos/Semánticos/Información",
+      "css": "--color-fondos-semanticos-informacion",
+      "alias": "info/50",
+      "aliasCss": "--color-info-50",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Texto/Base",
+      "css": "--color-ui-texto-base",
+      "alias": "neutral/900",
+      "aliasCss": "--color-neutral-900",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/UI/Botón/Fondo/Sobre",
+      "css": "--color-ui-boton-fondo-sobre",
+      "alias": "neutral/800",
+      "aliasCss": "--color-neutral-800",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Neutro/Sutil",
+      "css": "--color-bordes-neutro-sutil",
+      "alias": "neutral/600",
+      "aliasCss": "--color-neutral-600",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Neutro/Medio",
+      "css": "--color-bordes-neutro-medio",
+      "alias": "neutral/700",
+      "aliasCss": "--color-neutral-700",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Neutro/Intenso",
+      "css": "--color-bordes-neutro-intenso",
+      "alias": "neutral/800",
+      "aliasCss": "--color-neutral-800",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Acento/Secundario",
+      "css": "--color-bordes-acento-secundario",
+      "alias": "secondary/600",
+      "aliasCss": "--color-secondary-600",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Acento/Acento",
+      "css": "--color-bordes-acento-acento",
+      "alias": "accent/600",
+      "aliasCss": "--color-accent-600",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Semánticos/Alerta",
+      "css": "--color-bordes-semanticos-alerta",
+      "alias": "warning/600",
+      "aliasCss": "--color-warning-600",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Semánticos/Información",
+      "css": "--color-bordes-semanticos-informacion",
+      "alias": "info/600",
+      "aliasCss": "--color-info-600",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Inverso/Base",
+      "css": "--color-bordes-inverso-base",
+      "alias": "neutral/600",
+      "aliasCss": "--color-neutral-600",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Inverso/Medio",
+      "css": "--color-bordes-inverso-medio",
+      "alias": "neutral/500",
+      "aliasCss": "--color-neutral-500",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    },
+    {
+      "nombre": "Color/Bordes/Inverso/Sutil",
+      "css": "--color-bordes-inverso-sutil",
+      "alias": "neutral/400",
+      "aliasCss": "--color-neutral-400",
+      "grupo": null,
+      "uso": null,
+      "contraste": null,
+      "opacidad": null
+    }
+  ],
+  "familias": [
+    {
+      "nombre": "Tipografía/Encabezados",
+      "css": "--tipografia-encabezados",
+      "valor": "Cabin",
+      "respaldo": "sans-serif"
+    },
+    {
+      "nombre": "Tipografía/Cuerpo",
+      "css": "--tipografia-cuerpo",
+      "valor": "Roboto",
+      "respaldo": "sans-serif"
+    }
+  ],
+  "medidas": [
+    {
+      "nombre": "espacio/1",
+      "css": "--espacio-1",
+      "px": 4,
+      "grupo": "Espacio",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "espacio/2",
+      "css": "--espacio-2",
+      "px": 8,
+      "grupo": "Espacio",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "espacio/3",
+      "css": "--espacio-3",
+      "px": 12,
+      "grupo": "Espacio",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "espacio/4",
+      "css": "--espacio-4",
+      "px": 16,
+      "grupo": "Espacio",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "espacio/5",
+      "css": "--espacio-5",
+      "px": 24,
+      "grupo": "Espacio",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "espacio/6",
+      "css": "--espacio-6",
+      "px": 32,
+      "grupo": "Espacio",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "espacio/7",
+      "css": "--espacio-7",
+      "px": 48,
+      "grupo": "Espacio",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "espacio/8",
+      "css": "--espacio-8",
+      "px": 64,
+      "grupo": "Espacio",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "radio/control",
+      "css": "--radio-control",
+      "px": 8,
+      "grupo": "Radio",
+      "unidad": "rem",
+      "uso": "Botones, campos y avisos."
+    },
+    {
+      "nombre": "radio/tarjeta",
+      "css": "--radio-tarjeta",
+      "px": 12,
+      "grupo": "Radio",
+      "unidad": "rem",
+      "uso": "Tarjetas y paneles."
+    },
+    {
+      "nombre": "radio/completo",
+      "css": "--radio-completo",
+      "px": 999,
+      "grupo": "Radio",
+      "unidad": "rem",
+      "uso": "Chips y estados."
+    },
+    {
+      "nombre": "foco/ancho",
+      "css": "--foco-ancho",
+      "px": 3,
+      "grupo": "Foco",
+      "unidad": "rem",
+      "uso": "Grosor del anillo de foco."
+    },
+    {
+      "nombre": "foco/separacion",
+      "css": "--foco-separacion",
+      "px": 2,
+      "grupo": "Foco",
+      "unidad": "rem",
+      "uso": "Separación entre el control y el anillo."
+    },
+    {
+      "nombre": "objetivo/minimo",
+      "css": "--objetivo-minimo",
+      "px": 44,
+      "grupo": "Objetivo mínimo",
+      "unidad": "rem",
+      "uso": "Tamaño mínimo de cualquier zona pulsable, aunque el icono mida 24 px."
+    },
+    {
+      "nombre": "borde/ancho",
+      "css": "--borde-ancho",
+      "px": 1,
+      "grupo": "Borde",
+      "unidad": "rem",
+      "uso": "Bordes por defecto."
+    },
+    {
+      "nombre": "borde/ancho-fuerte",
+      "css": "--borde-ancho-fuerte",
+      "px": 2,
+      "grupo": "Borde",
+      "unidad": "rem",
+      "uso": "Bordes de énfasis."
+    },
+    {
+      "nombre": "tipo/tamano/titulo-1",
+      "css": "--tipo-tamano-titulo-1",
+      "px": 32,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/interlineado/titulo-1",
+      "css": "--tipo-interlineado-titulo-1",
+      "px": 40,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/tamano/titulo-2",
+      "css": "--tipo-tamano-titulo-2",
+      "px": 24,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/interlineado/titulo-2",
+      "css": "--tipo-interlineado-titulo-2",
+      "px": 32,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/tamano/titulo-3",
+      "css": "--tipo-tamano-titulo-3",
+      "px": 18,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/interlineado/titulo-3",
+      "css": "--tipo-interlineado-titulo-3",
+      "px": 28,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/tamano/base",
+      "css": "--tipo-tamano-base",
+      "px": 16,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/interlineado/base",
+      "css": "--tipo-interlineado-base",
+      "px": 24,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/tamano/pequeno",
+      "css": "--tipo-tamano-pequeno",
+      "px": 14,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/interlineado/pequeno",
+      "css": "--tipo-interlineado-pequeno",
+      "px": 20,
+      "grupo": "Tipo",
+      "unidad": "rem",
+      "uso": null
+    },
+    {
+      "nombre": "tipo/peso/regular",
+      "css": "--tipo-peso-regular",
+      "px": 400,
+      "grupo": "Tipo",
+      "unidad": null,
+      "uso": null
+    },
+    {
+      "nombre": "tipo/peso/medio",
+      "css": "--tipo-peso-medio",
+      "px": 500,
+      "grupo": "Tipo",
+      "unidad": null,
+      "uso": null
+    },
+    {
+      "nombre": "tipo/peso/fuerte",
+      "css": "--tipo-peso-fuerte",
+      "px": 700,
+      "grupo": "Tipo",
+      "unidad": null,
+      "uso": null
+    }
+  ],
+  "estilosTexto": [
+    {
+      "nombre": "Título/1",
+      "clase": "titulo-1",
+      "familia": "--tipografia-encabezados",
+      "tamano": "--tipo-tamano-titulo-1",
+      "interlineado": "--tipo-interlineado-titulo-1",
+      "peso": "--tipo-peso-fuerte",
+      "subrayado": false,
+      "uso": "Título de página. Uno por pantalla."
+    },
+    {
+      "nombre": "Título/2",
+      "clase": "titulo-2",
+      "familia": "--tipografia-encabezados",
+      "tamano": "--tipo-tamano-titulo-2",
+      "interlineado": "--tipo-interlineado-titulo-2",
+      "peso": "--tipo-peso-fuerte",
+      "subrayado": false,
+      "uso": "Títulos de sección, tarjeta y diálogo."
+    },
+    {
+      "nombre": "Título/3",
+      "clase": "titulo-3",
+      "familia": "--tipografia-encabezados",
+      "tamano": "--tipo-tamano-titulo-3",
+      "interlineado": "--tipo-interlineado-titulo-3",
+      "peso": "--tipo-peso-fuerte",
+      "subrayado": false,
+      "uso": "Subtítulos y nombre del ejemplar en tarjeta."
+    },
+    {
+      "nombre": "Cuerpo/Base",
+      "clase": "cuerpo-base",
+      "familia": "--tipografia-cuerpo",
+      "tamano": "--tipo-tamano-base",
+      "interlineado": "--tipo-interlineado-base",
+      "peso": "--tipo-peso-regular",
+      "subrayado": false,
+      "uso": "Texto general y descripciones. Tamaño mínimo para lectura continua."
+    },
+    {
+      "nombre": "Cuerpo/Fuerte",
+      "clase": "cuerpo-fuerte",
+      "familia": "--tipografia-cuerpo",
+      "tamano": "--tipo-tamano-base",
+      "interlineado": "--tipo-interlineado-base",
+      "peso": "--tipo-peso-medio",
+      "subrayado": false,
+      "uso": "Énfasis dentro de un párrafo, preguntas del formulario."
+    },
+    {
+      "nombre": "Cuerpo/Pequeño",
+      "clase": "cuerpo-pequeno",
+      "familia": "--tipografia-cuerpo",
+      "tamano": "--tipo-tamano-pequeno",
+      "interlineado": "--tipo-interlineado-pequeno",
+      "peso": "--tipo-peso-regular",
+      "subrayado": false,
+      "uso": "Ayudas, metadatos y notas. Nunca menos de 14 px."
+    },
+    {
+      "nombre": "Etiqueta",
+      "clase": "etiqueta",
+      "familia": "--tipografia-cuerpo",
+      "tamano": "--tipo-tamano-pequeno",
+      "interlineado": "--tipo-interlineado-pequeno",
+      "peso": "--tipo-peso-medio",
+      "subrayado": false,
+      "uso": "Etiquetas de campos, chips y estados."
+    },
+    {
+      "nombre": "Botón",
+      "clase": "boton",
+      "familia": "--tipografia-cuerpo",
+      "tamano": "--tipo-tamano-base",
+      "interlineado": "--tipo-interlineado-base",
+      "peso": "--tipo-peso-medio",
+      "subrayado": false,
+      "uso": "Texto de botones."
+    },
+    {
+      "nombre": "Enlace",
+      "clase": "enlace",
+      "familia": "--tipografia-cuerpo",
+      "tamano": "--tipo-tamano-base",
+      "interlineado": "--tipo-interlineado-base",
+      "peso": "--tipo-peso-regular",
+      "subrayado": true,
+      "uso": "Enlaces. Siempre subrayado."
+    }
+  ],
+  "pendientesFigma": []
+}

@@ -1,0 +1,324 @@
+/* Estilos de los bloques de documentación. Solo tokens. */
+
+.fnd {
+  font-family: var(--tipografia-cuerpo);
+  color: var(--color-texto-neutra-primaria);
+  margin-block: var(--espacio-5);
+}
+
+.fnd p,
+.fnd h3,
+.fnd h4 {
+  margin: 0;
+}
+
+.fnd__codigo {
+  justify-self: start;
+  align-self: start;
+  padding: 0 var(--espacio-1);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-medio);
+  color: var(--color-texto-neutra-primaria);
+  font-size: var(--tipo-tamano-pequeno);
+  line-height: var(--tipo-interlineado-pequeno);
+  overflow-wrap: anywhere;
+}
+
+.fnd__apoyo {
+  color: var(--color-texto-neutra-secundaria);
+}
+
+.fnd__aviso {
+  padding: var(--espacio-2) var(--espacio-3);
+  border-inline-start: var(--borde-ancho-fuerte) solid var(--color-bordes-semanticos-alerta);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-semanticos-alerta);
+  color: var(--color-texto-semantica-alerta);
+}
+
+.fnd__escala + .fnd__escala {
+  margin-block-start: var(--espacio-6);
+}
+
+.fnd__subtitulo {
+  margin-block-end: var(--espacio-3);
+  color: var(--color-texto-neutra-primaria);
+}
+
+/* Rejillas: el ancho mínimo de columna sale de la escala de espacio. */
+.fnd__rejilla {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.fnd__rejilla--paleta {
+  /* 5 columnas: las escalas de 10 pasos quedan en dos filas completas. */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.fnd__rejilla--roles {
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--espacio-8) * 4), 1fr));
+}
+
+.fnd__muestra,
+.fnd__tarjeta {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-1);
+}
+
+.fnd__tarjeta {
+  gap: var(--espacio-2);
+  padding: var(--espacio-4);
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-fondos-neutro-base);
+}
+
+.fnd__tarjeta-titulo {
+  color: var(--color-texto-neutra-primaria);
+}
+
+.fnd__muestra-modos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  border-radius: var(--radio-control);
+}
+
+.fnd__muestra-color {
+  block-size: var(--espacio-8);
+}
+
+.fnd__rol-color {
+  /* Debajo, el fondo base del modo: así se ve bien un rol con opacidad. */
+  background-color: var(--color-fondos-neutro-base);
+  display: flex;
+  align-items: flex-end;
+  block-size: var(--espacio-8);
+  padding: var(--espacio-1) var(--espacio-2);
+}
+
+.fnd__rol-modo {
+  padding: 0 var(--espacio-1);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-base);
+  color: var(--color-texto-neutra-primaria);
+}
+
+/* Contraste */
+.fnd__contraste {
+  display: grid;
+  gap: var(--espacio-2);
+  padding-block-start: var(--espacio-2);
+  border-block-start: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+}
+
+.fnd__pares {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-2);
+}
+
+.fnd__par {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  min-block-size: var(--objetivo-minimo);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  border-radius: var(--radio-control);
+}
+
+.fnd__par-borde {
+  inline-size: var(--espacio-6);
+  block-size: var(--espacio-5);
+  border: var(--borde-ancho-fuerte) solid;
+  border-radius: var(--radio-control);
+}
+
+.fnd__veredicto {
+  padding: 0 var(--espacio-2);
+  border-radius: var(--radio-completo);
+}
+
+.fnd__veredicto--ok {
+  background-color: var(--color-fondos-semanticos-exito);
+  color: var(--color-texto-semantica-exito);
+}
+
+.fnd__veredicto--ko {
+  background-color: var(--color-fondos-semanticos-error);
+  color: var(--color-texto-semantica-error);
+}
+
+/* Tipografía */
+.fnd__familia {
+  font-size: var(--tipo-tamano-titulo-1);
+  line-height: var(--tipo-interlineado-titulo-1);
+  font-weight: var(--tipo-peso-fuerte);
+}
+
+.fnd__lista {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.fnd__fila {
+  display: grid;
+  grid-template-columns: minmax(calc(var(--espacio-8) * 4), 1fr) 2fr;
+  align-items: center;
+  gap: var(--espacio-6);
+  padding: var(--espacio-5);
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  border-radius: var(--radio-tarjeta);
+}
+
+.fnd__fila-datos {
+  display: grid;
+  gap: var(--espacio-1);
+}
+
+.fnd__fila-ejemplo {
+  color: var(--color-texto-neutra-primaria);
+}
+
+/* Tablas */
+.fnd__tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.fnd__tabla th,
+.fnd__tabla td {
+  padding: var(--espacio-2) var(--espacio-3);
+  border-block-end: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  text-align: start;
+}
+
+.fnd__tabla th {
+  background-color: var(--color-fondos-neutro-medio);
+  font-weight: var(--tipo-peso-medio);
+}
+
+/* Espacio */
+.fnd__espacio {
+  display: grid;
+  grid-template-columns: calc(var(--espacio-8) * 2) calc(var(--espacio-8) * 2) 1fr;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.fnd__espacio-barra {
+  block-size: var(--espacio-4);
+  border-radius: var(--radio-control);
+  background-color: var(--color-bordes-acento-primario);
+}
+
+/* Forma */
+.fnd__radio {
+  inline-size: var(--espacio-8);
+  block-size: var(--espacio-7);
+  background-color: var(--color-fondos-acento-primario);
+  border: var(--borde-ancho-fuerte) solid var(--color-bordes-acento-primario);
+}
+
+.fnd__borde {
+  block-size: var(--espacio-7);
+  border-style: solid;
+  border-color: var(--color-bordes-neutro-base);
+  border-radius: var(--radio-control);
+}
+
+.fnd__demo {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-5);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-fondos-neutro-base);
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+}
+
+.fnd__boton {
+  min-block-size: var(--objetivo-minimo);
+  padding: var(--espacio-2) var(--espacio-5);
+  border: 0;
+  border-radius: var(--radio-control);
+  background-color: var(--color-ui-boton-fondo-primario);
+  color: var(--color-ui-boton-texto-base);
+  cursor: pointer;
+}
+
+.fnd__boton:hover {
+  background-color: var(--color-ui-boton-fondo-primario-sobre);
+}
+
+.fnd__boton:focus-visible {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+}
+
+.fnd__objetivo-demo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+}
+
+.fnd__objetivo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--objetivo-minimo);
+  block-size: var(--objetivo-minimo);
+  border: var(--borde-ancho) dashed var(--color-bordes-acento-primario);
+  border-radius: var(--radio-control);
+}
+
+.fnd__objetivo-icono {
+  inline-size: var(--espacio-5);
+  block-size: var(--espacio-5);
+  border-radius: var(--radio-completo);
+  background-color: var(--color-texto-neutra-acento);
+}
+
+.fnd__cifra {
+  color: var(--color-texto-neutra-acento);
+}
+
+.fnd__pendientes {
+  display: grid;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Portada */
+.fnd__portada {
+  display: grid;
+  gap: var(--espacio-2);
+  margin-block-end: var(--espacio-6);
+  padding: var(--espacio-7) var(--espacio-6);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-fondos-marca-base);
+}
+
+.fnd__portada .fnd__apoyo,
+.fnd__portada-marca,
+.fnd__portada-titulo {
+  margin: 0;
+  color: var(--color-texto-sobre-marca);
+}
+
+.fnd__portada-aviso {
+  margin-block: var(--espacio-6) var(--espacio-2);
+}
+
+.fnd__enlace {
+  color: var(--color-texto-neutra-acento);
+  text-decoration-line: underline;
+}
