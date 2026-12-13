@@ -1,5 +1,6 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
 import { Boton } from './Boton';
 
 const meta = preview.meta({
@@ -48,6 +49,8 @@ export const Foco = meta.story({
     await userEvent.tab();
     await expect(boton).toHaveFocus();
     await expect(boton).toHaveAttribute('data-focus-visible');
+    // WCAG 2.4.7: el anillo se ve, con el ancho y la separación de los tokens.
+    await expectAnilloDeFoco(boton);
   },
 });
 
@@ -93,6 +96,10 @@ function Matriz() {
 export const MatrizVariantes = meta.story({
   name: 'Matriz',
   render: () => <Matriz />,
+  // WCAG 2.5.8: todas las variantes y estados miden al menos --objetivo-minimo.
+  play: async ({ canvas }) => {
+    await expectObjetivoMinimo(canvas.getAllByRole('button'));
+  },
 });
 
 export const ModoOscuro = meta.story({

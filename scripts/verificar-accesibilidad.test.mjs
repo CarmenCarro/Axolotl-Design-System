@@ -22,9 +22,15 @@ after(() => {
   for (const dir of temporales) rmSync(dir, { recursive: true, force: true });
 });
 
-/** Copia la plantilla, aplica los cambios y devuelve la carpeta de la componente. */
-function copia(cambios = {}) {
-  const base = mkdtempSync(path.join(tmpdir(), 'axolotl-a11y-'));
+/**
+ * Copia la plantilla, aplica los cambios y devuelve la carpeta de la componente.
+ * Con `enComponentes`, la copia va a src/componentes/_reglas-* para que se apliquen
+ * las reglas que solo valen ahí (como la opacidad en Stylelint).
+ */
+function copia(cambios = {}, { enComponentes = false } = {}) {
+  const base = enComponentes
+    ? mkdtempSync(path.join(RAIZ, 'src', 'componentes', '_reglas-'))
+    : mkdtempSync(path.join(tmpdir(), 'axolotl-a11y-'));
   temporales.push(base);
   const dir = path.join(base, 'Boton');
   cpSync(PLANTILLA, dir, { recursive: true });
@@ -55,8 +61,8 @@ function verifica(dir) {
 }
 
 /** La copia tiene que fallar y el mensaje tiene que nombrar el problema. */
-function fallaCon(cambios, mensaje) {
-  const { codigo, salida } = verifica(copia(cambios));
+function fallaCon(cambios, mensaje, opciones) {
+  const { codigo, salida } = verifica(copia(cambios, opciones));
   assert.equal(codigo, 1, `Debería fallar y ha salido con ${codigo}:\n${salida}`);
   assert.match(salida, mensaje);
 }
@@ -267,16 +273,24 @@ describe('Documentación', () => {
 });
 
 describe('CSS: solo tokens', () => {
+  // Los mensajes salen de scripts/verificar-tokens.mjs (Stylelint).
   const casos = [
-    ['un color hex', 'color: #7B1FA2;', /color hex/],
-    ['una función de color', 'color: rgb(123, 31, 162);', /función de color/],
-    ['una medida en px', 'padding: 12px;', /medida en crudo/],
-    ['una medida en rem', 'gap: 0.5rem;', /medida en crudo/],
-    ['opacidad para el estado Deshabilitado', 'opacity: 0.5;', /opacidad/],
+    ['un color hex', 'color: #7B1FA2;', /Color hex escrito a mano/],
+    ['una función de color', 'color: rgb(123, 31, 162);', /Función de color escrita a mano \(rgb\)/],
+    ['una medida en px', 'padding: 12px;', /Medida escrita a mano \(px\)/],
+    ['una medida en rem', 'gap: 0.5rem;', /Medida escrita a mano \(rem\)/],
   ];
   for (const [nombre, declaracion, mensaje] of casos) {
     test(`falla con ${nombre}`, () => {
       fallaCon({ [CSS]: (t) => `${t}\n.boton-ds--extra {\n  ${declaracion}\n}\n` }, mensaje);
     });
   }
+
+  test('falla con opacidad para el estado Deshabilitado (en src/componentes)', () => {
+    fallaCon(
+      { [CSS]: (t) => `${t}\n.boton-ds--extra {\n  opacity: 0.5;\n}\n` },
+      /Opacidad en una componente/,
+      { enComponentes: true },
+    );
+  });
 });

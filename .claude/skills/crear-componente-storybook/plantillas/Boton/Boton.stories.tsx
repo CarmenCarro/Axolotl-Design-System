@@ -23,7 +23,7 @@ export const ConIcono = meta.story({
   // Mientras no exista la componente Icono en código, un SVG del glifo «send» de Material.
   args: {
     icono: (
-      <svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="currentColor">
+      <svg viewBox="0 0 24 24" fill="currentColor">
         <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />
       </svg>
     ),
