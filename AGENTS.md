@@ -36,3 +36,12 @@ For every change to how the UI looks (you create, change, or delete a component,
 4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->
+
+## Enseñar el resultado
+
+Después de cada cambio que se vea (componente, historia, estilo, tema o token), enseña a la usuaria cómo quedó en el panel del navegador de la app. No basta con comprobarlo tú, describirlo ni dar capturas en el texto.
+
+1. Arranca el Storybook de la copia en la que trabajas con `preview_start` y la configuración `storybook-worktree` de `.claude/launch.json` (puerto 6008). La configuración `storybook` (puerto 6006) se conecta a un Storybook ya arrancado, que puede ser de otra copia y no tener tus cambios.
+2. Abre la página o la historia que has cambiado, con el tema o el estado que importe (por ejemplo `&globals=theme:oscuro`), y muestra el panel del navegador.
+3. No pares ese servidor al terminar: la usuaria tiene que poder mirarlo.
+4. Di qué página está abierta, qué debería ver y si el cambio ya está en Vercel o solo en local.
