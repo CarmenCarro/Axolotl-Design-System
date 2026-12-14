@@ -32,7 +32,7 @@ const meta = preview.meta({
 | Propiedad booleana o de texto | Una cuando cambia lo que se ve | `ConIcono` con `name: 'Con icono'` |
 | Cada fila de teclado del contrato | Una por fila, con el nombre que diga el contrato | `TecladoIntro` con `name: 'Teclado: Intro'` |
 | La Matriz de la Ficha | `MatrizVariantes` con `name: 'Matriz'` y `play` con `expectObjetivoMinimo` | Todas las variantes por los estados que se pueden pintar |
-| Modo oscuro | `ModoOscuro` con `globals: { theme: 'oscuro' }` | La misma Matriz |
+| Modo oscuro | `ModoOscuro` con `globals: { theme: 'oscuro' }` y `tags: ['!dev']` (no sale en el menú lateral; el modo se cambia en la barra superior) | La misma Matriz |
 
 Los nombres exportados van en PascalCase sin tildes. Si el nombre visible necesita tildes o espacios, usa `name`.
 

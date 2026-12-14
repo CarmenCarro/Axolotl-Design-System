@@ -90,7 +90,7 @@ Sigue [references/historias.md](references/historias.md) y la plantilla [Boton.s
 - Una historia por valor de cada propiedad `VARIANT` de Figma, con el mismo nombre (`Principal`, `Secundario`).
 - Una por estado alcanzable con props (`Deshabilitado`, `Error`, `Seleccionado`…) y por propiedad booleana (`ConIcono`, con `name: 'Con icono'`).
 - Una por fila del contrato de teclado, con `play`, `userEvent.tab()` o `userEvent.keyboard()` y `expect`.
-- `MatrizVariantes` (todas las variantes por todos los estados que se pueden pintar) y `ModoOscuro` (`globals: { theme: 'oscuro' }`).
+- `MatrizVariantes` (todas las variantes por todos los estados que se pueden pintar) y `ModoOscuro` (`globals: { theme: 'oscuro' }`, con `tags: ['!dev']` para que no salga en el menú lateral).
 - Lo que axe no mira: `Foco` llama a `expectAnilloDeFoco` y `MatrizVariantes` a `expectObjetivoMinimo` (`src/componentes/_pruebas/accesibilidad.ts`).
 
 ### 7. Página de especificación
