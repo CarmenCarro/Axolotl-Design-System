@@ -4,7 +4,7 @@
     "archivo": "Axolotl Design System",
     "url": "https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System",
     "paginaFundamentos": "https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1423",
-    "sincronizado": "2026-12-12",
+    "sincronizado": "2026-12-13",
     "portada": {
       "marca": "weAAAre",
       "titulo": "Axolotl Design System",
@@ -1316,6 +1316,16 @@
       "uso": null,
       "contraste": null,
       "opacidad": null
+    },
+    {
+      "nombre": "Color/Sombra",
+      "css": "--color-sombra",
+      "alias": "neutral/900-fijo",
+      "aliasCss": "--color-neutral-900-fijo",
+      "grupo": null,
+      "uso": "Sombra de las capas flotantes, como la lista abierta del Selector. Oscura en los dos modos.",
+      "contraste": null,
+      "opacidad": 16
     }
   ],
   "familias": [
@@ -1460,6 +1470,14 @@
       "grupo": "Borde",
       "unidad": "rem",
       "uso": "Bordes de énfasis."
+    },
+    {
+      "nombre": "borde/ancho-acento",
+      "css": "--borde-ancho-acento",
+      "px": 4,
+      "grupo": "Borde",
+      "unidad": "rem",
+      "uso": "Barras de acento: borde izquierdo del Aviso y línea superior del Pie de página."
     },
     {
       "nombre": "tipo/tamano/titulo-1",

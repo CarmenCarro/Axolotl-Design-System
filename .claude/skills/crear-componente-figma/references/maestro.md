@@ -34,14 +34,13 @@ Todo va ligado con `setBoundVariable` o `setBoundVariableForPaint`:
 
 | Propiedad | Variable |
 |---|---|
-| Padding horizontal y gap | `espacio/*`. En el Botón: `espacio/5` y `espacio/2`. |
+| Padding y gap | `espacio/*`. En el Botón: `espacio/5` a los lados, `espacio/3` arriba y abajo, y `espacio/2` de gap. |
 | Radio, en las cuatro esquinas | `radio/control` en controles, `radio/tarjeta` en tarjetas, `radio/completo` en chips. |
 | `minHeight` de todo lo interactivo | `objetivo/minimo` (44 px). |
-| Ancho del borde | `borde/ancho` (1) o `borde/ancho-fuerte` (2). |
+| Ancho del borde | `borde/ancho` (1) o `borde/ancho-fuerte` (2). Las barras de acento (borde izquierdo del Aviso, línea superior del Pie) llevan `borde/ancho-acento` (4). |
+| Sombra de una capa flotante | Color ligado a `Color/Sombra` con `setBoundVariableForEffect`. Por ejemplo, la lista abierta del Selector. |
 | Relleno, borde y texto | Rol semántico (`Color/Texto/…`, `Color/Fondos/…`, `Color/Bordes/…`) o grupo propio `Color/UI/<Componente>/…`. |
 | Texto | Estilo de texto: `Botón`, `Enlace`, `Etiqueta`, `Cuerpo/Base`… |
-
-> El Botón Secundario tiene el ancho del borde (2) sin ligar. En las componentes nuevas, liga `borde/ancho-fuerte`.
 
 ## Estados
 

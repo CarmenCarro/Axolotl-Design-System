@@ -19,7 +19,7 @@
 
 ## Tokens
 
-- [ ] `scripts/auditar-ficha.js` devuelve `sinToken: []` para el set y para la ficha. La única excepción es el texto en Roboto Mono del bloque `código`.
+- [ ] `scripts/auditar-ficha.js` devuelve `sinToken: []` para el set y para la ficha. Las únicas excepciones son el texto en Roboto Mono del bloque `código` y el glifo del Icono (Material Icons).
 - [ ] Si se han creado variables nuevas, la usuaria las ha aprobado y sabe que tiene que sincronizar `src/tokens/figma.json`.
 
 ## Índice y textos

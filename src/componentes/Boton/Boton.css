@@ -9,7 +9,8 @@
   justify-content: center;
   gap: var(--espacio-2);
   min-block-size: var(--objetivo-minimo);
-  padding-block: 0;
+  /* 48 px: el borde de 2 px va dentro del relleno de espacio/3, como en Figma. */
+  padding-block: calc(var(--espacio-3) - var(--borde-ancho-fuerte));
   padding-inline: var(--espacio-5);
   border: var(--borde-ancho-fuerte) solid transparent;
   border-radius: var(--radio-control);
