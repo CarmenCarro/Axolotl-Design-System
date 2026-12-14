@@ -229,6 +229,7 @@
   --color-bordes-inverso-base: var(--color-neutral-600); /* Color/Bordes/Inverso/Base */
   --color-bordes-inverso-medio: var(--color-neutral-500); /* Color/Bordes/Inverso/Medio */
   --color-bordes-inverso-sutil: var(--color-neutral-400); /* Color/Bordes/Inverso/Sutil */
+  --color-sombra: color-mix(in srgb, var(--color-neutral-900-fijo) 16%, transparent); /* Color/Sombra · 16 % */
 }
 
 /* Semanticos · familias tipográficas · Medidas (en rem, base 16 px) */
@@ -252,6 +253,7 @@
   --objetivo-minimo: 2.75rem; /* objetivo/minimo · 44 px */
   --borde-ancho: 0.0625rem; /* borde/ancho · 1 px */
   --borde-ancho-fuerte: 0.125rem; /* borde/ancho-fuerte · 2 px */
+  --borde-ancho-acento: 0.25rem; /* borde/ancho-acento · 4 px */
   --tipo-tamano-titulo-1: 2rem; /* tipo/tamano/titulo-1 · 32 px */
   --tipo-interlineado-titulo-1: 2.5rem; /* tipo/interlineado/titulo-1 · 40 px */
   --tipo-tamano-titulo-2: 1.5rem; /* tipo/tamano/titulo-2 · 24 px */

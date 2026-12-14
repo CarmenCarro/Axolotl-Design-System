@@ -2,9 +2,20 @@
 
 La **Plantilla de ficha** ya tiene todas estas medidas ligadas a tokens (247 enlaces), y lo que se duplica de ella hereda los enlaces. Usa esta tabla solo si creas una capa nueva desde cero. Se liga con `setBoundVariable` en `paddingTop`, `paddingRight`, `paddingBottom`, `paddingLeft`, `itemSpacing`, `counterAxisSpacing`, los cuatro `…Radius` y los cuatro `stroke…Weight`.
 
-Las fichas de las componentes existentes siguen con las medidas escritas a mano. No se tocan; eso es otra tarea.
+Desde el 13 de diciembre de 2026 todos los maestros, todas las fichas y el Índice tienen sus medidas ligadas. Si algo nuevo llega con medidas escritas a mano, pásale [scripts/ligar-medidas.js](../scripts/ligar-medidas.js), página por página y de una en una. Liga cada medida al token de la tabla de equivalencias de abajo y devuelve en `sinEquivalencia` lo que no encaja. Eso se decide con la usuaria antes de tocarlo.
 
-Valores de los tokens: `espacio/1` 4 · `espacio/2` 8 · `espacio/3` 12 · `espacio/4` 16 · `espacio/5` 24 · `espacio/6` 32 · `espacio/7` 48 · `espacio/8` 64 · `radio/control` 8 · `radio/tarjeta` 12 · `radio/completo` 999 · `borde/ancho` 1.
+## Equivalencias para medidas sin token exacto
+
+Decididas con la usuaria el 13 de diciembre de 2026: cada medida va al token más cercano y, si hay empate, al de arriba.
+
+| Propiedad | Valor en px → token |
+|---|---|
+| padding y gap | 2, 4 → `espacio/1` · 6, 8 → `espacio/2` · 10, 12 → `espacio/3` · 16 → `espacio/4` · 20, 24 → `espacio/5` · 32 → `espacio/6` · 40, 48, 56 → `espacio/7` · 64, 80 → `espacio/8` |
+| radio | 4, 6, 8 → `radio/control` · 12 → `radio/tarjeta` · 999 → `radio/completo`. Las piezas redondas (el círculo del radio) van a `radio/completo`. |
+| ancho de borde | 1 → `borde/ancho` · 2, 3 → `borde/ancho-fuerte` · 4 → `borde/ancho-acento`, solo para barras de acento |
+| alto mínimo | 44 → `objetivo/minimo` |
+
+Valores de los tokens: `espacio/1` 4 · `espacio/2` 8 · `espacio/3` 12 · `espacio/4` 16 · `espacio/5` 24 · `espacio/6` 32 · `espacio/7` 48 · `espacio/8` 64 · `radio/control` 8 · `radio/tarjeta` 12 · `radio/completo` 999 · `borde/ancho` 1 · `borde/ancho-fuerte` 2 · `borde/ancho-acento` 4.
 
 | Capa | Propiedad | Valor actual | Token |
 |---|---|---|---|

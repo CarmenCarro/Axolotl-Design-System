@@ -57,7 +57,13 @@ const CASOS = {
   },
   objetivo: {
     descripcion: 'botón más bajo que --objetivo-minimo (WCAG 2.5.8)',
-    cambios: { 'Boton.css': ['min-block-size: var(--objetivo-minimo);', 'min-block-size: var(--espacio-6);'] },
+    // Hay que quitar también el padding vertical: con él, el botón ya pasa de 44 px sin min-block-size.
+    cambios: {
+      'Boton.css': [
+        'min-block-size: var(--objetivo-minimo);\n  /* 48 px: el borde de 2 px va dentro del relleno de espacio/3, como en Figma. */\n  padding-block: calc(var(--espacio-3) - var(--borde-ancho-fuerte));',
+        'min-block-size: var(--espacio-6);\n  padding-block: 0;',
+      ],
+    },
     play: ['matriz-variantes'],
   },
 };

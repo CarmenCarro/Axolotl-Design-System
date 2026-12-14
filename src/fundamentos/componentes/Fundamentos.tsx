@@ -162,7 +162,7 @@ export function OtrosRoles() {
         <section key={f} className="fnd__escala">
           <h3 className="fnd__subtitulo titulo-3">{f}</h3>
           <div className="fnd__rejilla fnd__rejilla--roles">
-            {resto.filter((r) => sinColor(r.nombre).startsWith(`${f}/`)).map((r) => (
+            {resto.filter((r) => sinColor(r.nombre) === f || sinColor(r.nombre).startsWith(`${f}/`)).map((r) => (
               <TarjetaRol key={r.css} rol={r} />
             ))}
           </div>
