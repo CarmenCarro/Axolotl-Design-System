@@ -1,6 +1,7 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { Icono } from '../Icono';
 import { Boton } from './Boton';
 
 const meta = preview.meta({
@@ -20,14 +21,8 @@ export const Neutro = meta.story({ args: { variante: 'neutro', children: 'Cancel
 
 export const ConIcono = meta.story({
   name: 'Con icono',
-  // Mientras no exista la componente Icono en código, un SVG del glifo «send» de Material.
-  args: {
-    icono: (
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />
-      </svg>
-    ),
-  },
+  // El Icono de Lucide que se usa en Figma, antes del texto.
+  args: { icono: <Icono nombre="heart" /> },
 });
 
 /* ---------- Estados de Figma ---------- */

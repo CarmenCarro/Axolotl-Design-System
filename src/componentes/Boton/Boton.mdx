@@ -1,6 +1,7 @@
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
 import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas } from '../_docs/Ficha';
 import { accesibilidad } from './Boton.accesibilidad';
+import { Icono } from '../Icono';
 import { Boton } from './Boton';
 import * as BotonStories from './Boton.stories';
 
@@ -53,11 +54,11 @@ Deshabilitado no recibe foco y solo se usa cuando la acción no existe, nunca po
 ## Anatomía
 
 <Anatomia
-  ejemplo={<Boton icono={<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" /></svg>}>Enviar solicitud</Boton>}
+  ejemplo={<Boton icono={<Icono nombre="heart" />}>Enviar solicitud</Boton>}
   partes={[
-    { nombre: 'Icono', explicacion: 'Opcional y decorativo. El nombre lo da el texto.' },
-    { nombre: 'Texto', explicacion: 'Un verbo que dice qué pasa: «Enviar solicitud», «Conocerle». Estilo Botón.' },
-    { nombre: 'Contenedor', explicacion: 'Mínimo 44 px de alto (objetivo/minimo), radio/control, 48 px de alto: relleno espacio/3 arriba y abajo, con el borde dentro, y espacio/5 a los lados.' },
+    { nombre: 'Icono', selector: '.boton-ds__icono', lado: 'arriba', explicacion: 'Opcional y decorativo. El nombre lo da el texto.' },
+    { nombre: 'Texto', selector: '.boton-ds__texto', lado: 'abajo', explicacion: 'Un verbo que dice qué pasa: «Enviar solicitud», «Conocerle». Estilo Botón.' },
+    { nombre: 'Contenedor', selector: '.boton-ds', lado: 'derecha', explicacion: '48 px de alto (mínimo 44, objetivo/minimo): relleno espacio/3 arriba y abajo, con el borde dentro, y espacio/5 a los lados. Radio radio/control.' },
   ]}
 />
 
@@ -84,9 +85,9 @@ Deshabilitado no recibe foco y solo se usa cuando la acción no existe, nunca po
 
 <Source
   language="tsx"
-  code={`import { Boton } from './componentes';
+  code={`import { Boton, Icono } from './componentes';
 
-<Boton variante="principal" icono={<IconoEnviar />}>
+<Boton variante="principal" icono={<Icono nombre="heart" />}>
   Enviar solicitud
 </Boton>`}
 />

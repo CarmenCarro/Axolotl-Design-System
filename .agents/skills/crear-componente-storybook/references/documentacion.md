@@ -20,7 +20,7 @@ import * as BotonStories from './Boton.stories';
 |---|---|---|---|
 | 1 | Cabecera | `<CabeceraFicha nombre descripcion estado figma />` | Nombre, descripción y chip de estado de la Cabecera de la Ficha. `figma` es el enlace a la página `↳ Nombre` (`?node-id=<id de la página con guion>`). |
 | 2 | Variantes | `## Variantes`, el resumen y un `### <Variante>` con `<Canvas of={…} />` por historia; al final la Matriz y el Modo oscuro | Resumen y Matriz de la Ficha. Una frase de cuándo usar cada variante, si la Ficha la da. |
-| 3 | Anatomía | `<Anatomia ejemplo partes />` | Lienzo y Leyenda de la Ficha, con las partes en el mismo orden y los mismos textos. |
+| 3 | Anatomía | `<Anatomia ejemplo partes />` | Lienzo y Leyenda de la Ficha, con las partes en el mismo orden y los mismos textos. Cada parte lleva `selector` (la clase de esa pieza dentro del ejemplo, p. ej. `.boton-ds__icono`) y `lado` (el mismo que su señal en Figma), para que se dibuje su número con línea guía. |
 | 4 | Uso | `<HazNoHagas haz noHagas />` | Las tres viñetas de Haz y las tres de No hagas, sin el «• ». |
 | 5 | Accesibilidad | `<Accesibilidad contrato={accesibilidad} />` | El contrato. Nada escrito a mano. |
 | — | Código | `<Source language="tsx" code={…} />` y `<Controls of={…} />` | El ejemplo de «En código» de la Ficha, cambiando `'./ui'` por `'./componentes'`. |

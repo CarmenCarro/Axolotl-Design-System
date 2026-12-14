@@ -1,6 +1,6 @@
 // Bloques de la página de especificación de cada componente (Nombre.mdx).
 // Siguen los cinco apartados de la Ficha del componente de Figma y pintan solo con tokens.
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { CRITERIOS_WCAG, type ContratoAccesibilidad } from './accesibilidad';
 import './ficha.css';
 
@@ -48,6 +48,32 @@ export function CabeceraFicha({
 
 /* ---------- 3. Anatomía ---------- */
 
+/** Lado de la parte por el que sale la línea guía hacia su número. */
+export type LadoSenal = 'arriba' | 'abajo' | 'izquierda' | 'derecha';
+
+export type ParteAnatomia = {
+  nombre: string;
+  explicacion: string;
+  /** Selector CSS de la parte dentro del ejemplo («.boton-ds__icono»). Sin él, la parte no se señala. */
+  selector?: string;
+  /** Por dónde sale la línea guía. Si no se dice, se alterna: arriba, abajo, arriba… */
+  lado?: LadoSenal;
+};
+
+type Senal = { numero: number; lado: LadoSenal; x: number; y: number };
+
+const LADOS_ALTERNOS: LadoSenal[] = ['arriba', 'abajo'];
+
+/** Punto del borde de la parte por el que sale la línea, relativo al ejemplo. */
+function anclaje(parte: DOMRect, ejemplo: DOMRect, lado: LadoSenal) {
+  const x = parte.left - ejemplo.left;
+  const y = parte.top - ejemplo.top;
+  if (lado === 'arriba') return { x: x + parte.width / 2, y };
+  if (lado === 'abajo') return { x: x + parte.width / 2, y: y + parte.height };
+  if (lado === 'izquierda') return { x, y: y + parte.height / 2 };
+  return { x: x + parte.width, y: y + parte.height / 2 };
+}
+
 export function Anatomia({
   ejemplo,
   partes,
@@ -55,12 +81,55 @@ export function Anatomia({
   /** Una instancia realista con todas las partes visibles. */
   ejemplo: ReactNode;
   /** Partes de izquierda a derecha y de dentro afuera, como en la Ficha. */
-  partes: { nombre: string; explicacion: string }[];
+  partes: ParteAnatomia[];
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [senales, setSenales] = useState<Senal[]>([]);
+  // Solo se vuelve a medir si cambian los selectores o los lados, no en cada render.
+  const clave = JSON.stringify(partes.map((p) => [p.selector ?? null, p.lado ?? null]));
+
+  useLayoutEffect(() => {
+    const caja = ref.current;
+    if (!caja) return;
+    const medir = () => {
+      const r = caja.getBoundingClientRect();
+      const nuevas: Senal[] = [];
+      (JSON.parse(clave) as [string | null, LadoSenal | null][]).forEach(([selector, ladoElegido], i) => {
+        if (!selector) return;
+        const el = caja.querySelector(selector);
+        if (!el) return;
+        const lado = ladoElegido ?? LADOS_ALTERNOS[i % 2];
+        nuevas.push({ numero: i + 1, lado, ...anclaje(el.getBoundingClientRect(), r, lado) });
+      });
+      setSenales(nuevas);
+    };
+    medir();
+    const observador = new ResizeObserver(medir);
+    observador.observe(caja);
+    void document.fonts?.ready.then(medir);
+    return () => observador.disconnect();
+  }, [clave]);
+
   return (
     <Raiz>
       <div className="ficha__anatomia">
-        <div className="ficha__lienzo">{ejemplo}</div>
+        <div className="ficha__lienzo">
+          <div className="ficha__ejemplo" ref={ref}>
+            {ejemplo}
+            {senales.map((s) => (
+              <span
+                key={s.numero}
+                className={`ficha__senal ficha__senal--${s.lado}`}
+                aria-hidden="true"
+                // tokens-permitido: posición medida en el DOM, no es una medida de diseño
+                style={{ '--senal-x': `${s.x}px`, '--senal-y': `${s.y}px` } as CSSProperties}
+              >
+                <span className="ficha__senal-linea" />
+                <span className="etiqueta ficha__numero ficha__senal-numero">{s.numero}</span>
+              </span>
+            ))}
+          </div>
+        </div>
         <ol className="ficha__leyenda">
           {partes.map((p, i) => (
             <li key={p.nombre} className="ficha__parte">

@@ -60,15 +60,21 @@ Variantes (vertical)
 Anatomía (vertical)
 ├─ «Anatomía»                  Título/2
 └─ Anatomía (horizontal)
-   ├─ Lienzo                   640 de ancho · Fondos/Neutro/Sutil · radio/tarjeta · contenido centrado
-   │  └─ instancia realista    con todas las partes visibles: «Enviar solicitud» con icono
+   ├─ Lienzo                   640 de ancho · padding espacio/8 · Fondos/Neutro/Sutil · radio/tarjeta · contenido centrado
+   │  ├─ instancia realista    con todas las partes visibles: «Enviar solicitud» con icono
+   │  └─ señales               frame con posición absoluta, del tamaño del Lienzo
+   │     └─ señal · <n> × k    en el borde de su parte (arriba, abajo, izquierda o derecha)
+   │        ├─ línea           rectángulo borde/ancho × espacio/5 · UI/Señal (rosa)
+   │        └─ número          copia del «número» de la Leyenda, al final de la línea
    └─ Leyenda (vertical, FILL)
       └─ <Parte> × k (horizontal)
-         ├─ número             círculo de 28 · Fondos/Marca/Base · radio/completo · «1» en Etiqueta · Texto/Sobre marca
+         ├─ número             círculo de 28 · UI/Señal (rosa) · radio/completo · «1» en Etiqueta · Texto/Sobre marca
          └─ texto (vertical)
             ├─ <Parte>         Cuerpo/Fuerte · Texto/Neutra/Primaria
             └─ <explicación>   Cuerpo/Pequeño · Texto/Neutra/Secundaria
 ```
+
+Cada parte de la Leyenda se **señala en el Lienzo** con su número y una línea guía que sale del borde de la parte. Elige el lado que deje los números fuera del componente y sin cruzarse: arriba y abajo para piezas en fila (icono, texto), izquierda y derecha para piezas apiladas (etiqueta, caja), y derecha para el contenedor. Si la parte está dentro de una tarjeta, la línea cruza su margen interior (otro rectángulo de `espacio/4`) para que el número quede fuera. La Plantilla trae una señal de ejemplo, «[Señal 1…]»: cópiala una vez por parte y borra la de ejemplo.
 
 Las partes se numeran de izquierda a derecha y de dentro afuera: icono, texto, contenedor. Cada explicación dice si la parte es opcional y cita los tokens. Ejemplo: «Mínimo 44 px de alto (objetivo/minimo), radio/control, relleno espacio/5 a los lados.»
 
@@ -80,11 +86,11 @@ Uso (vertical)
 └─ Uso (horizontal, dos columnas con FILL)
    ├─ Haz (vertical)           Fondos/Semánticos/Éxito · radio/tarjeta
    │  ├─ cabecera (horizontal)
-   │  │  ├─ Icono              Glifo «check_circle» · Texto/Semántica/Éxito
+   │  │  ├─ Icono              Nombre=circle-check · Texto/Semántica/Éxito
    │  │  └─ «Haz»              Título/3 · Texto/Semántica/Éxito
    │  └─ «• …» × 3             Cuerpo/Base · Texto/Neutra/Primaria
    └─ No hagas (vertical)      Fondos/Semánticos/Error · radio/tarjeta
-      ├─ cabecera              Icono con Glifo «cancel» · «No hagas» · Texto/Semántica/Error
+      ├─ cabecera              Icono con Nombre=circle-x · «No hagas» · Texto/Semántica/Error
       └─ «• …» × 3
 ```
 

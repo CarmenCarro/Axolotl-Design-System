@@ -1326,6 +1326,20 @@
       "uso": "Sombra de las capas flotantes, como la lista abierta del Selector. Oscura en los dos modos.",
       "contraste": null,
       "opacidad": 16
+    },
+    {
+      "nombre": "Color/UI/Señal",
+      "css": "--color-ui-senal",
+      "alias": "secondary/600",
+      "aliasCss": "--color-secondary-600",
+      "grupo": null,
+      "uso": "Señales de Anatomía en las fichas: círculo numerado y línea guía. Rosa para distinguirse del morado de marca.",
+      "contraste": {
+        "sobre": "Color/Fondos/Neutro/Sutil",
+        "minimo": 3,
+        "figma": "5,0:1 claro · 7,3:1 oscuro"
+      },
+      "opacidad": null
     }
   ],
   "familias": [

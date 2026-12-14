@@ -91,7 +91,8 @@
   place-items: center;
   flex: 1 1 calc(var(--espacio-8) * 5);
   min-block-size: calc(var(--espacio-8) * 3);
-  padding: var(--espacio-6);
+  /* Aire para los números: línea de espacio/5 más el círculo de espacio/6. */
+  padding: var(--espacio-8);
   border-radius: var(--radio-tarjeta);
   background-color: var(--color-fondos-neutro-sutil);
 }
@@ -117,8 +118,89 @@
   inline-size: var(--espacio-6);
   block-size: var(--espacio-6);
   border-radius: var(--radio-completo);
-  background-color: var(--color-fondos-marca-base);
+  /* Rosa (Color/UI/Señal) para distinguirse del morado de marca de los ejemplos. */
+  background-color: var(--color-ui-senal);
   color: var(--color-texto-sobre-marca);
+}
+
+/* Señales: número con línea guía hasta cada parte del ejemplo.
+   --senal-x y --senal-y son el punto del borde de la parte, medido en el DOM. */
+.ficha__ejemplo {
+  position: relative;
+}
+
+.ficha__senal {
+  position: absolute;
+  inset-inline-start: var(--senal-x);
+  inset-block-start: var(--senal-y);
+  pointer-events: none;
+}
+
+.ficha__senal-linea {
+  position: absolute;
+  background-color: var(--color-ui-senal);
+}
+
+.ficha__senal-numero {
+  position: absolute;
+}
+
+/* Arriba y abajo: línea vertical de espacio/5 y el número centrado al final. */
+.ficha__senal--arriba .ficha__senal-linea,
+.ficha__senal--abajo .ficha__senal-linea {
+  inset-inline-start: calc(var(--borde-ancho) / -2);
+  inline-size: var(--borde-ancho);
+  block-size: var(--espacio-5);
+}
+
+.ficha__senal--arriba .ficha__senal-linea {
+  inset-block-end: 0;
+}
+
+.ficha__senal--abajo .ficha__senal-linea {
+  inset-block-start: 0;
+}
+
+.ficha__senal--arriba .ficha__senal-numero,
+.ficha__senal--abajo .ficha__senal-numero {
+  inset-inline-start: calc(var(--espacio-6) / -2);
+}
+
+.ficha__senal--arriba .ficha__senal-numero {
+  inset-block-end: var(--espacio-5);
+}
+
+.ficha__senal--abajo .ficha__senal-numero {
+  inset-block-start: var(--espacio-5);
+}
+
+/* Izquierda y derecha: línea horizontal de espacio/5 y el número centrado al final. */
+.ficha__senal--izquierda .ficha__senal-linea,
+.ficha__senal--derecha .ficha__senal-linea {
+  inset-block-start: calc(var(--borde-ancho) / -2);
+  inline-size: var(--espacio-5);
+  block-size: var(--borde-ancho);
+}
+
+.ficha__senal--izquierda .ficha__senal-linea {
+  inset-inline-end: 0;
+}
+
+.ficha__senal--derecha .ficha__senal-linea {
+  inset-inline-start: 0;
+}
+
+.ficha__senal--izquierda .ficha__senal-numero,
+.ficha__senal--derecha .ficha__senal-numero {
+  inset-block-start: calc(var(--espacio-6) / -2);
+}
+
+.ficha__senal--izquierda .ficha__senal-numero {
+  inset-inline-end: var(--espacio-5);
+}
+
+.ficha__senal--derecha .ficha__senal-numero {
+  inset-inline-start: var(--espacio-5);
 }
 
 /* 4. Uso */

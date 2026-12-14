@@ -230,6 +230,7 @@
   --color-bordes-inverso-medio: var(--color-neutral-500); /* Color/Bordes/Inverso/Medio */
   --color-bordes-inverso-sutil: var(--color-neutral-400); /* Color/Bordes/Inverso/Sutil */
   --color-sombra: color-mix(in srgb, var(--color-neutral-900-fijo) 16%, transparent); /* Color/Sombra · 16 % */
+  --color-ui-senal: var(--color-secondary-600); /* Color/UI/Señal */
 }
 
 /* Semanticos · familias tipográficas · Medidas (en rem, base 16 px) */

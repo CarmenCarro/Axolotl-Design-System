@@ -6,6 +6,7 @@
 - [ ] El maestro está encima de la ficha (`y` negativa) y tiene `description`.
 - [ ] La ficha está en (0, 0), mide 1600 de ancho y tiene los cinco apartados en orden: Cabecera, Variantes, Anatomía, Uso, Accesibilidad y código.
 - [ ] Los nombres de capa coinciden con los de `↳ Botón` (compara con `get_metadata`).
+- [ ] Cada parte de la Leyenda de Anatomía tiene su señal en el Lienzo (número y línea guía), sin tapar el componente.
 - [ ] No queda ningún hueco de la plantilla: ni textos ni nombres de capa entre [corchetes], ni ningún «[Instancia]».
 - [ ] La Plantilla de ficha de la página `Plantillas` sigue intacta.
 
@@ -19,7 +20,7 @@
 
 ## Tokens
 
-- [ ] `scripts/auditar-ficha.js` devuelve `sinToken: []` para el set y para la ficha. Las únicas excepciones son el texto en Roboto Mono del bloque `código` y el glifo del Icono (Material Icons).
+- [ ] `scripts/auditar-ficha.js` devuelve `sinToken: []` para el set y para la ficha. La única excepción es el texto en Roboto Mono del bloque `código`.
 - [ ] Si se han creado variables nuevas, la usuaria las ha aprobado y sabe que tiene que sincronizar `src/tokens/figma.json`.
 
 ## Índice y textos
