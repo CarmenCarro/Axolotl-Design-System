@@ -2,7 +2,7 @@
 // Uso: pega este código en `use_figma`, con PAGINA_ID (la página) y RAICES (ids de la ficha y del set).
 // Devuelve las capas con relleno, borde, efecto, padding, gap o radio sin variable, los textos sin estilo
 // y los huecos de la plantilla que quedan por rellenar: textos o nombres de capa como «[Nombre]».
-// Las únicas excepciones son el texto en Roboto Mono del bloque «código» y el glifo del Icono (Material Icons).
+// La única excepción es el texto en Roboto Mono del bloque «código».
 
 // Ejemplo: la página Plantillas y su Plantilla de ficha. Para una componente, pon su página, su ficha y su set.
 const PAGINA_ID = '2020:2';
@@ -62,9 +62,9 @@ function revisa(n) {
     anota(n, `strokeWeight=${n.strokeWeight} sin token`);
   }
 
-  // Textos sin estilo (excepto el bloque de código en Roboto Mono y el glifo del Icono)
+  // Textos sin estilo (excepto el bloque de código en Roboto Mono)
   if (n.type === 'TEXT') {
-    const mono = n.fontName !== figma.mixed && ['Roboto Mono', 'Material Icons'].includes(n.fontName.family);
+    const mono = n.fontName !== figma.mixed && n.fontName.family === 'Roboto Mono';
     if (!n.textStyleId && !mono) anota(n, 'texto sin estilo de texto');
   }
 

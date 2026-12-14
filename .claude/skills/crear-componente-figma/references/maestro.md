@@ -55,7 +55,7 @@ Todo va ligado con `setBoundVariable` o `setBoundVariableForPaint`:
 
 ## Iconos
 
-Usa instancias de `Icono` (`211:1379`, página `Componentes`). Es un glifo de Material Icons: cambia la propiedad de texto `Glifo` (`check_circle`, `send`, `search`…). Es decorativo: en código lleva `aria-hidden="true"`.
+Usa instancias del set `Icono` (`2042:124`, página `Componentes`): iconos de [Lucide](https://lucide.dev), de línea, con trazo `borde/ancho-fuerte`. Elige el icono en la variante `Nombre`, con el nombre de Lucide (`circle-check`, `search`, `chevron-down`…), que es también la prop `nombre` de `<Icono>` en código. El color del trazo es el del texto que acompaña. Si falta un icono, añade una variante con su SVG de Lucide y la línea correspondiente en `src/componentes/Icono/iconos.ts`. Es decorativo: en código lleva `aria-hidden="true"`.
 
 ## Medidas fijas
 

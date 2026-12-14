@@ -31,7 +31,8 @@ Valores de los tokens: `espacio/1` 4 · `espacio/2` 8 · `espacio/3` 12 · `espa
 | Matriz | gap entre filas y columnas | 8 / 16 | `espacio/2` / `espacio/4` |
 | Celda de la Matriz | padding | 24 / 16 | `espacio/5` / `espacio/4` |
 | Anatomía | gap | 48 | `espacio/7` |
-| Lienzo | padding | 48 | `espacio/7` |
+| señal · línea | ancho × largo | 1 × 24 | `borde/ancho` × `espacio/5` (y `espacio/4` para cruzar el margen de una tarjeta) |
+| Lienzo | padding | 64 | `espacio/8` (aire para las señales) |
 | Lienzo, Haz, No hagas, tarjetas de la guía | radio | 12 | `radio/tarjeta` |
 | Leyenda | gap | 16 | `espacio/4` |
 | Haz, No hagas, tarjetas de la guía | padding / gap | 24 / 12 | `espacio/5` / `espacio/3` |

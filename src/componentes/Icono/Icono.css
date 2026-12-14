@@ -1,0 +1,12 @@
+/* Icono · solo tokens. 24 px, la altura de la línea de Cuerpo/Base, como en Figma.
+   El trazo es borde/ancho-fuerte; en un SVG con viewBox de 24 se escala con el icono.
+   El color es currentColor: el del texto que lo acompaña. */
+
+.icono-ds {
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: var(--tipo-interlineado-base);
+  block-size: var(--tipo-interlineado-base);
+  stroke-width: var(--borde-ancho-fuerte);
+  vertical-align: middle;
+}
