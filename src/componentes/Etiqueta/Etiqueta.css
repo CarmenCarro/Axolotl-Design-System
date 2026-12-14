@@ -1,0 +1,14 @@
+/* Etiqueta · solo tokens. No tiene estados: no es interactiva.
+   La clase .etiqueta es el estilo de texto «Etiqueta» de Figma. */
+
+.etiqueta-ds {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding-block: var(--espacio-1);
+  padding-inline: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-completo);
+  background-color: var(--color-fondos-neutro-medio);
+  color: var(--color-texto-neutra-primaria);
+  white-space: nowrap;
+}

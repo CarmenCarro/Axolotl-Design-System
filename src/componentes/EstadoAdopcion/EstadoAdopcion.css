@@ -1,0 +1,34 @@
+/* Estado de adopción · solo tokens. Cada estado usa su rol semántico en fondo, borde y texto.
+   La clase .etiqueta es el estilo de texto «Etiqueta» de Figma. */
+
+.estado-adopcion-ds {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding-block: var(--espacio-1);
+  padding-inline: var(--espacio-2) var(--espacio-3);
+  border: var(--borde-ancho) solid;
+  border-radius: var(--radio-control);
+  white-space: nowrap;
+}
+
+/* Buscando familia: Éxito */
+.estado-adopcion-ds--buscando {
+  border-color: var(--color-bordes-semanticos-exito);
+  background-color: var(--color-fondos-semanticos-exito);
+  color: var(--color-texto-semantica-exito);
+}
+
+/* En proceso de adopción: Alerta */
+.estado-adopcion-ds--en-proceso {
+  border-color: var(--color-bordes-semanticos-alerta);
+  background-color: var(--color-fondos-semanticos-alerta);
+  color: var(--color-texto-semantica-alerta);
+}
+
+/* Adoptado: Información */
+.estado-adopcion-ds--adoptado {
+  border-color: var(--color-bordes-semanticos-informacion);
+  background-color: var(--color-fondos-semanticos-informacion);
+  color: var(--color-texto-semantica-informacion);
+}

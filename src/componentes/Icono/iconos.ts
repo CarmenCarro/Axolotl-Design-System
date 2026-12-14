@@ -1,5 +1,7 @@
 // Iconos de Lucide disponibles: la variante «Nombre» del Icono de Figma.
 import {
+  Battery,
+  Cake,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -12,10 +14,13 @@ import {
   Heart,
   Hourglass,
   Info,
+  Mars,
   Moon,
   PawPrint,
+  Ruler,
   Search,
   TriangleExclamationPoint,
+  Venus,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -37,6 +42,11 @@ export const ICONOS = {
   moon: Moon,
   'paw-print': PawPrint,
   hourglass: Hourglass,
+  venus: Venus,
+  mars: Mars,
+  ruler: Ruler,
+  cake: Cake,
+  battery: Battery,
 } satisfies Record<string, LucideIcon>;
 
 export type NombreIcono = keyof typeof ICONOS;
