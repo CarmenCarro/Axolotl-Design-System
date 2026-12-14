@@ -23,7 +23,7 @@ export const Predeterminado = meta.story({
   },
 });
 
-/* ---------- Revisión visual: los 16 iconos de la variante «Nombre», en claro y en oscuro ---------- */
+/* ---------- Revisión visual: los 21 iconos de la variante «Nombre», en claro y en oscuro ---------- */
 
 function Matriz() {
   return (
