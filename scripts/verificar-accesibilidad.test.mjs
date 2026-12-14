@@ -250,6 +250,37 @@ describe('Historias: cada tecla se prueba', () => {
     );
   });
 
+  test('pasa sin comprobar el objetivo mínimo si una desviación aprobada lo exime', () => {
+    const dir = copia({
+      [HISTORIAS]: (t) =>
+        t
+          .replace("    await expectObjetivoMinimo(canvas.getAllByRole('button'));\n", '')
+          .replace(', expectObjetivoMinimo', ''),
+      [CONTRATO]: sustituye(
+        'desviaciones: []',
+        "desviaciones: [{ que: 'Mide 32 px', motivo: 'Va en línea (2.5.8).', aprobada: 'Carmen, 2026-12-13', exime: 'objetivo-minimo' }]",
+      ),
+    });
+    const { codigo, salida } = verifica(dir);
+    assert.equal(codigo, 0, salida);
+  });
+
+  test('falla si la desviación que exime del objetivo mínimo no está aprobada', () => {
+    fallaCon(
+      {
+        [HISTORIAS]: (t) =>
+          t
+            .replace("    await expectObjetivoMinimo(canvas.getAllByRole('button'));\n", '')
+            .replace(', expectObjetivoMinimo', ''),
+        [CONTRATO]: sustituye(
+          'desviaciones: []',
+          "desviaciones: [{ que: 'Mide 32 px', motivo: 'Va en línea (2.5.8).', aprobada: '', exime: 'objetivo-minimo' }]",
+        ),
+      },
+      /ninguna historia comprueba el objetivo mínimo/,
+    );
+  });
+
   test("falla si axe no está en 'error'", () => {
     fallaCon({ [HISTORIAS]: sustituye("a11y: { test: 'error' }", "a11y: { test: 'todo' }") }, /a11y\.test = 'error'/);
   });
