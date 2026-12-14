@@ -1,0 +1,53 @@
+/* Enlace · solo tokens. Los estados vienen de React Aria como atributos data-*:
+   [data-hovered] = Sobre, [data-focus-visible] = Foco. No tiene Deshabilitado: sin destino no es un enlace.
+   La clase .enlace es el estilo de texto «Enlace» de Figma (subrayado). */
+
+.enlace-ds {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding: var(--espacio-1);
+  border-radius: var(--radio-control);
+  cursor: pointer;
+}
+
+/* Sobre: el subrayado pasa a borde/ancho-fuerte (2 px). */
+.enlace-ds[data-hovered] .enlace-ds__texto {
+  text-decoration-thickness: var(--borde-ancho-fuerte);
+}
+
+.enlace-ds[data-focus-visible] {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+}
+
+/* «(se abre en otra pestaña)»: solo para lectores de pantalla. */
+.enlace-ds__aviso {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tono por defecto */
+.enlace-ds--por-defecto {
+  color: var(--color-texto-neutra-acento);
+}
+
+.enlace-ds--por-defecto[data-hovered] {
+  color: var(--color-texto-neutra-primaria);
+}
+
+.enlace-ds--por-defecto[data-focus-visible] {
+  background-color: var(--color-fondos-neutro-base);
+}
+
+/* Tono sobre marca: para la barra de navegación morada. */
+.enlace-ds--sobre-marca {
+  background-color: var(--color-fondos-marca-base);
+  color: var(--color-texto-sobre-marca);
+}
+
+.enlace-ds--sobre-marca[data-focus-visible] {
+  outline-color: var(--color-texto-sobre-marca);
+}

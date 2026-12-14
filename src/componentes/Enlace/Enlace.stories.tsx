@@ -1,0 +1,113 @@
+import { RouterProvider } from 'react-aria-components';
+import { expect, fn } from 'storybook/test';
+import preview from '../../../.storybook/preview';
+import { expectAnilloDeFoco } from '../_pruebas/accesibilidad';
+import { Enlace } from './Enlace';
+
+const meta = preview.meta({
+  component: Enlace,
+  // Cualquier violación de axe hace fallar el test, en claro y en oscuro.
+  parameters: { a11y: { test: 'error' } },
+  // Un destino dentro de la propia historia: así ninguna prueba sale de Storybook.
+  args: { href: '#portal-de-transparencia', children: 'Portal de transparencia', onPress: fn() },
+});
+
+/* ---------- Variantes de Figma: Tono y Tipo ---------- */
+
+export const PorDefecto = meta.story({ name: 'Por defecto', args: { tono: 'por-defecto' } });
+
+export const SobreMarca = meta.story({ name: 'Sobre marca', args: { tono: 'sobre-marca' } });
+
+export const Externo = meta.story({
+  args: { externo: true, href: 'https://www.transparencia.gob.es' },
+  // Externo: otra pestaña, sin acceso a esta ventana, y avisado en el nombre accesible.
+  play: async ({ canvas }) => {
+    const enlace = canvas.getByRole('link', { name: 'Portal de transparencia (se abre en otra pestaña)' });
+    await expect(enlace).toHaveAttribute('target', '_blank');
+    await expect(enlace).toHaveAttribute('rel', 'noopener noreferrer');
+  },
+});
+
+/* ---------- Teclado: una historia por fila del contrato ---------- */
+
+export const Foco = meta.story({
+  // Tab: lleva el foco al enlace. Anillo de --foco-ancho separado --foco-separacion (WCAG 2.4.7).
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    const enlace = canvas.getByRole('link', { name: 'Portal de transparencia' });
+    await expect(enlace).toHaveFocus();
+    await expectAnilloDeFoco(enlace);
+  },
+});
+
+// Navegación espía: Intro sigue el enlace sin sacar la prueba de Storybook.
+const navegar = fn();
+
+export const TecladoIntro = meta.story({
+  name: 'Teclado: Intro',
+  decorators: [
+    (Story) => (
+      <RouterProvider navigate={navegar}>
+        <Story />
+      </RouterProvider>
+    ),
+  ],
+  beforeEach: () => navegar.mockClear(),
+  // Intro: sigue el enlace hasta su destino.
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('link', { name: 'Portal de transparencia' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+    await expect(navegar).toHaveBeenCalledWith('#portal-de-transparencia', undefined);
+  },
+});
+
+export const MenuContextual = meta.story({
+  name: 'Teclado: Mayúsculas + F10',
+  // Mayúsculas + F10: el menú contextual lo da el navegador porque es un <a href> nativo.
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    const enlace = canvas.getByRole('link', { name: 'Portal de transparencia' });
+    await userEvent.keyboard('{Shift>}{F10}{/Shift}');
+    await expect(enlace.tagName).toBe('A');
+    await expect(enlace).toHaveAttribute('href', '#portal-de-transparencia');
+    await expect(enlace).toHaveFocus();
+  },
+});
+
+/* ---------- Revisión visual: la Matriz de la Ficha, en claro y en oscuro ---------- */
+
+const TONOS = ['por-defecto', 'sobre-marca'] as const;
+
+function Matriz() {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', gap: 'var(--espacio-4)' }}>
+      {TONOS.map((tono) => (
+        <div key={tono} style={{ display: 'contents' }}>
+          <Enlace tono={tono} href="#portal-de-transparencia">
+            Portal de transparencia
+          </Enlace>
+          <Enlace tono={tono} href="https://www.transparencia.gob.es" externo>
+            Portal de transparencia
+          </Enlace>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Sin expectObjetivoMinimo: desviación aprobada en el contrato (enlace en línea, WCAG 2.5.8).
+export const MatrizVariantes = meta.story({
+  name: 'Matriz',
+  render: () => <Matriz />,
+});
+
+export const ModoOscuro = meta.story({
+  name: 'Modo oscuro',
+  globals: { theme: 'oscuro' },
+  // Fuera del menú lateral: el modo se cambia en la barra superior. Sigue en la página
+  // de documentación y en los tests, que pasan axe en oscuro.
+  tags: ['!dev'],
+  render: () => <Matriz />,
+});

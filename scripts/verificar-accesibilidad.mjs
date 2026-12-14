@@ -130,7 +130,11 @@ async function revisar(dir) {
     if (interactiva && !/\bexpectAnilloDeFoco\(/.test(historias)) {
       errores.push(`${nombre}.stories.tsx: ninguna historia comprueba el anillo de foco (expectAnilloDeFoco)`);
     }
-    if (interactiva && !/\bexpectObjetivoMinimo\(/.test(historias)) {
+    // Una desviación aprobada puede eximir de los 44 px (p. ej., un enlace en línea, como permite WCAG 2.5.8).
+    const eximeObjetivo = desviaciones.some(
+      (d) => d.exime === 'objetivo-minimo' && d.motivo?.trim() && d.aprobada?.trim(),
+    );
+    if (interactiva && !eximeObjetivo && !/\bexpectObjetivoMinimo\(/.test(historias)) {
       errores.push(`${nombre}.stories.tsx: ninguna historia comprueba el objetivo mínimo (expectObjetivoMinimo)`);
     }
   }

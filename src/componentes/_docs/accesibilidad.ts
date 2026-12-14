@@ -36,6 +36,11 @@ export type Desviacion = {
   motivo: string;
   /** Quién y cuándo la aprobó: «Carmen, 2026-12-12». */
   aprobada: string;
+  /**
+   * Regla de Axolotl de la que exime, si alguna. Con 'objetivo-minimo', el verificador deja de exigir
+   * expectObjetivoMinimo (p. ej., un enlace en línea, que WCAG 2.5.8 exime). Solo vale con motivo y aprobación.
+   */
+  exime?: 'objetivo-minimo';
 };
 
 export type ContratoAccesibilidad = {

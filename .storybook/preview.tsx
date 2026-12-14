@@ -53,6 +53,19 @@ export default definePreview({
   },
   parameters: {
     docs: { container: ContenedorDocs },
+    // Menú lateral: en cada componente, la Especificación va primero y después sus historias,
+    // aunque Storybook la haya indexado más tarde (por ejemplo, al crearla con el servidor en marcha).
+    options: {
+      storySort: {
+        order: [
+          'Portada',
+          'Fundamentos',
+          ['Introducción', 'Color', 'Tipografía', 'Espacio y forma'],
+          'Componentes',
+          ['*', ['Especificación', '*']],
+        ],
+      },
+    },
     controls: {
       matchers: {
        color: /(background|color)$/i,
