@@ -105,5 +105,8 @@ export const MatrizVariantes = meta.story({
 export const ModoOscuro = meta.story({
   name: 'Modo oscuro',
   globals: { theme: 'oscuro' },
+  // Fuera del menú lateral: el modo se cambia en la barra superior. Sigue en la página
+  // de documentación y en los tests, que pasan axe en oscuro.
+  tags: ['!dev'],
   render: () => <Matriz />,
 });
