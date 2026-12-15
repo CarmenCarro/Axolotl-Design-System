@@ -1,0 +1,110 @@
+/* Selector · solo tokens. Los estados vienen de React Aria como atributos data-*:
+   [data-invalid] = Error, [data-disabled] = Deshabilitado, [data-open] = Abierto,
+   [data-focus-visible] en el botón = Foco; en las opciones, [data-focused] = activa y [data-selected] = elegida. */
+
+.selector-ds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  color: var(--color-texto-neutra-primaria);
+}
+
+/* Botón del selector: 44 px de alto como mínimo, borde UI/Borde de 1 px. */
+.selector-ds__caja {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-block-size: var(--objetivo-minimo);
+  padding-inline: var(--espacio-3);
+  border: var(--borde-ancho) solid var(--color-ui-borde);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-base);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.selector-ds__valor {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Foco y Abierto: borde de 2 px en Bordes/Foco. El foco de teclado añade el anillo. */
+.selector-ds__caja[data-focus-visible],
+.selector-ds[data-open] .selector-ds__caja {
+  border-width: var(--borde-ancho-fuerte);
+  border-color: var(--color-bordes-foco);
+}
+
+.selector-ds__caja[data-focus-visible] {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+}
+
+/* Error: borde de 2 px en Bordes/Semánticos/Error y mensaje con icono y texto. */
+.selector-ds[data-invalid] .selector-ds__caja {
+  border-width: var(--borde-ancho-fuerte);
+  border-color: var(--color-bordes-semanticos-error);
+}
+
+.selector-ds__error {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  color: var(--color-texto-semantica-error);
+}
+
+/* Deshabilitado: colores propios, nunca opacidad. */
+.selector-ds[data-disabled] .selector-ds__etiqueta {
+  color: var(--color-ui-texto-deshabilitado);
+}
+
+.selector-ds[data-disabled] .selector-ds__caja {
+  border-color: var(--color-bordes-neutro-base);
+  background-color: var(--color-fondos-neutro-medio);
+  color: var(--color-ui-texto-deshabilitado);
+  cursor: default;
+}
+
+/* Lista: tan ancha como el botón, separada espacio/1, con la sombra de las capas flotantes. */
+.selector-ds__lista {
+  box-sizing: border-box;
+  inline-size: var(--trigger-width);
+  margin-block-start: var(--espacio-1);
+  padding: var(--espacio-1);
+  border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-base);
+  box-shadow: 0 var(--espacio-1) var(--espacio-3) var(--color-sombra);
+  color: var(--color-texto-neutra-primaria);
+}
+
+.selector-ds__opciones {
+  outline: none;
+}
+
+/* Opción: 44 px de alto como mínimo. */
+.selector-ds__opcion {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  min-block-size: var(--objetivo-minimo);
+  padding-inline: var(--espacio-3);
+  outline: none;
+  cursor: pointer;
+}
+
+/* Activa (al recorrer con flechas o ratón): fondo Neutro/Medio. */
+.selector-ds__opcion[data-focused],
+.selector-ds__opcion[data-hovered] {
+  background-color: var(--color-fondos-neutro-medio);
+}
+
+/* Elegida: fondo de acento, negrita y marca. */
+.selector-ds__opcion[data-selected] {
+  background-color: var(--color-fondos-acento-primario);
+  color: var(--color-texto-neutra-acento);
+}

@@ -1,0 +1,207 @@
+import { expect, fn, screen, waitFor } from 'storybook/test';
+import preview from '../../../.storybook/preview';
+import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { Selector } from './Selector';
+
+const TAMANOS = ['Todos', 'Chico', 'Mediano', 'Grande'];
+const ALCALDIAS = [
+  'Álvaro Obregón', 'Azcapotzalco', 'Benito Juárez', 'Coyoacán', 'Cuajimalpa', 'Cuauhtémoc', 'Gustavo A. Madero', 'Iztacalco',
+  'Iztapalapa', 'Magdalena Contreras', 'Miguel Hidalgo', 'Milpa Alta', 'Tláhuac', 'Tlalpan', 'Venustiano Carranza', 'Xochimilco',
+];
+
+const meta = preview.meta({
+  component: Selector,
+  // Cualquier violación de axe hace fallar el test, en claro y en oscuro.
+  parameters: { a11y: { test: 'error' } },
+  args: { etiqueta: 'Tamaño', opciones: TAMANOS, defaultValue: 'Todos', onChange: fn() },
+});
+
+/** La lista se abre en un popover fuera del lienzo: se busca en toda la página. */
+const lista = () => screen.findByRole('listbox');
+const opcion = (nombre: string) => screen.getByRole('option', { name: nombre });
+
+/* ---------- Estados de Figma ---------- */
+
+export const Normal = meta.story({});
+
+export const ErrorSelector = meta.story({
+  name: 'Error',
+  args: { etiqueta: 'Alcaldía', opciones: ALCALDIAS, defaultValue: undefined, error: 'Elige una alcaldía.' },
+  play: async ({ canvas }) => {
+    const boton = canvas.getByRole('button', { name: /Alcaldía/ });
+    await expect(boton).toHaveAccessibleDescription('Elige una alcaldía.');
+  },
+});
+
+export const Deshabilitado = meta.story({
+  args: { isDisabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: /Tamaño/ })).toBeDisabled();
+  },
+});
+
+export const Abierto = meta.story({
+  args: { defaultOpen: true },
+  parameters: { docs: { story: { height: 'calc(var(--objetivo-minimo) * 6)' } } },
+  // Opciones de 44 px; la elegida lleva aria-selected.
+  play: async () => {
+    await lista();
+    await expect(opcion('Todos')).toHaveAttribute('aria-selected', 'true');
+    await expectObjetivoMinimo(screen.getAllByRole('option'));
+  },
+});
+
+/* ---------- Teclado: una historia por fila del contrato ---------- */
+
+export const Foco = meta.story({
+  // Tab: lleva el foco al botón. Anillo de --foco-ancho separado --foco-separacion (WCAG 2.4.7).
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    const boton = canvas.getByRole('button', { name: /Tamaño/ });
+    await expect(boton).toHaveFocus();
+    await expectAnilloDeFoco(boton);
+  },
+});
+
+export const TecladoAbrir = meta.story({
+  name: 'Teclado: abrir',
+  // Intro, Espacio, Flecha abajo o Flecha arriba: abre la lista con el foco en la opción elegida.
+  play: async ({ canvas, userEvent }) => {
+    const boton = canvas.getByRole('button', { name: /Tamaño/ });
+    for (const tecla of ['{Enter}', ' ', '{ArrowDown}', '{ArrowUp}']) {
+      boton.focus();
+      await userEvent.keyboard(tecla);
+      await lista();
+      await waitFor(() => expect(opcion('Todos')).toHaveFocus());
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(boton).toHaveFocus());
+    }
+  },
+});
+
+export const TecladoFlechas = meta.story({
+  name: 'Teclado: flechas',
+  // Flecha abajo o Flecha arriba: recorre las opciones.
+  play: async ({ canvas, userEvent }) => {
+    canvas.getByRole('button', { name: /Tamaño/ }).focus();
+    await userEvent.keyboard('{Enter}');
+    await lista();
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect(opcion('Chico')).toHaveFocus());
+    await userEvent.keyboard('{ArrowUp}');
+    await waitFor(() => expect(opcion('Todos')).toHaveFocus());
+  },
+});
+
+export const TecladoInicioFin = meta.story({
+  name: 'Teclado: Inicio y Fin',
+  // Inicio o Fin: primera o última opción.
+  play: async ({ canvas, userEvent }) => {
+    canvas.getByRole('button', { name: /Tamaño/ }).focus();
+    await userEvent.keyboard('{Enter}');
+    await lista();
+    await userEvent.keyboard('{End}');
+    await waitFor(() => expect(opcion('Grande')).toHaveFocus());
+    await userEvent.keyboard('{Home}');
+    await waitFor(() => expect(opcion('Todos')).toHaveFocus());
+  },
+});
+
+export const TecladoPaginas = meta.story({
+  name: 'Teclado: RePág y AvPág',
+  args: { etiqueta: 'Alcaldía', opciones: ALCALDIAS, defaultValue: 'Álvaro Obregón' },
+  // RePág o AvPág: salta una página de opciones.
+  play: async ({ canvas, userEvent }) => {
+    canvas.getByRole('button', { name: /Alcaldía/ }).focus();
+    await userEvent.keyboard('{Enter}');
+    await lista();
+    await userEvent.keyboard('{PageDown}');
+    await waitFor(() => expect(opcion('Álvaro Obregón')).not.toHaveFocus());
+    await expect(screen.getAllByRole('option').indexOf(document.activeElement as HTMLElement)).toBeGreaterThan(1);
+    await userEvent.keyboard('{PageUp}');
+    await waitFor(() => expect(opcion('Álvaro Obregón')).toHaveFocus());
+  },
+});
+
+export const TecladoEscribir = meta.story({
+  name: 'Teclado: escribir',
+  // Escribir: va a la opción por sus letras; con la lista cerrada, la elige sin abrirla.
+  play: async ({ canvas, userEvent, args }) => {
+    const boton = canvas.getByRole('button', { name: /Tamaño/ });
+    boton.focus();
+    await userEvent.keyboard('g');
+    await waitFor(() => expect(boton).toHaveTextContent('Grande'));
+    await expect(args.onChange).toHaveBeenLastCalledWith('Grande');
+    await userEvent.keyboard('{Enter}');
+    await lista();
+    await userEvent.keyboard('m');
+    await waitFor(() => expect(opcion('Mediano')).toHaveFocus());
+  },
+});
+
+export const TecladoElegir = meta.story({
+  name: 'Teclado: elegir',
+  // Intro o Espacio con la lista abierta: elige y cierra; el foco vuelve al botón.
+  play: async ({ canvas, userEvent, args }) => {
+    const boton = canvas.getByRole('button', { name: /Tamaño/ });
+    boton.focus();
+    await userEvent.keyboard('{Enter}');
+    await lista();
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(boton).toHaveFocus());
+    await expect(boton).toHaveTextContent('Chico');
+    await userEvent.keyboard('{Enter}');
+    await lista();
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard(' ');
+    await waitFor(() => expect(boton).toHaveTextContent('Mediano'));
+    await expect(args.onChange).toHaveBeenLastCalledWith('Mediano');
+  },
+});
+
+export const TecladoEscape = meta.story({
+  name: 'Teclado: Esc',
+  // Esc: cierra sin cambiar; el foco vuelve al botón.
+  play: async ({ canvas, userEvent, args }) => {
+    const boton = canvas.getByRole('button', { name: /Tamaño/ });
+    boton.focus();
+    await userEvent.keyboard('{Enter}');
+    await lista();
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(boton).toHaveFocus());
+    await expect(boton).toHaveTextContent('Todos');
+    await expect(args.onChange).not.toHaveBeenCalled();
+  },
+});
+
+/* ---------- Revisión visual: la Matriz de la Ficha, en claro y en oscuro ---------- */
+
+function Matriz() {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--espacio-5)' }}>
+      <Selector etiqueta="Tamaño" opciones={TAMANOS} defaultValue="Todos" />
+      <Selector etiqueta="Alcaldía" opciones={ALCALDIAS} error="Elige una alcaldía." />
+      <Selector etiqueta="Tamaño" opciones={TAMANOS} defaultValue="Todos" isDisabled />
+    </div>
+  );
+}
+
+export const MatrizVariantes = meta.story({
+  name: 'Matriz',
+  render: () => <Matriz />,
+  // WCAG 2.5.8: todos los botones miden al menos --objetivo-minimo.
+  play: async ({ canvas }) => {
+    await expectObjetivoMinimo(canvas.getAllByRole('button'));
+  },
+});
+
+export const ModoOscuro = meta.story({
+  name: 'Modo oscuro',
+  globals: { theme: 'oscuro' },
+  // Fuera del menú lateral: el modo se cambia en la barra superior. Sigue en la página
+  // de documentación y en los tests, que pasan axe en oscuro.
+  tags: ['!dev'],
+  render: () => <Matriz />,
+});
