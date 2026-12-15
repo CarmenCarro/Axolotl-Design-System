@@ -1,0 +1,111 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
+import { ListBox, ListBoxItem } from 'react-aria-components';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas } from '../_docs/Ficha';
+import { Icono } from '../Icono';
+import { accesibilidad } from './Selector.accesibilidad';
+import { Selector } from './Selector';
+import * as SelectorStories from './Selector.stories';
+
+<Meta of={SelectorStories} name="Especificación" />
+
+export const TAMANOS = ['Todos', 'Chico', 'Mediano', 'Grande'];
+
+{/* Estado Abierto sin popover: la lista estática, con los mismos estilos, para que la página no quede bloqueada. */}
+export const SelectorAbierto = () => (
+  <div style={{ inlineSize: 'calc(var(--espacio-8) * 4)' }}>
+    <Selector etiqueta="Tamaño" opciones={TAMANOS} defaultValue="Todos" />
+    <div className="selector-ds__lista" style={{ inlineSize: '100%' }}>
+      <ListBox aria-label="Tamaño" className="selector-ds__opciones" selectionMode="single" defaultSelectedKeys={['Todos']}>
+        {TAMANOS.map((opcion) => (
+          <ListBoxItem key={opcion} id={opcion} className="selector-ds__opcion">
+            {({ isSelected }) => (
+              <>
+                <span className={isSelected ? 'cuerpo-fuerte' : 'cuerpo-base'}>{opcion}</span>
+                {isSelected && <Icono nombre="check" />}
+              </>
+            )}
+          </ListBoxItem>
+        ))}
+      </ListBox>
+    </div>
+  </div>
+);
+
+<CabeceraFicha
+  nombre="Selector"
+  descripcion="Elige una opción de una lista. Se usa en los filtros de la galería y en la alcaldía del formulario."
+  figma="https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1428"
+/>
+
+## Variantes
+
+Cinco estados, incluido Abierto con la lista de opciones. Propiedades: Etiqueta, Valor, Mensaje de error.
+
+### Normal
+
+<Canvas of={SelectorStories.Normal} />
+
+### Error
+
+<Canvas of={SelectorStories.ErrorSelector} />
+
+### Deshabilitado
+
+<Canvas of={SelectorStories.Deshabilitado} />
+
+### Abierto
+
+La opción activa lleva fondo Neutro/Medio; la elegida, fondo de acento, negrita y una marca. Ábrelo con Intro, Espacio o las flechas.
+
+<SelectorAbierto />
+
+### Matriz en claro y en oscuro
+
+<Canvas of={SelectorStories.MatrizVariantes} />
+
+<Canvas of={SelectorStories.ModoOscuro} />
+
+## Anatomía
+
+<Anatomia
+  ejemplo={<SelectorAbierto />}
+  partes={[
+    { nombre: 'Etiqueta', selector: '.selector-ds__etiqueta', lado: 'izquierda', explicacion: 'Siempre visible, estilo Etiqueta.' },
+    { nombre: 'Botón del selector', selector: '.selector-ds__caja', lado: 'derecha', explicacion: '44 px de alto. Muestra la opción elegida y una flecha.' },
+    { nombre: 'Lista', selector: '.selector-ds__lista', lado: 'izquierda', explicacion: 'Opciones de 44 px. La elegida lleva fondo de acento, texto en negritas y una marca: no depende solo del color.' },
+  ]}
+/>
+
+## Uso
+
+<HazNoHagas
+  haz={[
+    'Empieza con una opción neutra como «Todos» en los filtros.',
+    'Ordena las opciones de forma lógica (chico, mediano, grande).',
+    'Anuncia cuántos resultados quedan al cambiar un filtro.',
+  ]}
+  noHagas={[
+    'No uses selector para tres opciones o menos; usa radios visibles.',
+    'No cambies de página al elegir una opción.',
+    'No uses el marcador como etiqueta.',
+  ]}
+/>
+
+## Accesibilidad
+
+<Accesibilidad contrato={accesibilidad} />
+
+## Código
+
+<Source
+  language="tsx"
+  code={`import { Selector } from './componentes';
+
+<Selector
+  etiqueta="Tamaño"
+  opciones={['Todos', 'Chico', 'Mediano', 'Grande']}
+  defaultValue="Todos"
+/>`}
+/>
+
+<Controls of={SelectorStories.Normal} />
