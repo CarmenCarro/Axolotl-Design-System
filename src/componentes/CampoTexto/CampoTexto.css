@@ -1,0 +1,83 @@
+/* Campo de texto · solo tokens. Los estados vienen de React Aria como atributos data-*:
+   [data-invalid] = Error, [data-disabled] = Deshabilitado, [data-readonly] = Solo lectura,
+   y el foco del input ([data-focused]) pinta la caja. */
+
+.campo-texto-ds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  color: var(--color-texto-neutra-primaria);
+}
+
+.campo-texto-ds__etiqueta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}
+
+.campo-texto-ds__opcional,
+.campo-texto-ds__ayuda {
+  color: var(--color-texto-neutra-secundaria);
+}
+
+/* Caja: 44 px de alto como mínimo, borde UI/Borde de 1 px. */
+.campo-texto-ds__caja {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-block-size: var(--objetivo-minimo);
+  padding-inline: var(--espacio-3);
+  border: var(--borde-ancho) solid var(--color-ui-borde);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-base);
+}
+
+.campo-texto-ds__valor {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}
+
+/* Foco: borde de 2 px en Bordes/Foco y anillo de --foco-ancho separado --foco-separacion. */
+.campo-texto-ds__caja:has(.campo-texto-ds__valor[data-focused]) {
+  border-width: var(--borde-ancho-fuerte);
+  border-color: var(--color-bordes-foco);
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+}
+
+/* Error: borde de 2 px en Bordes/Semánticos/Error, y mensaje con icono y texto en Texto/Semántica/Error. */
+.campo-texto-ds[data-invalid] .campo-texto-ds__caja {
+  border-width: var(--borde-ancho-fuerte);
+  border-color: var(--color-bordes-semanticos-error);
+}
+
+.campo-texto-ds__error {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  color: var(--color-texto-semantica-error);
+}
+
+/* Deshabilitado: colores propios, nunca opacidad. */
+.campo-texto-ds[data-disabled] .campo-texto-ds__etiqueta {
+  color: var(--color-ui-texto-deshabilitado);
+}
+
+.campo-texto-ds[data-disabled] .campo-texto-ds__caja {
+  border-color: var(--color-bordes-neutro-base);
+  background-color: var(--color-fondos-neutro-medio);
+  color: var(--color-ui-texto-deshabilitado);
+}
+
+/* Solo lectura: sin borde, fondo Neutro/Sutil. Se puede seleccionar y copiar. */
+.campo-texto-ds[data-readonly] .campo-texto-ds__caja {
+  border-color: transparent;
+  background-color: var(--color-fondos-neutro-sutil);
+  color: var(--color-ui-texto-solo-lectura);
+}

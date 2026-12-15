@@ -1,0 +1,129 @@
+import { expect, fn } from 'storybook/test';
+import preview from '../../../.storybook/preview';
+import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { CampoTexto } from './CampoTexto';
+
+const meta = preview.meta({
+  component: CampoTexto,
+  // Cualquier violación de axe hace fallar el test, en claro y en oscuro.
+  parameters: { a11y: { test: 'error' } },
+  args: {
+    etiqueta: 'Nombre',
+    ayuda: 'Como aparece en tu identificación.',
+    defaultValue: 'Francisco',
+    onChange: fn(),
+  },
+});
+
+/* ---------- Estados de Figma ---------- */
+
+export const Normal = meta.story({});
+
+export const ErrorCampo = meta.story({
+  name: 'Error',
+  args: { defaultValue: '', error: 'Escribe tu nombre.' },
+  // El error se une al campo (aria-describedby, tras la ayuda) y lo marca como no válido.
+  play: async ({ canvas }) => {
+    const campo = canvas.getByRole('textbox', { name: 'Nombre' });
+    await expect(campo).toHaveAttribute('aria-invalid', 'true');
+    await expect(campo).toHaveAccessibleDescription('Como aparece en tu identificación. Escribe tu nombre.');
+  },
+});
+
+export const Deshabilitado = meta.story({
+  args: { isDisabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox', { name: 'Nombre' })).toBeDisabled();
+  },
+});
+
+export const SoloLectura = meta.story({
+  name: 'Solo lectura',
+  args: { isReadOnly: true },
+  // Se puede enfocar y leer, pero no cambiar.
+  play: async ({ canvas, userEvent, args }) => {
+    const campo = canvas.getByRole('textbox', { name: 'Nombre' });
+    await expect(campo).toHaveAttribute('readonly');
+    await userEvent.tab();
+    await expect(campo).toHaveFocus();
+    await userEvent.keyboard('X');
+    await expect(campo).toHaveValue('Francisco');
+    await expect(args.onChange).not.toHaveBeenCalled();
+  },
+});
+
+/* ---------- Propiedades booleanas de Figma ---------- */
+
+export const Opcional = meta.story({
+  args: { etiqueta: 'Segundo apellido', ayuda: undefined, defaultValue: '', opcional: true },
+  // «(opcional)» forma parte del nombre accesible.
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox', { name: 'Segundo apellido (opcional)' })).toBeInTheDocument();
+  },
+});
+
+export const ConIcono = meta.story({
+  name: 'Con icono',
+  args: { etiqueta: 'Buscar por nombre', ayuda: undefined, defaultValue: '', icono: true },
+});
+
+/* ---------- Teclado: una historia por fila del contrato ---------- */
+
+export const Foco = meta.story({
+  // Tab: lleva el foco al campo y, otra vez, lo saca. Anillo en la caja (WCAG 2.4.7).
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const campo = canvas.getByRole('textbox', { name: 'Nombre' });
+    await userEvent.tab();
+    await expect(campo).toHaveFocus();
+    await expectAnilloDeFoco(canvasElement.querySelector('.campo-texto-ds__caja') as Element);
+    await userEvent.tab();
+    await expect(campo).not.toHaveFocus();
+  },
+});
+
+export const TecladoEscribir = meta.story({
+  name: 'Teclado: Escribir',
+  args: { defaultValue: '' },
+  // Escribir: edita el valor.
+  play: async ({ canvas, userEvent, args }) => {
+    const campo = canvas.getByRole('textbox', { name: 'Nombre' });
+    await userEvent.tab();
+    await userEvent.keyboard('Rosa');
+    await expect(campo).toHaveValue('Rosa');
+    await expect(args.onChange).toHaveBeenLastCalledWith('Rosa');
+  },
+});
+
+/* ---------- Revisión visual: la Matriz de la Ficha, en claro y en oscuro ---------- */
+
+function Matriz() {
+  const comun = { etiqueta: 'Nombre', ayuda: 'Como aparece en tu identificación.', defaultValue: 'Francisco' };
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--espacio-5)' }}>
+      <CampoTexto {...comun} />
+      <CampoTexto {...comun} error="Escribe tu nombre." />
+      <CampoTexto {...comun} etiqueta="Buscar por nombre" ayuda={undefined} defaultValue="" icono />
+      <CampoTexto {...comun} isDisabled />
+      <CampoTexto {...comun} isReadOnly />
+      <CampoTexto {...comun} etiqueta="Segundo apellido" ayuda={undefined} defaultValue="" opcional />
+    </div>
+  );
+}
+
+export const MatrizVariantes = meta.story({
+  name: 'Matriz',
+  render: () => <Matriz />,
+  // WCAG 2.5.8: todas las cajas miden al menos --objetivo-minimo.
+  play: async ({ canvasElement }) => {
+    await expectObjetivoMinimo([...canvasElement.querySelectorAll('.campo-texto-ds__caja')]);
+  },
+});
+
+export const ModoOscuro = meta.story({
+  name: 'Modo oscuro',
+  globals: { theme: 'oscuro' },
+  // Fuera del menú lateral: el modo se cambia en la barra superior. Sigue en la página
+  // de documentación y en los tests, que pasan axe en oscuro.
+  tags: ['!dev'],
+  render: () => <Matriz />,
+});
