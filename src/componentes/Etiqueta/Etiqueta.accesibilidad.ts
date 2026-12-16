@@ -18,6 +18,10 @@ export const accesibilidad = {
       nota: 'Lo pone quien agrupa las etiquetas (la Tarjeta de ejemplar), con cada Etiqueta en un li.',
     },
   ],
+  lector: [
+    { momento: 'Llega a la lista con el cursor del lector: oye su nombre.', anuncio: 'list, Características', historia: 'LectorLista' },
+    { momento: 'Lee cada etiqueta: solo el texto, el icono no se oye.', anuncio: 'Hembra', historia: 'LectorLista' },
+  ],
   wcag: ['1.1.1', '1.3.1', '1.4.1', '1.4.3', '4.1.2'],
   desviaciones: [],
   pruebasManuales: [

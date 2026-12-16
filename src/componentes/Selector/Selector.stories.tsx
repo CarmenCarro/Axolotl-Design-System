@@ -1,6 +1,7 @@
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { iniciarLector } from '../_pruebas/lector';
 import { Selector } from './Selector';
 
 const TAMANOS = ['Todos', 'Chico', 'Mediano', 'Grande'];
@@ -173,6 +174,58 @@ export const TecladoEscape = meta.story({
     await waitFor(() => expect(boton).toHaveFocus());
     await expect(boton).toHaveTextContent('Todos');
     await expect(args.onChange).not.toHaveBeenCalled();
+  },
+});
+
+/* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
+
+export const LectorFoco = meta.story({
+  name: 'Lector: foco',
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('button, Todos Tamaño, not expanded, has popup listbox');
+  },
+});
+
+export const LectorError = meta.story({
+  name: 'Lector: error',
+  args: { etiqueta: 'Alcaldía', opciones: ALCALDIAS, defaultValue: undefined, error: 'Elige una alcaldía.' },
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('button, Selecciona una opción Alcaldía, Elige una alcaldía., not expanded, has popup listbox');
+  },
+});
+
+export const LectorElegir = meta.story({
+  name: 'Lector: abrir, recorrer y elegir',
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.paso('Intro', async () => {
+      await userEvent.keyboard('{Enter}');
+      await lista();
+    });
+    await lector.expectAnuncio('option, Todos, selected, position 1, set size 4');
+    await lector.paso('Flecha abajo', () => userEvent.keyboard('{ArrowDown}'));
+    await lector.expectAnuncio('option, Chico, not selected, position 2, set size 4');
+    await lector.paso('Intro', () => userEvent.keyboard('{Enter}'));
+    await lector.expectAnuncio('button, Chico Tamaño, not expanded, has popup listbox');
+  },
+});
+
+export const LectorEscape = meta.story({
+  name: 'Lector: Esc',
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.paso('Intro', async () => {
+      await userEvent.keyboard('{Enter}');
+      await lista();
+    });
+    await lector.paso('Esc', () => userEvent.keyboard('{Escape}'));
+    await lector.expectAnuncio('button, Todos Tamaño, not expanded, has popup listbox');
   },
 });
 

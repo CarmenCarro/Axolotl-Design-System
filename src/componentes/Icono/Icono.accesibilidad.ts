@@ -26,6 +26,9 @@ export const accesibilidad = {
       nota: 'Sale de su texto visible (Botón, Enlace, Aviso…). El icono solo refuerza lo que el texto ya dice.',
     },
   ],
+  lector: [
+    { momento: 'Lee un icono junto a su texto con el cursor del lector: solo se oye el texto.', anuncio: 'Adoptado', historia: 'LectorDecorativo' },
+  ],
   wcag: ['1.1.1', '1.4.11', '4.1.2'],
   desviaciones: [],
   pruebasManuales: [

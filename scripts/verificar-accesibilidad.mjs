@@ -4,6 +4,8 @@
 // - Tiene sus cinco archivos: Nombre.tsx, .css, .stories.tsx, .mdx y .accesibilidad.ts.
 // - Su contrato cita un patrón de la APG (o justifica por qué no hay ninguno).
 // - Cada fila de teclado apunta a una historia que existe y tiene `play`.
+// - Cada fila del lector de pantalla apunta a una historia con `play` que comprueba ese anuncio
+//   exacto con `expectAnuncio` (src/componentes/_pruebas/lector.ts).
 // - Las historias hacen fallar los tests con cualquier violación de axe (a11y.test 'error')
 //   y tienen una historia en modo oscuro.
 // - Si es interactiva, alguna historia comprueba el anillo de foco y el objetivo mínimo
@@ -87,7 +89,7 @@ async function revisar(dir) {
     return errores;
   }
 
-  const { patron, sinPatron, practicas = [], interactiva, teclado = [], aria = [], wcag = [], desviaciones = [] } =
+  const { patron, sinPatron, practicas = [], interactiva, teclado = [], aria = [], lector = [], wcag = [], desviaciones = [] } =
     contrato;
   if (patron) {
     if (!patron.url?.startsWith(URL_APG)) errores.push(`El patrón no enlaza a la APG (${URL_APG}…): ${patron.url}`);
@@ -102,6 +104,7 @@ async function revisar(dir) {
   if (typeof interactiva !== 'boolean') errores.push('Falta `interactiva` (true o false)');
   if (interactiva && teclado.length === 0) errores.push('Es interactiva y el contrato no tiene filas de teclado');
   if (aria.length === 0) errores.push('El contrato no tiene roles, estados ni propiedades (aria)');
+  if (lector.length === 0) errores.push('El contrato no dice qué anuncia el lector de pantalla (lector)');
   if (wcag.length === 0) errores.push('El contrato no cita criterios WCAG');
   for (const c of wcag) if (!/^\d\.\d+\.\d+$/.test(c)) errores.push(`Criterio WCAG mal escrito: ${c}`);
   for (const d of desviaciones) {
@@ -124,6 +127,17 @@ async function revisar(dir) {
       else if (!/\bplay\s*:/.test(bloque)) errores.push(`Teclado «${fila.teclas}»: la historia ${fila.historia} no tiene play`);
       else if (!/userEvent\.(keyboard|tab)\(/.test(bloque)) {
         errores.push(`Teclado «${fila.teclas}»: ${fila.historia} no pulsa ninguna tecla (userEvent.keyboard o userEvent.tab)`);
+      }
+    }
+    for (const fila of lector) {
+      const bloque = bloqueHistoria(historias, fila.historia);
+      const donde = `Lector «${fila.momento}»`;
+      if (!fila.anuncio?.trim()) errores.push(`${donde}: falta el anuncio`);
+      else if (!bloque) errores.push(`${donde}: no existe la historia ${fila.historia}`);
+      else if (!/\bplay\s*:/.test(bloque)) errores.push(`${donde}: la historia ${fila.historia} no tiene play`);
+      else if (!/\biniciarLector\(/.test(bloque)) errores.push(`${donde}: ${fila.historia} no arranca el lector (iniciarLector)`);
+      else if (!bloque.includes(`expectAnuncio(${JSON.stringify(fila.anuncio)}`) && !bloque.includes(`expectAnuncio('${fila.anuncio}'`)) {
+        errores.push(`${donde}: ${fila.historia} no comprueba el anuncio «${fila.anuncio}» (lector.expectAnuncio)`);
       }
     }
     // Lo que axe no comprueba: anillo de foco visible y objetivo mínimo.

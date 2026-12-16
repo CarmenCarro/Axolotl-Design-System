@@ -1,6 +1,7 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { iniciarLector } from '../_pruebas/lector';
 import { Icono } from '../Icono';
 import { Boton } from './Boton';
 
@@ -66,6 +67,37 @@ export const TecladoEspacio = meta.story({
     await expect(canvas.getByRole('button', { name: 'Enviar solicitud' })).toHaveFocus();
     await userEvent.keyboard(' ');
     await expect(args.onPress).toHaveBeenCalledTimes(1);
+  },
+});
+
+/* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
+
+export const LectorFoco = meta.story({
+  name: 'Lector: foco',
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('button, Enviar solicitud');
+  },
+});
+
+export const LectorConIcono = meta.story({
+  name: 'Lector: con icono',
+  args: { children: 'Conocerle', icono: <Icono nombre="heart" /> },
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('button, Conocerle');
+  },
+});
+
+export const LectorDeshabilitado = meta.story({
+  name: 'Lector: deshabilitado',
+  args: { isDisabled: true },
+  play: async () => {
+    const lector = await iniciarLector();
+    await lector.leerSiguiente();
+    await lector.expectAnuncio('button, Enviar solicitud, disabled');
   },
 });
 

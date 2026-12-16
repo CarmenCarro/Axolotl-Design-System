@@ -2,6 +2,7 @@ import { RouterProvider } from 'react-aria-components';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { expectAnilloDeFoco } from '../_pruebas/accesibilidad';
+import { iniciarLector } from '../_pruebas/lector';
 import { Enlace } from './Enlace';
 
 const meta = preview.meta({
@@ -73,6 +74,27 @@ export const MenuContextual = meta.story({
     await expect(enlace.tagName).toBe('A');
     await expect(enlace).toHaveAttribute('href', '#portal-de-transparencia');
     await expect(enlace).toHaveFocus();
+  },
+});
+
+/* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
+
+export const LectorFoco = meta.story({
+  name: 'Lector: foco',
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('link, Portal de transparencia');
+  },
+});
+
+export const LectorExterno = meta.story({
+  name: 'Lector: externo',
+  args: { externo: true, href: 'https://www.transparencia.gob.es' },
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('link, Portal de transparencia (se abre en otra pestaña)');
   },
 });
 

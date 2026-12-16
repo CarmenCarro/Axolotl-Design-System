@@ -1,6 +1,7 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { iniciarLector } from '../_pruebas/lector';
 import { CampoTexto } from './CampoTexto';
 
 const meta = preview.meta({
@@ -91,6 +92,47 @@ export const TecladoEscribir = meta.story({
     await userEvent.keyboard('Rosa');
     await expect(campo).toHaveValue('Rosa');
     await expect(args.onChange).toHaveBeenLastCalledWith('Rosa');
+  },
+});
+
+/* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
+
+export const LectorFoco = meta.story({
+  name: 'Lector: foco',
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('textbox, Nombre, Francisco, Como aparece en tu identificación.');
+  },
+});
+
+export const LectorError = meta.story({
+  name: 'Lector: error',
+  args: { defaultValue: '', error: 'Escribe tu nombre.' },
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('textbox, Nombre, Como aparece en tu identificación. Escribe tu nombre., invalid');
+  },
+});
+
+export const LectorSoloLectura = meta.story({
+  name: 'Lector: solo lectura',
+  args: { isReadOnly: true },
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('textbox, Nombre, Francisco, Como aparece en tu identificación., read only');
+  },
+});
+
+export const LectorOpcional = meta.story({
+  name: 'Lector: opcional',
+  args: { etiqueta: 'Segundo apellido', ayuda: undefined, defaultValue: '', opcional: true },
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('textbox, Segundo apellido (opcional)');
   },
 });
 

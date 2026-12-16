@@ -26,12 +26,14 @@ export type SelectorProps = Omit<SelectProps<object, 'single'>, 'className' | 's
   defaultValue?: Key | null;
   /** Se llama al elegir otra opción. */
   onChange?: (value: Key | null) => void;
+  /** Texto del botón cuando no hay opción elegida. Se oye junto a la etiqueta. */
+  placeholder?: string;
 };
 
 /** Elige una opción de una lista de cuatro o más. Con tres o menos, usa Opción (radio). */
-export function Selector({ etiqueta, opciones, error, ...props }: SelectorProps) {
+export function Selector({ etiqueta, opciones, error, placeholder = 'Selecciona una opción', ...props }: SelectorProps) {
   return (
-    <Select {...props} isInvalid={Boolean(error)} validationBehavior="aria" className="selector-ds">
+    <Select {...props} placeholder={placeholder} isInvalid={Boolean(error)} validationBehavior="aria" className="selector-ds">
       {({ isOpen }) => (
         <>
           <Label className="selector-ds__etiqueta etiqueta">{etiqueta}</Label>

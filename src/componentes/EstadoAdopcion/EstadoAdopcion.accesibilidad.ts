@@ -18,6 +18,9 @@ export const accesibilidad = {
     },
     { elemento: 'el icono', atributo: 'aria-hidden="true"', nota: 'Decorativo: search, hourglass o heart. Lo pone el Icono.' },
   ],
+  lector: [
+    { momento: 'Lee el estado con el cursor del lector: solo el texto, el icono no se oye.', anuncio: 'Buscando familia', historia: 'LectorLectura' },
+  ],
   wcag: ['1.1.1', '1.3.1', '1.4.1', '1.4.3', '1.4.11', '4.1.2'],
   desviaciones: [],
   pruebasManuales: [

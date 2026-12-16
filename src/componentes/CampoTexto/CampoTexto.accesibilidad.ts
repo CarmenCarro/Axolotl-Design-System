@@ -19,6 +19,24 @@ export const accesibilidad = {
     { elemento: 'input', atributo: 'readonly / disabled', nota: 'Atributos nativos en Solo lectura y Deshabilitado. Solo lectura sigue recibiendo foco.' },
     { elemento: 'los iconos', atributo: 'aria-hidden="true"', nota: 'La lupa y el icono del error son decorativos. Los pone el Icono.' },
   ],
+  lector: [
+    {
+      momento: 'Llega con Tab: oye la etiqueta, el valor y la ayuda.',
+      anuncio: 'textbox, Nombre, Francisco, Como aparece en tu identificación.',
+      historia: 'LectorFoco',
+    },
+    {
+      momento: 'Llega con Tab a un campo con error: oye la ayuda, el error y que no es válido.',
+      anuncio: 'textbox, Nombre, Como aparece en tu identificación. Escribe tu nombre., invalid',
+      historia: 'LectorError',
+    },
+    {
+      momento: 'Llega con Tab a un campo de solo lectura.',
+      anuncio: 'textbox, Nombre, Francisco, Como aparece en tu identificación., read only',
+      historia: 'LectorSoloLectura',
+    },
+    { momento: 'Llega con Tab a un campo opcional.', anuncio: 'textbox, Segundo apellido (opcional)', historia: 'LectorOpcional' },
+  ],
   wcag: ['1.3.1', '1.4.3', '1.4.11', '2.1.1', '2.4.6', '2.4.7', '2.5.3', '2.5.8', '3.3.1', '3.3.2', '3.3.3', '4.1.2'],
   desviaciones: [],
   pruebasManuales: [
