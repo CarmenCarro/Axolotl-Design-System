@@ -325,3 +325,40 @@ describe('CSS: solo tokens', () => {
     );
   });
 });
+
+describe('Lector de pantalla: cada anuncio se prueba', () => {
+  test('falla si el contrato no dice qué anuncia el lector', () => {
+    fallaCon(
+      { [CONTRATO]: (t) => t.replace(/lector: \[[\s\S]*?\n {2}\],\n {2}wcag/, 'lector: [],\n  wcag') },
+      /no dice qué anuncia el lector de pantalla/,
+    );
+  });
+
+  test('falla si una fila apunta a una historia que no existe', () => {
+    fallaCon(
+      { [CONTRATO]: sustituye("historia: 'LectorFoco'", "historia: 'LectorInventado'") },
+      /Lector «Llega con Tab: oye que es un botón y su nombre\.»: no existe la historia LectorInventado/,
+    );
+  });
+
+  test('falla si la historia no arranca el lector', () => {
+    fallaCon(
+      { [HISTORIAS]: sustituye('    const lector = await iniciarLector();\n    await lector.paso', '    const lector = { paso: async () => {}, expectAnuncio: async () => {} };\n    await lector.paso') },
+      /LectorFoco no arranca el lector/,
+    );
+  });
+
+  test('falla si la historia comprueba otro anuncio que el del contrato', () => {
+    fallaCon(
+      { [HISTORIAS]: sustituye("expectAnuncio('button, Enviar solicitud')", "expectAnuncio('button, Enviar')") },
+      /LectorFoco no comprueba el anuncio «button, Enviar solicitud»/,
+    );
+  });
+
+  test('falla si cambia el anuncio del contrato y no la historia', () => {
+    fallaCon(
+      { [CONTRATO]: sustituye("anuncio: 'button, Conocerle'", "anuncio: 'button, Conocer a Blanca'") },
+      /LectorConIcono no comprueba el anuncio «button, Conocer a Blanca»/,
+    );
+  });
+});

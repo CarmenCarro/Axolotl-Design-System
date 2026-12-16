@@ -1,5 +1,6 @@
 import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import { iniciarLector } from '../_pruebas/lector';
 import { Etiqueta } from './Etiqueta';
 
 const meta = preview.meta({
@@ -21,21 +22,40 @@ export const Energia = meta.story({ name: 'Energía', args: { icono: 'battery', 
 
 /* ---------- Agrupadas: una lista con nombre, como en la Tarjeta ---------- */
 
-export const Caracteristicas = meta.story({
-  name: 'Características',
-  render: () => (
+function ListaCaracteristicas() {
+  return (
     <ul aria-label="Características" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--espacio-2)', padding: 0, margin: 0, listStyle: 'none' }}>
       <li><Etiqueta icono="venus">Hembra</Etiqueta></li>
       <li><Etiqueta icono="ruler">Mediano</Etiqueta></li>
       <li><Etiqueta icono="cake">Adulto</Etiqueta></li>
       <li><Etiqueta icono="battery">Energía media</Etiqueta></li>
     </ul>
-  ),
+  );
+}
+
+export const Caracteristicas = meta.story({
+  name: 'Características',
+  render: () => <ListaCaracteristicas />,
   // La lista se anuncia con su nombre y el número de elementos; los iconos no se leen.
   play: async ({ canvas }) => {
     const lista = canvas.getByRole('list', { name: 'Características' });
     await expect(canvas.getAllByRole('listitem')).toHaveLength(4);
     for (const icono of lista.querySelectorAll('svg')) await expect(icono).toHaveAttribute('aria-hidden', 'true');
+  },
+});
+
+/* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
+
+export const LectorLista = meta.story({
+  name: 'Lector: lista',
+  render: () => <ListaCaracteristicas />,
+  play: async () => {
+    const lector = await iniciarLector();
+    await lector.leerSiguiente();
+    await lector.expectAnuncio('list, Características');
+    await lector.leerSiguiente();
+    await lector.leerSiguiente();
+    await lector.expectAnuncio('Hembra');
   },
 });
 

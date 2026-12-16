@@ -1,5 +1,6 @@
 import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import { iniciarLector } from '../_pruebas/lector';
 import { EstadoAdopcion } from './EstadoAdopcion';
 
 const meta = preview.meta({
@@ -24,6 +25,18 @@ export const BuscandoFamilia = meta.story({
 export const EnProceso = meta.story({ name: 'En proceso de adopción', args: { estado: 'en-proceso' } });
 
 export const Adoptado = meta.story({ args: { estado: 'adoptado' } });
+
+/* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
+
+export const LectorLectura = meta.story({
+  name: 'Lector: lectura',
+  args: { estado: 'buscando' },
+  play: async () => {
+    const lector = await iniciarLector();
+    await lector.leerSiguiente();
+    await lector.expectAnuncio('Buscando familia');
+  },
+});
 
 /* ---------- Revisión visual: la Matriz de la Ficha, en claro y en oscuro ---------- */
 

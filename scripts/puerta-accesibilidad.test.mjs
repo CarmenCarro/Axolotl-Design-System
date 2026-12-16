@@ -5,7 +5,8 @@
 // y pasa los tests de Storybook (axe + play) sobre todas a la vez. Comprueba que:
 //
 // - la copia sin cambios pasa;
-// - cada copia rota falla exactamente en la historia y por el motivo esperados.
+// - cada copia rota falla exactamente en la historia y por el motivo esperados, también las que
+//   solo ve el lector de pantalla (un anuncio que no es el del contrato).
 //
 // Tarda alrededor de un minuto, porque arranca Vitest con el navegador. Borra las copias al acabar.
 // Uso: npm run test:puerta
@@ -46,7 +47,8 @@ const CASOS = {
   teclado: {
     descripcion: 'botón fuera del orden de tabulación (WCAG 2.1.1)',
     cambios: { 'Boton.tsx': ['<Button {...props}', '<Button {...props} excludeFromTabOrder'] },
-    play: ['foco', 'teclado-intro', 'teclado-espacio'],
+    // El lector virtual tampoco llega con Tab: también fallan sus historias de foco.
+    play: ['foco', 'teclado-intro', 'teclado-espacio', 'lector-foco', 'lector-con-icono'],
   },
   'foco-oculto': {
     descripcion: 'anillo de foco quitado (WCAG 2.4.7)',
@@ -54,6 +56,12 @@ const CASOS = {
       'Boton.css': ['outline: var(--foco-ancho) solid var(--color-bordes-foco);', 'outline: none;'],
     },
     play: ['foco'],
+  },
+  anuncio: {
+    descripcion: 'botón que se anuncia como conmutador sin serlo (WCAG 4.1.2), que axe deja pasar',
+    // aria-pressed es válido en un botón, así que axe no ve nada; el lector anuncia «not pressed».
+    cambios: { 'Boton.tsx': ['<Button {...props}', '<Button {...props} aria-pressed={false}'] },
+    play: ['lector-foco', 'lector-con-icono', 'lector-deshabilitado'],
   },
   objetivo: {
     descripcion: 'botón más bajo que --objetivo-minimo (WCAG 2.5.8)',

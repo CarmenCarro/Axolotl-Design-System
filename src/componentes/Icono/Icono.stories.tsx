@@ -1,5 +1,6 @@
 import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import { iniciarLector } from '../_pruebas/lector';
 import { Icono } from './Icono';
 import { NOMBRES_ICONO } from './iconos';
 
@@ -20,6 +21,24 @@ export const Predeterminado = meta.story({
     const svg = canvasElement.querySelector('svg');
     await expect(svg).toHaveAttribute('aria-hidden', 'true');
     await expect(svg).not.toHaveAttribute('tabindex');
+  },
+});
+
+/* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
+
+export const LectorDecorativo = meta.story({
+  name: 'Lector: decorativo',
+  render: (args) => (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--espacio-2)' }}>
+      <Icono {...args} />
+      Adoptado
+    </span>
+  ),
+  play: async () => {
+    const lector = await iniciarLector();
+    await lector.leerSiguiente();
+    await lector.expectAnuncio('Adoptado');
+    await lector.expectSinAnuncio('heart');
   },
 });
 

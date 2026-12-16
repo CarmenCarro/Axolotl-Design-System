@@ -1,6 +1,6 @@
 ---
 name: crear-componente-storybook
-description: Receta para pasar una componente del Figma del Axolotl Design System a código React con React Aria y documentarla en Storybook, siguiendo su patrón de la APG (WAI-ARIA Authoring Practices). Escribe un contrato de teclado y ARIA, crea la componente, una historia por variante y estado, una historia que prueba cada tecla, y una página de especificación con los cinco apartados de la Ficha de Figma. Úsala cuando pidan crear, pasar a código, implementar o documentar una componente en Storybook o en React.
+description: Receta para pasar una componente del Figma del Axolotl Design System a código React con React Aria y documentarla en Storybook, siguiendo su patrón de la APG (WAI-ARIA Authoring Practices). Escribe un contrato de teclado, ARIA y lector de pantalla, crea la componente, una historia por variante y estado, una historia que prueba cada tecla, las pruebas con lector de pantalla que salen de la APG, y una página de especificación con los cinco apartados de la Ficha de Figma. Úsala cuando pidan crear, pasar a código, implementar o documentar una componente en Storybook o en React.
 ---
 
 # Crear una componente en Storybook
@@ -13,10 +13,10 @@ Una componente está terminada cuando tiene estos cinco archivos en `src/compone
 
 | Archivo | Qué es |
 |---|---|
-| `<Nombre>.accesibilidad.ts` | El **contrato de accesibilidad**: patrón APG, teclado, ARIA, WCAG, desviaciones y pruebas manuales. |
+| `<Nombre>.accesibilidad.ts` | El **contrato de accesibilidad**: patrón APG, teclado, ARIA, lector de pantalla, WCAG, desviaciones y pruebas manuales. |
 | `<Nombre>.tsx` + `index.ts` | La componente, sobre React Aria Components. |
 | `<Nombre>.css` | Sus estilos, solo con tokens. |
-| `<Nombre>.stories.tsx` | Una historia por variante y estado, una por fila de teclado, la Matriz y el Modo oscuro. |
+| `<Nombre>.stories.tsx` | Una historia por variante y estado, una por fila de teclado, las del lector de pantalla, la Matriz y el Modo oscuro. |
 | `<Nombre>.mdx` | La página «Especificación», con los cinco apartados de la Ficha de Figma. |
 
 Ejemplo completo: [plantillas/Boton/](plantillas/Boton/). Copia su **forma**, nunca su diseño: los colores, medidas y textos salen siempre de Figma.
@@ -25,6 +25,7 @@ Ejemplo completo: [plantillas/Boton/](plantillas/Boton/). Copia su **forma**, nu
 
 - **Sigue el patrón APG** de la componente: su teclado y sus roles, estados y propiedades ARIA. El contrato se escribe antes que el código.
 - **Toda fila de teclado se prueba.** Cada tecla del contrato tiene una historia con `play` que la pulsa y comprueba el resultado.
+- **Todo anuncio del lector se prueba.** Cada fila `lector` del contrato tiene una historia con `play` que arranca el lector virtual y comprueba ese anuncio exacto con `lector.expectAnuncio`.
 - **axe bloquea.** El `meta` de cada componente lleva `parameters: { a11y: { test: 'error' } }`. Nunca se baja ese nivel para que un test pase.
 - **Mismos nombres que Figma** en la componente, sus props y sus valores (`variante="principal"`), con el nombre en código del Índice (`Boton`, `CampoTexto`).
 - **Imágenes reales.** Las fotos e ilustraciones de las historias y la documentación son las de Figma, descargadas al proyecto. Nunca dibujos, marcadores ni imágenes inventadas.
@@ -54,9 +55,10 @@ Si falta un dato o algo no cuadra (por ejemplo, el Índice nombra una prop que l
 1. Elige el patrón con la tabla de [references/apg.md](references/apg.md). Si la componente no está en la tabla, o dudas, lee la página del patrón en la APG.
 2. Mira qué hace sola la base de React Aria y qué tiene que hacer el componente (nombre accesible, `aria-describedby`, iconos…).
 3. Compara la APG, React Aria y el apartado Teclado y Accesibilidad de la Ficha de Figma.
-4. Escribe `<Nombre>.accesibilidad.ts` con el formato de [references/contrato.md](references/contrato.md).
+4. **Planifica las pruebas con lector de pantalla** con [references/lector.md](references/lector.md): de cada tecla que mueve el foco o cambia un estado, y de cada rol, estado y propiedad del patrón, sale un momento con lo que se tiene que oír (rol, nombre, estado, descripción, posición). Usa su tabla por patrón como mínimo. Escríbelos en palabras en el `momento` de cada fila `lector`; la frase exacta (`anuncio`) se copia en el paso 6, cuando ya existe la historia. Traduce cada momento a lo que diría VoiceOver o NVDA en español y apúntalo en `pruebasManuales`.
+5. Escribe `<Nombre>.accesibilidad.ts` con el formato de [references/contrato.md](references/contrato.md).
 
-Si las tres fuentes no coinciden, pregunta en **una sola** ronda de `AskUserQuestion`, con tu propuesta como opción recomendada. Si se aprueba una desviación, apúntala en `desviaciones` con el nombre de quien la aprueba y la fecha. Si coinciden, sigue sin parar.
+Si las tres fuentes no coinciden (también en lo que se tiene que oír), pregunta en **una sola** ronda de `AskUserQuestion`, con tu propuesta como opción recomendada. Si se aprueba una desviación, apúntala en `desviaciones` con el nombre de quien la aprueba y la fecha. Si coinciden, sigue sin parar.
 
 ### 4. Dependencias y tokens
 
@@ -86,6 +88,7 @@ Sigue [references/historias.md](references/historias.md) y la plantilla [Boton.s
 - Una por fila del contrato de teclado, con `play`, `userEvent.tab()` o `userEvent.keyboard()` y `expect`.
 - `MatrizVariantes` (todas las variantes por todos los estados que se pueden pintar) y `ModoOscuro` (`globals: { theme: 'oscuro' }`, con `tags: ['!dev']` para que no salga en el menú lateral).
 - Lo que axe no mira: `Foco` llama a `expectAnilloDeFoco` y `MatrizVariantes` a `expectObjetivoMinimo` (`src/componentes/_pruebas/accesibilidad.ts`).
+- Lo que oye un lector de pantalla: una historia `Lector…` por cada momento planificado en el paso 3, con `iniciarLector` y `lector.expectAnuncio` (`src/componentes/_pruebas/lector.ts`; ver [references/historias.md](references/historias.md#lector-de-pantalla)). Escribe primero la historia, ábrela en Storybook y compara la pestaña «Lector de pantalla» con lo planificado: si el contenido coincide, copia la frase exacta en `anuncio`; si falta o sobra algo, es un fallo de la componente (ver «Buenas prácticas» en [references/lector.md](references/lector.md)).
 
 ### 7. Página de especificación
 
@@ -97,6 +100,7 @@ Abre Storybook con `preview_start` (configuración `storybook` de `.claude/launc
 
 - Compárala con la captura de Figma: tamaños, colores, espacios y textos.
 - Navega solo con el teclado: el orden del foco y el anillo se ven bien.
+- Abre la pestaña «Lector de pantalla»: muestra lo que anuncia cada paso del `play` y, después, lo que se anuncia mientras navegas a mano. Que cada anuncio tenga rol, nombre y estado, sin iconos ni textos sueltos.
 
 ### 9. Verificar
 
@@ -119,6 +123,7 @@ Di en pocas líneas:
 
 - Los archivos creados y el patrón APG que sigue, con su enlace.
 - Las desviaciones aprobadas, si las hay.
-- Las **pruebas manuales** del contrato que siguen pendientes (lector de pantalla, zoom): los tests no las cubren.
+- Qué comprueban las pruebas de lector (los momentos del contrato) y lo que el lector virtual encontró y se arregló o quedó como desviación.
+- Las **pruebas manuales** del contrato que siguen pendientes (VoiceOver, NVDA, zoom): el lector virtual no los sustituye.
 - Cualquier diferencia con Figma que hayas encontrado y no se haya resuelto.
 - Y siempre: «Usa la skill /ui-review para ver las componentes cambiadas en Storybook».

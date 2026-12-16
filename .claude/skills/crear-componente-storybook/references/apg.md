@@ -38,6 +38,7 @@ Si una componente nueva no está en la tabla, busca su patrón en el índice [ht
 
 - **Teclado.** Cada tecla obligatoria del patrón es una fila. Las opcionales también, salvo que decidas no implementarlas: entonces van a `desviaciones`. Tab y Mayús+Tab se ponen siempre para todo lo que recibe foco.
 - **Roles, estados y propiedades.** Cada uno es una fila de `aria`. Di en la nota si lo pone React Aria o el componente.
+- **Lector de pantalla.** De cada tecla que mueve el foco o cambia un estado, y de cada fila de `aria`, sale lo que se tiene que oír. Cómo planificarlo y qué se oye en cada patrón: [lector.md](lector.md).
 - **Nombre accesible.** De dónde sale, y qué pasa si la componente se repite o solo tiene icono ([names-and-descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)).
 - **Sin patrón.** `patron: null`, el motivo en `sinPatron` y las prácticas que sí aplican. Si no es interactiva, `interactiva: false` y `teclado: []`.
 

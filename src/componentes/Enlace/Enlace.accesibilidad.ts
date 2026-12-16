@@ -34,6 +34,14 @@ export const accesibilidad = {
     },
     { elemento: 'el icono externo', atributo: 'aria-hidden="true"', nota: 'Icono external-link, decorativo. Lo pone el Icono.' },
   ],
+  lector: [
+    { momento: 'Llega con Tab.', anuncio: 'link, Portal de transparencia', historia: 'LectorFoco' },
+    {
+      momento: 'Llega con Tab a un enlace externo: avisa de que abre otra pestaña.',
+      anuncio: 'link, Portal de transparencia (se abre en otra pestaña)',
+      historia: 'LectorExterno',
+    },
+  ],
   wcag: ['1.4.1', '1.4.3', '1.4.11', '2.1.1', '2.4.4', '2.4.7', '2.5.3', '2.5.8', '4.1.2'],
   desviaciones: [
     {

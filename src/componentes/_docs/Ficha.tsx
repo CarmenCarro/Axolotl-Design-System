@@ -183,9 +183,9 @@ export function HazNoHagas({ haz, noHagas }: { haz: string[]; noHagas: string[] 
 
 const URL_PRACTICAS = 'https://www.w3.org/WAI/ARIA/apg/practices/';
 
-/** Pinta el contrato de accesibilidad: patrón APG, teclado, ARIA, WCAG, desviaciones y pruebas manuales. */
+/** Pinta el contrato de accesibilidad: patrón APG, teclado, ARIA, lector de pantalla, WCAG, desviaciones y pruebas manuales. */
 export function Accesibilidad({ contrato }: { contrato: ContratoAccesibilidad }) {
-  const { patron, sinPatron, practicas, baseReactAria, interactiva, teclado, aria, wcag, desviaciones, pruebasManuales } =
+  const { patron, sinPatron, practicas, baseReactAria, interactiva, teclado, aria, lector, wcag, desviaciones, pruebasManuales } =
     contrato;
   return (
     <Raiz>
@@ -291,6 +291,38 @@ export function Accesibilidad({ contrato }: { contrato: ContratoAccesibilidad })
           </table>
         </section>
 
+        <section className="ficha__tarjeta" aria-labelledby="ficha-lector">
+          <h3 id="ficha-lector" className="titulo-3">
+            Lector de pantalla
+          </h3>
+          <p className="cuerpo-pequeno ficha__apoyo">
+            Lo que anuncia el lector virtual de Guidepup, en inglés y con su orden. Cada fila la comprueba una historia; la
+            transcripción completa está en la pestaña «Lector de pantalla» de cada historia.
+          </p>
+          <table className="ficha__tabla cuerpo-base">
+            <thead>
+              <tr>
+                <th scope="col">Momento</th>
+                <th scope="col">Anuncio</th>
+                <th scope="col">Historia que lo prueba</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lector.map((f) => (
+                <tr key={`${f.historia}-${f.anuncio}`}>
+                  <td>{f.momento}</td>
+                  <td>
+                    <code className="ficha__codigo">{f.anuncio}</code>
+                  </td>
+                  <td>
+                    <code className="ficha__codigo">{f.historia}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
         <section className="ficha__tarjeta" aria-labelledby="ficha-wcag">
           <h3 id="ficha-wcag" className="titulo-3">
             Criterios WCAG 2.2
@@ -324,7 +356,7 @@ export function Accesibilidad({ contrato }: { contrato: ContratoAccesibilidad })
             Pruebas manuales
           </h3>
           <p className="cuerpo-pequeno ficha__apoyo">
-            Los tests automáticos no oyen un lector de pantalla. Esto se comprueba a mano antes de cada versión.
+            El lector virtual no es VoiceOver ni NVDA. Esto se comprueba a mano, con lectores reales, antes de cada versión.
           </p>
           <ul className="cuerpo-base">
             {pruebasManuales.map((p) => (

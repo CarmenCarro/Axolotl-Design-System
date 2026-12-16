@@ -6,6 +6,10 @@
 - [ ] El contrato tiene todas las teclas y todos los roles, estados y propiedades de esa página, o están en `desviaciones`.
 - [ ] Si la APG, React Aria y Figma no coincidían, lo he preguntado antes de escribir código.
 - [ ] Cada desviación tiene motivo y quién la aprobó.
+- [ ] He planificado las filas `lector` con `lector.md` antes de escribir código: una por cada tecla que mueve el foco o cambia un estado, y todo rol, estado y propiedad de `aria` se oye en alguna.
+- [ ] Cubren al menos lo de la tabla de su patrón en `lector.md` (foco, error, deshabilitado, seleccionado, abrir, elegir, regiones vivas).
+- [ ] Lo decorativo no se oye (`expectSinAnuncio`) y las colecciones dicen la posición.
+- [ ] `pruebasManuales` tiene la frase esperada en español con VoiceOver y NVDA para cada momento.
 
 ## Componente
 
@@ -27,6 +31,8 @@
 - [ ] `MatrizVariantes` y `ModoOscuro`.
 - [ ] Las historias de teclado empiezan sin foco y buscan por rol y nombre.
 - [ ] `Foco` llama a `expectAnilloDeFoco` y `MatrizVariantes` a `expectObjetivoMinimo`.
+- [ ] Cada fila `lector` tiene su historia con `iniciarLector` y `lector.expectAnuncio` con la frase exacta.
+- [ ] He leído la pestaña «Lector de pantalla» y su contenido coincide con lo planificado. Lo que no coincidía lo he arreglado o apuntado como desviación, no copiado.
 
 ## Documentación
 

@@ -29,6 +29,18 @@ export type FilaAria = {
   nota: string;
 };
 
+export type FilaLector = {
+  /** Qué hace la persona, en presente: «Llega con Tab.», «Abre la lista con Intro.», «Lee la lista con el cursor.» */
+  momento: string;
+  /**
+   * Frase exacta que anuncia el lector virtual de Guidepup (en inglés, con su orden), copiada de la
+   * pestaña «Lector de pantalla» de Storybook: «button, Enviar solicitud».
+   */
+  anuncio: string;
+  /** Nombre exportado de la historia cuyo `play` la comprueba con `lector.expectAnuncio`. */
+  historia: string;
+};
+
 export type Desviacion = {
   /** Qué no sigue la APG. */
   que: string;
@@ -60,6 +72,8 @@ export type ContratoAccesibilidad = {
   interactiva: boolean;
   teclado: FilaTeclado[];
   aria: FilaAria[];
+  /** Lo que anuncia el lector virtual en cada momento de la interacción. Lo prueban las historias. */
+  lector: FilaLector[];
   /** Criterios WCAG 2.2 que se cumplen y se citan en la documentación: «2.1.1». */
   wcag: string[];
   desviaciones: Desviacion[];

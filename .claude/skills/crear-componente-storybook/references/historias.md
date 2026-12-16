@@ -76,6 +76,33 @@ await expectObjetivoMinimo(canvas.getAllByRole('button'));
 
 En una componente interactiva, las dos son obligatorias: el verificador falla si falta alguna. Si una componente pinta el foco de otra forma (por ejemplo, en el contenedor y no en el `input`), pasa a `expectAnilloDeFoco` el elemento que lleva el anillo.
 
+## Lector de pantalla
+
+El lector virtual de Guidepup (`@guidepup/virtual-screen-reader`) calcula, desde el DOM del navegador, lo que anunciaría un lector al moverse el foco o el cursor de lectura. Las ayudas están en `src/componentes/_pruebas/lector.ts`:
+
+```tsx
+import { iniciarLector } from '../_pruebas/lector';
+
+export const LectorFoco = meta.story({
+  name: 'Lector: foco',
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    // Cada paso: la acción (con el userEvent de Storybook) y lo que se anuncia después.
+    await lector.paso('Tab', () => userEvent.tab());
+    // La frase exacta de la fila `lector` del contrato.
+    await lector.expectAnuncio('button, Enviar solicitud');
+  },
+});
+```
+
+- Una historia `Lector…` (con `name: 'Lector: …'`) por momento del contrato. Varias filas pueden ir en la misma historia si son pasos seguidos (abrir, recorrer y elegir).
+- Mueve el foco con `userEvent` de Storybook dentro de `lector.paso('Nombre de la tecla', …)`. El nombre de la tecla es el de la Ficha: «Tab», «Intro», «Flecha abajo», «Esc».
+- Lo que no recibe foco (deshabilitado, texto, listas) se lee con `lector.leerSiguiente()`, como Control + Opción + Flecha derecha en VoiceOver.
+- `lector.expectSinAnuncio('heart')` comprueba que algo no se oye (un icono decorativo).
+- El lector se para solo al acabar la historia. Si un popover sale fuera del lienzo, el lector lo oye igual: escucha todo el documento.
+- Qué momentos probar y qué se tiene que oír en cada patrón: [lector.md](lector.md). El contenido sale de ahí; de la pestaña solo se copia la forma exacta de la frase.
+- Las frases van en inglés y con el orden de Guidepup («button, Todos Tamaño, not expanded, has popup listbox»). No las traduzcas: se comparan tal cual. Lo que diría VoiceOver en español va en `pruebasManuales`.
+
 ## Componentes no interactivas
 
-`interactiva: false` y `teclado: []`. Basta con una historia por variante, `MatrizVariantes` y `ModoOscuro`. axe sigue comprobando contraste, estructura e imágenes sin `alt`.
+`interactiva: false` y `teclado: []`. Basta con una historia por variante, `MatrizVariantes`, `ModoOscuro` y una historia `Lector…` que la lea con `lector.leerSiguiente()`. axe sigue comprobando contraste, estructura e imágenes sin `alt`.

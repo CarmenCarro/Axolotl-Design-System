@@ -1,6 +1,7 @@
 import { definePreview, type Decorator } from '@storybook/react-vite'
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
+import addonLector from './lector/preview';
 import { ContenedorDocs } from './ContenedorDocs';
 import { TEMAS, type Tema } from './temas';
 import '../src/tokens/fuentes';
@@ -34,7 +35,8 @@ const conTema: Decorator = (Story, context) => {
 };
 
 export default definePreview({
-  addons: [addonA11y(), addonDocs()],
+  // addonLector: pestaña «Lector de pantalla» y lector virtual de src/componentes/_pruebas/lector.ts.
+  addons: [addonA11y(), addonDocs(), addonLector()],
   decorators: [conTema],
   // Modos de la colección Primitivos de Figma: Light y Dark.
   globalTypes: {

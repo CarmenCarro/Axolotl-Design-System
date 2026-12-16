@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineMain } from '@storybook/react-vite/node';
 
 export default defineMain({
@@ -14,5 +15,18 @@ export default defineMain({
     "@storybook/addon-docs",
     "@storybook/addon-themes"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // El lector virtual (src/componentes/_pruebas/lector.ts) trae su propio user-event, que choca con el
+  // de Storybook. Se cambia por uno vacío: ver .storybook/lector/user-event-vacio.ts.
+  async viteFinal(config) {
+    const alias = { find: /^@testing-library\/user-event$/, replacement: fileURLToPath(new URL('./lector/user-event-vacio.ts', import.meta.url)) };
+    const previos = config.resolve?.alias ?? [];
+    return {
+      ...config,
+      resolve: {
+        ...config.resolve,
+        alias: Array.isArray(previos) ? [...previos, alias] : [...Object.entries(previos).map(([find, replacement]) => ({ find, replacement })), alias],
+      },
+    };
+  },
 });

@@ -3,6 +3,8 @@
 import { addons } from 'storybook/manager-api';
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events';
 import { themes } from 'storybook/theming';
+// Pestaña «Lector de pantalla» del panel de Storybook.
+import './lector/manager';
 
 type Globals = { theme?: 'claro' | 'oscuro' };
 

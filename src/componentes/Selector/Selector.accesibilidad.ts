@@ -37,6 +37,38 @@ export const accesibilidad = {
     { elemento: 'button', atributo: 'aria-describedby / aria-invalid', nota: 'El mensaje de error, si lo hay. Lo pone React Aria.' },
     { elemento: 'la flecha, la marca y el icono del error', atributo: 'aria-hidden="true"', nota: 'Decorativos. Los pone el Icono.' },
   ],
+  lector: [
+    {
+      momento: 'Llega con Tab: oye la opción elegida, la etiqueta y que abre una lista.',
+      anuncio: 'button, Todos Tamaño, not expanded, has popup listbox',
+      historia: 'LectorFoco',
+    },
+    {
+      momento: 'Abre la lista con Intro: oye la opción elegida y su posición.',
+      anuncio: 'option, Todos, selected, position 1, set size 4',
+      historia: 'LectorElegir',
+    },
+    {
+      momento: 'Baja con Flecha abajo: oye la opción activa, sin elegir.',
+      anuncio: 'option, Chico, not selected, position 2, set size 4',
+      historia: 'LectorElegir',
+    },
+    {
+      momento: 'Elige con Intro: la lista se cierra y oye el botón con el nuevo valor.',
+      anuncio: 'button, Chico Tamaño, not expanded, has popup listbox',
+      historia: 'LectorElegir',
+    },
+    {
+      momento: 'Llega con Tab a un selector con error y sin opción elegida: oye el marcador, la etiqueta y el error.',
+      anuncio: 'button, Selecciona una opción Alcaldía, Elige una alcaldía., not expanded, has popup listbox',
+      historia: 'LectorError',
+    },
+    {
+      momento: 'Cierra con Esc: vuelve al botón sin cambiar el valor.',
+      anuncio: 'button, Todos Tamaño, not expanded, has popup listbox',
+      historia: 'LectorEscape',
+    },
+  ],
   wcag: ['1.3.1', '1.4.1', '1.4.3', '1.4.11', '2.1.1', '2.4.3', '2.4.6', '2.4.7', '2.5.3', '2.5.8', '3.3.1', '3.3.2', '4.1.2'],
   desviaciones: [
     {
