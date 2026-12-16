@@ -1,10 +1,10 @@
 # Checklist final
 
-## Puerta APG
+## Contrato
 
-- [ ] He leído hoy, en vivo, la página del patrón APG (o de las prácticas, si no hay patrón).
+- [ ] El patrón APG sale de la tabla de `apg.md` o de su página.
 - [ ] El contrato tiene todas las teclas y todos los roles, estados y propiedades de esa página, o están en `desviaciones`.
-- [ ] La usuaria aprobó el contrato antes de que escribiera código.
+- [ ] Si la APG, React Aria y Figma no coincidían, lo he preguntado antes de escribir código.
 - [ ] Cada desviación tiene motivo y quién la aprobó.
 
 ## Componente
@@ -15,6 +15,8 @@
 - [ ] Todo lo interactivo mide al menos `--objetivo-minimo` de alto (y de ancho si es cuadrado).
 - [ ] Foco con `--foco-ancho`, `--foco-separacion` y `--color-bordes-foco`.
 - [ ] Deshabilitado con colores propios, sin opacidad.
+- [ ] Las imágenes son las de Figma, descargadas en `ejemplos/` y en tamaño para web.
+- [ ] Si puede quedarse sin contenido, tiene el estado vacío de Figma y la historia `Vacio`.
 - [ ] El CSS solo usa `var(--…)`.
 - [ ] La componente está en `src/componentes/index.ts`.
 
