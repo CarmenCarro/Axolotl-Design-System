@@ -7,7 +7,7 @@ La APG (WAI-ARIA Authoring Practices Guide) dice cómo se tiene que comportar ca
 
 ## Qué patrón lleva cada componente
 
-Esta tabla solo sirve para empezar. La decisión se toma después de **leer la página en vivo**.
+Empieza por esta tabla. Si la componente no está o dudas, lee la página del patrón.
 
 | Figma | Código | Patrón APG | Prácticas | Base en React Aria |
 |---|---|---|---|---|
@@ -18,12 +18,12 @@ Esta tabla solo sirve para empezar. La decisión se toma después de **leer la p
 | Opción (radio) | `GrupoRadio` / `Radio` | [radio](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) | keyboard-interface | `RadioGroup`, `Radio` |
 | Opción (casilla) | `Casilla` | [checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | — | `Checkbox` |
 | Interruptor | `Interruptor` | [switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) | — | `Switch` |
-| Aviso | `Aviso` | [alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) para error y alerta; `role="status"` para éxito e información (WCAG 4.1.3) | — | ninguna |
+| Aviso | `Aviso` | [alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/): `role="alert"` en Error y Alerta, `role="status"` en Éxito e Información (WCAG 4.1.3). Solo si el aviso aparece tras una acción: uno que ya está al cargar la página no lleva rol. La región tiene que existir antes de que cambie su texto, o el lector puede no anunciarla. | — | ninguna |
 | Migas de pan | `Migas` | [breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) | landmark-regions | `Breadcrumbs` |
 | Botón de página | `Paginacion` | ninguno (`nav` + botones, `aria-current="page"`) | landmark-regions, names-and-descriptions | `Button` |
 | Indicador de pasos | `IndicadorPasos` | ninguno (`ol`, `aria-current="step"`) | structural-roles | ninguna |
 | Cabecera, Pie de página, Marca | `Cabecera`, `Pie`, `Marca` | [landmarks](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/); Marca es un [link](https://www.w3.org/WAI/ARIA/apg/patterns/link/) | landmark-regions | `Link` en Marca |
-| Galería de fotos / Miniatura | `GaleriaFotos` / `Miniatura` | por decidir: [radio](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) o [toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/). Mira qué rol pinta `ToggleButtonGroup` con selección única y pregunta. | keyboard-interface | `ToggleButtonGroup`, `ToggleButton` |
+| Galería de fotos / Miniatura | `GaleriaFotos` / `Miniatura` | [toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) con miniaturas `ToggleButton` (`aria-pressed`): Tab entra una vez, las flechas mueven el foco, Intro o Espacio eligen. `ToggleButtonGroup` con selección única pinta radios, no `aria-pressed`. | keyboard-interface | `Toolbar`, `ToggleButton` |
 | Etiqueta, Estado de adopción | `Etiqueta`, `EstadoAdopcion` | ninguno: no son interactivas | structural-roles | ninguna |
 | Tarjeta de ejemplar | `TarjetaEjemplar` | ninguno (`article` con un único enlace principal) | structural-roles, names-and-descriptions | ninguna |
 | Icono | `Icono` | ninguno: siempre decorativo | hiding-semantics | ninguna |
@@ -34,18 +34,12 @@ Las 7 prácticas: landmark-regions, names-and-descriptions, keyboard-interface, 
 
 Si una componente nueva no está en la tabla, busca su patrón en el índice [https://www.w3.org/WAI/ARIA/apg/patterns/](https://www.w3.org/WAI/ARIA/apg/patterns/) y añade la fila aquí.
 
-## Cómo leer un patrón
+## Al escribir el contrato
 
-Cada página de patrón tiene «About This Pattern», «Examples», «Keyboard Interaction» y «WAI-ARIA Roles, States, and Properties». Pide al agente `web-fetch` (o a `WebFetch`) algo así:
-
-> Lee https://www.w3.org/WAI/ARIA/apg/patterns/switch/ y devuelve, sin resumir, cada punto de «Keyboard Interaction» y de «WAI-ARIA Roles, States, and Properties», indicando cuáles son opcionales. Añade los enlaces de los ejemplos.
-
-Después:
-
-1. **Teclado.** Cada tecla obligatoria es una fila del contrato. Las opcionales también, salvo que decidas no implementarlas: entonces van a `desviaciones`. Tab y Mayús+Tab se ponen siempre para todo lo que recibe foco.
-2. **Roles, estados y propiedades.** Cada punto es una fila de `aria`. Di en la nota si lo pone React Aria o el componente.
-3. **Nombre accesible.** Lee también [names-and-descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/): de dónde sale el nombre, y qué pasa si la componente se repite o solo tiene icono.
-4. **Componentes sin patrón.** Escribe `patron: null`, explica en `sinPatron` por qué y lista las prácticas que sí aplican. Si no es interactiva, `interactiva: false` y `teclado: []`.
+- **Teclado.** Cada tecla obligatoria del patrón es una fila. Las opcionales también, salvo que decidas no implementarlas: entonces van a `desviaciones`. Tab y Mayús+Tab se ponen siempre para todo lo que recibe foco.
+- **Roles, estados y propiedades.** Cada uno es una fila de `aria`. Di en la nota si lo pone React Aria o el componente.
+- **Nombre accesible.** De dónde sale, y qué pasa si la componente se repite o solo tiene icono ([names-and-descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)).
+- **Sin patrón.** `patron: null`, el motivo en `sinPatron` y las prácticas que sí aplican. Si no es interactiva, `interactiva: false` y `teclado: []`.
 
 ## APG frente a React Aria
 

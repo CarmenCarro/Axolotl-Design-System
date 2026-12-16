@@ -1,0 +1,9 @@
+galeria-1 C
+galeria-2 A
+galeria-3 B
+radio-1 A
+radio-2 C
+radio-3 B
+aviso-1 A
+aviso-2 B
+aviso-3 C
