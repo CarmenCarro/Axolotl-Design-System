@@ -1,7 +1,9 @@
 // Bloques de la página de especificación de cada componente (Nombre.mdx).
 // Siguen los cinco apartados de la Ficha del componente de Figma y pintan solo con tokens.
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Canvas, Markdown, Subheading } from '@storybook/addon-docs/blocks';
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { CRITERIOS_WCAG, type ContratoAccesibilidad } from './accesibilidad';
+import type { FichaComponente } from './contrato-ficha';
 import './ficha.css';
 
 function Raiz({ children }: { children: ReactNode }) {
@@ -43,6 +45,37 @@ export function CabeceraFicha({
         </p>
       </header>
     </Raiz>
+  );
+}
+
+/* ---------- 2. Variantes ---------- */
+
+/**
+ * Pinta las variantes de la Ficha (Nombre.ficha.ts): el resumen y, por cada variante, su título,
+ * su explicación y el lienzo de su historia. Una variante sin historia se pinta con `ejemplos[nombre]`.
+ */
+export function Variantes({
+  variantes,
+  historias,
+  ejemplos = {},
+}: {
+  variantes: FichaComponente['variantes'];
+  /** El módulo de historias: `import * as BotonStories from './Boton.stories'`. */
+  historias: Record<string, unknown>;
+  /** Ejemplos propios para las variantes sin historia, por nombre: `{ Abierto: <SelectorAbierto /> }`. */
+  ejemplos?: Record<string, ReactNode>;
+}) {
+  return (
+    <>
+      <Markdown>{variantes.resumen}</Markdown>
+      {variantes.lista.map((v) => (
+        <Fragment key={v.nombre}>
+          {!v.sinTitulo && <Subheading>{v.nombre}</Subheading>}
+          {v.explicacion && <Markdown>{v.explicacion}</Markdown>}
+          {v.historia ? <Canvas of={historias[v.historia] as never} /> : ejemplos[v.nombre]}
+        </Fragment>
+      ))}
+    </>
   );
 }
 

@@ -39,6 +39,8 @@
 
 ## Documentación
 
+- [ ] `<Nombre>.ficha.ts` con los textos de la Ficha, y el MDX la pinta sin textos propios.
+- [ ] `npm run docs:agentes` genera `docs/componentes/<Nombre>.md` completo (props, variantes, uso, contrato).
 - [ ] Cinco apartados en el orden de la Ficha, más Código.
 - [ ] Los textos son los de la Ficha.
 - [ ] La sección Accesibilidad sale del contrato.

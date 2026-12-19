@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Comprueba que cada componente de src/componentes cumple la puerta de accesibilidad:
 //
-// - Tiene sus cinco archivos: Nombre.tsx, .css, .stories.tsx, .mdx y .accesibilidad.ts.
+// - Tiene sus seis archivos: Nombre.tsx, .css, .stories.tsx, .mdx, .accesibilidad.ts y .ficha.ts.
+// - Su Ficha (Nombre.ficha.ts) está completa: cada variante apunta a una historia que existe y el
+//   ejemplo importa de '@axolotl/ds'. De ella sale la documentación del paquete (generar-docs-agentes.mjs).
 // - Su contrato cita un patrón de la APG (o justifica por qué no hay ninguno).
 // - Cada fila de teclado apunta a una historia que existe y tiene `play`.
 // - Cada fila del lector de pantalla apunta a una historia con `play` que comprueba ese anuncio
@@ -13,7 +15,7 @@
 // - Si es interactiva, el contrato tiene la fila Mayús+Tab y su historia pulsa Mayús+Tab.
 // - Si tiene iconos (aria-hidden o <Icono> en Nombre.tsx), las historias comprueban que no se oyen
 //   (lector.expectSinAnuncio) y que están ocultos (expectDecorativos).
-// - La documentación pinta el contrato (<Accesibilidad />).
+// - La documentación pinta el contrato (<Accesibilidad />) y la Ficha (<Variantes /> con Nombre.ficha.ts).
 // - El CSS solo usa tokens: ni colores ni medidas escritos a mano (scripts/verificar-tokens.mjs).
 //
 // Uso: node scripts/verificar-accesibilidad.mjs [carpeta de componentes o de una componente]…
@@ -68,11 +70,39 @@ function bloqueHistoria(fuente, nombre) {
   return siguiente === -1 ? resto : resto.slice(0, siguiente);
 }
 
+/** La Ficha (Nombre.ficha.ts): la redacción de la página de especificación y de la documentación del paquete. */
+async function revisarFicha(nombre, archivo) {
+  const errores = [];
+  let ficha;
+  try {
+    ficha = (await import(pathToFileURL(archivo('.ficha.ts')).href)).ficha;
+  } catch (e) {
+    return [`No se puede leer ${nombre}.ficha.ts: ${e.message}`];
+  }
+  if (!ficha) return [`${nombre}.ficha.ts no exporta \`ficha\``];
+  if (ficha.componente !== nombre) errores.push(`${nombre}.ficha.ts: componente es «${ficha.componente}» y debería ser «${nombre}»`);
+  if (!ficha.descripcion?.trim()) errores.push(`${nombre}.ficha.ts: falta la descripción`);
+  if (!ficha.figma?.startsWith('https://www.figma.com/')) errores.push(`${nombre}.ficha.ts: figma no enlaza a Figma`);
+  if (!ficha.variantes?.lista?.length) errores.push(`${nombre}.ficha.ts: no tiene variantes`);
+  if (!ficha.anatomia?.length) errores.push(`${nombre}.ficha.ts: no tiene anatomía`);
+  if (!ficha.uso?.haz?.length || !ficha.uso?.noHagas?.length) errores.push(`${nombre}.ficha.ts: falta «Haz» o «No hagas»`);
+  if (!/from '@axolotl\/ds'/.test(ficha.ejemplo ?? '')) {
+    errores.push(`${nombre}.ficha.ts: el ejemplo tiene que importar de '@axolotl/ds', como lo escribirá quien instale la librería`);
+  }
+  const historias = existsSync(archivo('.stories.tsx')) ? readFileSync(archivo('.stories.tsx'), 'utf8') : '';
+  for (const v of ficha.variantes?.lista ?? []) {
+    if (v.historia && !bloqueHistoria(historias, v.historia)) {
+      errores.push(`${nombre}.ficha.ts: la variante «${v.nombre}» apunta a la historia ${v.historia}, que no existe`);
+    }
+  }
+  return errores;
+}
+
 async function revisar(dir) {
   const nombre = path.basename(dir);
   const errores = [];
   const archivo = (ext) => path.join(dir, `${nombre}${ext}`);
-  const necesarios = ['.tsx', '.css', '.stories.tsx', '.mdx', '.accesibilidad.ts'];
+  const necesarios = ['.tsx', '.css', '.stories.tsx', '.mdx', '.accesibilidad.ts', '.ficha.ts'];
   for (const ext of necesarios) {
     if (!existsSync(archivo(ext))) errores.push(`Falta ${nombre}${ext}`);
   }
@@ -180,8 +210,13 @@ async function revisar(dir) {
   }
 
   // Documentación
+  if (existsSync(archivo('.ficha.ts'))) errores.push(...(await revisarFicha(nombre, archivo)));
+
   if (existsSync(archivo('.mdx'))) {
     const mdx = readFileSync(archivo('.mdx'), 'utf8');
+    if (!mdx.includes(`from './${nombre}.ficha'`) || !/<Variantes\b/.test(mdx)) {
+      errores.push(`${nombre}.mdx: no pinta la Ficha (import { ficha } from './${nombre}.ficha' y <Variantes variantes={ficha.variantes} … />)`);
+    }
     if (!/<Meta\s+of=/.test(mdx)) errores.push(`${nombre}.mdx: falta <Meta of={…Stories} />`);
     if (!/<Accesibilidad\s+contrato=/.test(mdx)) errores.push(`${nombre}.mdx: no pinta el contrato (<Accesibilidad contrato={…} />)`);
   }

@@ -71,6 +71,7 @@ const CONTRATO = 'Boton.accesibilidad.ts';
 const HISTORIAS = 'Boton.stories.tsx';
 const MDX = 'Boton.mdx';
 const CSS = 'Boton.css';
+const FICHA = 'Boton.ficha.ts';
 
 describe('La plantilla de referencia', () => {
   test('pasa todas las reglas', () => {
@@ -100,7 +101,7 @@ describe('La plantilla de referencia', () => {
 });
 
 describe('Archivos de la componente', () => {
-  for (const ext of ['.tsx', '.css', '.stories.tsx', '.mdx', '.accesibilidad.ts']) {
+  for (const ext of ['.tsx', '.css', '.stories.tsx', '.mdx', '.accesibilidad.ts', '.ficha.ts']) {
     test(`falla si falta Boton${ext}`, () => {
       fallaCon({ [`Boton${ext}`]: null }, new RegExp(`Falta Boton${ext.replace('.', '\\.')}`));
     });
@@ -307,6 +308,25 @@ describe('Historias: cada tecla se prueba', () => {
 describe('Documentación', () => {
   test('falla si el MDX no está unido a las historias', () => {
     fallaCon({ [MDX]: sustituye('<Meta of={BotonStories}', '<Meta title="Botón"') }, /falta <Meta of=/);
+  });
+
+  test('falla si el MDX no pinta la Ficha', () => {
+    fallaCon(
+      { [MDX]: sustituye('<Variantes\n  variantes={ficha.variantes}\n  historias={BotonStories}\n/>', 'Variantes escritas a mano.') },
+      /no pinta la Ficha/,
+    );
+  });
+
+  test('falla si una variante de la Ficha apunta a una historia que no existe', () => {
+    fallaCon({ [FICHA]: sustituye("historia: 'Neutro'", "historia: 'NoExiste'") }, /la variante «Neutro» apunta a la historia NoExiste/);
+  });
+
+  test("falla si el ejemplo de la Ficha no importa de '@axolotl/ds'", () => {
+    fallaCon({ [FICHA]: sustituye("from '@axolotl/ds'", "from './componentes'") }, /el ejemplo tiene que importar de '@axolotl\/ds'/);
+  });
+
+  test('falla si la Ficha no tiene «No hagas»', () => {
+    fallaCon({ [FICHA]: (t) => t.replace(/noHagas: \[[\s\S]*?\],/, 'noHagas: [],') }, /falta «Haz» o «No hagas»/);
   });
 
   test('falla si el MDX no pinta el contrato', () => {

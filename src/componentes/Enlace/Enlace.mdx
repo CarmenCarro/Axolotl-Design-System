@@ -1,34 +1,20 @@
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
-import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas } from '../_docs/Ficha';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas, Variantes } from '../_docs/Ficha';
+import { ficha } from './Enlace.ficha';
 import { accesibilidad } from './Enlace.accesibilidad';
 import { Enlace } from './Enlace';
 import * as EnlaceStories from './Enlace.stories';
 
 <Meta of={EnlaceStories} name="Especificación" />
 
-<CabeceraFicha
-  nombre="Enlace"
-  descripcion="Lleva a otra página, dentro o fuera del sitio. Si ejecuta una acción en la misma página (filtrar, enviar), usa Botón."
-  figma="https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1426"
-/>
+<CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
 
 ## Variantes
 
-Dos tonos (por defecto y sobre la barra de marca), dos tipos (interno y externo) y tres estados. Propiedad: Texto.
-
-### Por defecto
-
-<Canvas of={EnlaceStories.PorDefecto} />
-
-### Sobre marca
-
-Para la barra de navegación morada.
-
-<Canvas of={EnlaceStories.SobreMarca} />
-
-### Externo
-
-<Canvas of={EnlaceStories.Externo} />
+<Variantes
+  variantes={ficha.variantes}
+  historias={EnlaceStories}
+/>
 
 ### Matriz en claro y en oscuro
 
@@ -44,26 +30,12 @@ Para la barra de navegación morada.
       Portal de transparencia
     </Enlace>
   }
-  partes={[
-    { nombre: 'Texto', selector: '.enlace-ds__texto', lado: 'abajo', explicacion: 'Dice a dónde lleva, no «clic aquí». Estilo Enlace, subrayado.' },
-    { nombre: 'Icono externo', selector: '.icono-ds', lado: 'arriba', explicacion: 'Solo en enlaces a otros sitios. Decorativo; el aviso va en el nombre accesible.' },
-  ]}
+  partes={ficha.anatomia}
 />
 
 ## Uso
 
-<HazNoHagas
-  haz={[
-    'Escribe el destino: «Lee qué debes tener listo antes de adoptar».',
-    'Mantén el subrayado: es lo que lo distingue del texto sin depender del color (1.4.1).',
-    'Marca los enlaces externos con el icono y el aviso.',
-  ]}
-  noHagas={[
-    'No uses «aquí» o «ver más» sin contexto.',
-    'No abras otra pestaña sin avisar.',
-    'No quites el subrayado en el estado normal.',
-  ]}
-/>
+<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />
 
 ## Accesibilidad
 
@@ -71,13 +43,6 @@ Para la barra de navegación morada.
 
 ## Código
 
-<Source
-  language="tsx"
-  code={`import { Enlace } from './componentes';
-
-<Enlace href="https://…" externo>
-  Portal de transparencia
-</Enlace>`}
-/>
+<Source language="tsx" code={ficha.ejemplo} />
 
 <Controls of={EnlaceStories.PorDefecto} />
