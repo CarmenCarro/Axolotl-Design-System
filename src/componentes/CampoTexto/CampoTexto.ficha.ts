@@ -61,7 +61,7 @@ export const ficha = {
       'No deshabilites campos para mostrar datos; usa Solo lectura para que se puedan leer y copiar.',
     ],
   },
-  ejemplo: `import { CampoTexto } from '@axolotl/ds';
+  ejemplo: `import { CampoTexto } from '@axolotl-ds/react';
 
 <CampoTexto
   etiqueta="Nombre"

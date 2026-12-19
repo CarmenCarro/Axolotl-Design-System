@@ -39,7 +39,7 @@ export const ficha = {
       'No cambies el tamaño ni el grosor del trazo: siempre 24 px y borde/ancho-fuerte.',
     ],
   },
-  ejemplo: `import { Boton, Icono } from '@axolotl/ds';
+  ejemplo: `import { Boton, Icono } from '@axolotl-ds/react';
 
 <Boton icono={<Icono nombre="heart" />}>Conocerle</Boton>`,
 } satisfies FichaComponente;

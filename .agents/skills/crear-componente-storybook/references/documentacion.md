@@ -14,7 +14,7 @@ Los textos no van en el MDX: van en `<Nombre>.ficha.ts` (tipo `FichaComponente` 
 | `variantes.lista` | Una entrada por variante o estado: `nombre`, `historia` (la que la enseña) y, si la Ficha la da, `explicacion`. Sin `historia`, el MDX pasa un ejemplo propio en `ejemplos`. `sinTitulo` para la única variante (Icono). |
 | `anatomia` | Las partes de la Leyenda, con `selector` y `lado`. |
 | `uso` | Las tres viñetas de Haz y las tres de No hagas. |
-| `ejemplo` | El ejemplo de «En código», importando de `'@axolotl/ds'`. |
+| `ejemplo` | El ejemplo de «En código», importando de `'@axolotl-ds/react'`. |
 
 ## Estructura
 
@@ -36,7 +36,7 @@ import * as BotonStories from './Boton.stories';
 | 3 | Anatomía | `<Anatomia ejemplo={…} partes={ficha.anatomia} />` | Lienzo y Leyenda de la Ficha, con las partes en el mismo orden y los mismos textos. Cada parte lleva `selector` (la clase de esa pieza dentro del ejemplo, p. ej. `.boton-ds__icono`) y `lado` (el mismo que su señal en Figma), para que se dibuje su número con línea guía. |
 | 4 | Uso | `<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />` | Las tres viñetas de Haz y las tres de No hagas, sin el «• ». |
 | 5 | Accesibilidad | `<Accesibilidad contrato={accesibilidad} />` | El contrato. Nada escrito a mano. |
-| — | Código | `<Source language="tsx" code={ficha.ejemplo} />` y `<Controls of={…} />` | El ejemplo de «En código» de la Ficha, cambiando `'./ui'` por `'@axolotl/ds'`. |
+| — | Código | `<Source language="tsx" code={ficha.ejemplo} />` y `<Controls of={…} />` | El ejemplo de «En código» de la Ficha, cambiando `'./ui'` por `'@axolotl-ds/react'`. |
 
 ## Reglas
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Genera docs/: la documentación que viaja en el paquete de npm @axolotl/ds, con la misma versión que el código.
+// Genera docs/: la documentación que viaja en el paquete de npm @axolotl-ds/react, con la misma versión que el código.
 //
 // No se escribe nada nuevo para los agentes: todo sale de las mismas fuentes que pinta Storybook.
 //   - Nombre.ficha.ts          descripción, variantes, anatomía, uso y ejemplo de cada componente

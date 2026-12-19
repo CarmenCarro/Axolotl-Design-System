@@ -48,7 +48,7 @@ export const ficha = {
       'No uses el marcador como etiqueta.',
     ],
   },
-  ejemplo: `import { Selector } from '@axolotl/ds';
+  ejemplo: `import { Selector } from '@axolotl-ds/react';
 
 <Selector
   etiqueta="Tamaño"

@@ -14,18 +14,18 @@ Librería de componentes en React para el sistema de diseño Axolotl, documentad
 <!-- El generador de la documentación para agentes (scripts/generar-docs-agentes.mjs) copia esta sección tal cual. -->
 
 ```bash
-npm install @axolotl/ds
+npm install @axolotl-ds/react
 ```
 
 Carga una vez, en la entrada de la aplicación, las fuentes, los tokens, los estilos base y los de los componentes:
 
 ```tsx
-import '@axolotl/ds/fuentes';     // Cabin y Roboto
-import '@axolotl/ds/tokens.css';  // todos los tokens, en claro y en oscuro
-import '@axolotl/ds/base.css';    // fondo, texto y anillo de foco de la página
-import '@axolotl/ds/estilos.css'; // estilos de los componentes
+import '@axolotl-ds/react/fuentes';     // Cabin y Roboto
+import '@axolotl-ds/react/tokens.css';  // todos los tokens, en claro y en oscuro
+import '@axolotl-ds/react/base.css';    // fondo, texto y anillo de foco de la página
+import '@axolotl-ds/react/estilos.css'; // estilos de los componentes
 
-import { Boton } from '@axolotl/ds';
+import { Boton } from '@axolotl-ds/react';
 ```
 
 El modo se elige con `data-theme="light"` o `data-theme="dark"` en cualquier elemento, por ejemplo en `<html>`.
@@ -40,7 +40,7 @@ El modo se elige con `data-theme="light"` o `data-theme="dark"` en cualquier ele
 
 ### Documentación de la versión instalada
 
-El paquete trae su documentación en `docs/`, generada a partir de las mismas fuentes que Storybook y con la misma versión que el código: `node_modules/@axolotl/ds/docs/llms.txt` es el índice. Para que el agente de tu proyecto la use siempre, ejecuta:
+El paquete trae su documentación en `docs/`, generada a partir de las mismas fuentes que Storybook y con la misma versión que el código: `node_modules/@axolotl-ds/react/docs/llms.txt` es el índice. Para que el agente de tu proyecto la use siempre, ejecuta:
 
 ```bash
 npx axolotl-ds agents-md

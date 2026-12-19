@@ -1,4 +1,4 @@
-// Compila la librería que se publica en npm como @axolotl/ds.
+// Compila la librería que se publica en npm como @axolotl-ds/react.
 // La app de ejemplo y Storybook usan vite.config.ts; esto solo genera dist/.
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';

@@ -45,7 +45,7 @@ export const ficha = {
       'No pongas más de cuatro etiquetas por tarjeta.',
     ],
   },
-  ejemplo: `import { EstadoAdopcion } from '@axolotl/ds';
+  ejemplo: `import { EstadoAdopcion } from '@axolotl-ds/react';
 
 <EstadoAdopcion estado="buscando" />`,
 } satisfies FichaComponente;
