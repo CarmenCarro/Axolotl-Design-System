@@ -33,7 +33,7 @@ El modo se elige con `data-theme="light"` o `data-theme="dark"` en cualquier ele
 ### Reglas
 
 - Usa los componentes de Axolotl antes que HTML propio: ya traen el patrón de la APG, el teclado y el foco.
-- Solo tokens: colores, espacios, radios y tipos salen de `var(--…)`. Nada de valores en crudo.
+- Solo tokens: colores, espacios, radios, anchos y tipos salen de `var(--…)`. Nada de valores en crudo.
 - De color, usa solo roles (`--color-texto-neutra-primaria`), nunca la paleta (`--color-primary-700`): la paleta no sabe del modo oscuro.
 - Para el texto, usa las clases de los estilos de texto (`titulo-1`, `cuerpo-base`…).
 - Cada componente tiene un «Haz / No hagas» y un contrato de accesibilidad: síguelos.
@@ -118,12 +118,13 @@ scripts/         generadores de tokens y de la documentación del paquete, y ver
 
 ## Publicar en npm
 
-```bash
-npm version minor   # o patch / major
-npm publish
-```
+Publica GitHub Actions (`.github/workflows/publicar.yml`) al publicar una Release, con *trusted publishing*: sin tokens guardados y con la procedencia (*provenance*) del paquete.
 
-`npm publish` ejecuta antes `prepack`: compila `dist/` y genera `docs/` y `skills/` con la versión nueva, así que la documentación siempre coincide con el código publicado. `docs/` y `skills/` no se guardan en git.
+1. Sube la versión en `package.json` (`npm version minor --no-git-tag-version`, o `patch` / `major`) en un PR y haz el merge.
+2. En GitHub, crea una Release con la etiqueta `v` + la versión (por ejemplo `v0.2.0`) sobre `main` y publícala.
+3. El flujo comprueba que la etiqueta coincide con `package.json`, pasa lint, tokens, contratos y reglas, y publica. `prepack` compila `dist/` y genera `docs/` y `skills/` con la versión nueva, así que la documentación siempre coincide con el código publicado.
+
+`docs/` y `skills/` no se guardan en git.
 
 ## Estado
 

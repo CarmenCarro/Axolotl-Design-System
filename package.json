@@ -1,6 +1,6 @@
 {
   "name": "@axolotl-ds/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Librería de componentes React accesibles del sistema de diseño Axolotl, con su documentación para personas y agentes.",
   "license": "MIT",
   "type": "module",

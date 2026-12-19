@@ -1,0 +1,50 @@
+# Publica @axolotl-ds/react en npm cuando se publica una Release en GitHub.
+#
+# Usa trusted publishing (OIDC): npm confía en este flujo y no hace falta guardar ningún token.
+# Cada versión sale con procedencia (provenance): npm enseña de qué commit y de qué flujo viene.
+# Se configura una vez en npmjs.com › @axolotl-ds/react › Settings › Trusted publishing:
+# GitHub Actions, repositorio CarmenCarro/Axolotl-Design-System, flujo publicar.yml.
+#
+# Para sacar una versión: `npm version minor` (o patch / major) en main, `git push --follow-tags`
+# y publicar la Release de esa etiqueta en GitHub.
+name: Publicar en npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing necesita npm 11.5.1 o superior.
+      - run: npm install -g npm@latest
+
+      - run: npm ci
+
+      - name: La etiqueta coincide con la versión de package.json
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "${{ github.event.release.tag_name }}" ]; then
+            echo "La Release es ${{ github.event.release.tag_name }} y package.json dice $version"
+            exit 1
+          fi
+
+      - run: npm run lint
+      - run: npm run lint:tokens
+      - run: npm run a11y:contratos
+      - run: npm run test:reglas
+
+      # prepack compila dist/ y genera docs/ y skills/ con esta versión.
+      - run: npm publish --provenance --access public

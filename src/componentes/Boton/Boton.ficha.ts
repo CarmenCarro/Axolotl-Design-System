@@ -41,7 +41,7 @@ export const ficha = {
   uso: {
     haz: [
       'Una sola acción Principal por pantalla: «Continuar» o «Enviar solicitud».',
-      'Usa Neutro para acciones repetidas en listas, como «Conocerle» en cada tarjeta.',
+      'Usa Neutro para acciones repetidas en listas y di a quién se refiere: «Conocerle» con aria-label «Conocer a Blanca».',
       'Deja el botón Enviar siempre activo y explica los errores al pulsarlo.',
     ],
     noHagas: [
