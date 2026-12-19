@@ -1,5 +1,6 @@
 import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import { expectDecorativos } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
 import { Icono } from './Icono';
 import { NOMBRES_ICONO } from './iconos';
@@ -34,11 +35,13 @@ export const LectorDecorativo = meta.story({
       Adoptado
     </span>
   ),
-  play: async () => {
+  play: async ({ canvasElement }) => {
     const lector = await iniciarLector();
     await lector.leerSiguiente();
     await lector.expectAnuncio('Adoptado');
     await lector.expectSinAnuncio('heart');
+    // El lector virtual no anuncia un svg sin nombre: se comprueba también que está oculto.
+    await expectDecorativos(canvasElement);
   },
 });
 

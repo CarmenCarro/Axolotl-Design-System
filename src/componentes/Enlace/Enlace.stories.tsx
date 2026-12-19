@@ -1,8 +1,9 @@
 import { RouterProvider } from 'react-aria-components';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { expectAnilloDeFoco } from '../_pruebas/accesibilidad';
+import { expectAnilloDeFoco, expectDecorativos } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
+import { Boton } from '../Boton';
 import { Enlace } from './Enlace';
 
 const meta = preview.meta({
@@ -38,6 +39,24 @@ export const Foco = meta.story({
     const enlace = canvas.getByRole('link', { name: 'Portal de transparencia' });
     await expect(enlace).toHaveFocus();
     await expectAnilloDeFoco(enlace);
+  },
+});
+
+export const TecladoMayusTab = meta.story({
+  name: 'Teclado: Mayús+Tab',
+  // Un botón detrás, para volver desde él hacia atrás.
+  render: (args) => (
+    <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--espacio-4)' }}>
+      <Enlace {...args} />
+      <Boton variante="neutro">Siguiente</Boton>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Siguiente' })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(canvas.getByRole('link', { name: 'Portal de transparencia' })).toHaveFocus();
   },
 });
 
@@ -91,10 +110,13 @@ export const LectorFoco = meta.story({
 export const LectorExterno = meta.story({
   name: 'Lector: externo',
   args: { externo: true, href: 'https://www.transparencia.gob.es' },
-  play: async ({ userEvent }) => {
+  play: async ({ canvasElement, userEvent }) => {
     const lector = await iniciarLector();
     await lector.paso('Tab', () => userEvent.tab());
     await lector.expectAnuncio('link, Portal de transparencia (se abre en otra pestaña)');
+    // Lo decorativo no se oye: ni como imagen en el lector ni fuera de un aria-hidden.
+    await lector.expectSinAnuncio('img');
+    await expectDecorativos(canvasElement);
   },
 });
 

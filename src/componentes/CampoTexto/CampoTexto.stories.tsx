@@ -1,7 +1,8 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { expectAnilloDeFoco, expectDecorativos, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
+import { Boton } from '../Boton';
 import { CampoTexto } from './CampoTexto';
 
 const meta = preview.meta({
@@ -82,6 +83,24 @@ export const Foco = meta.story({
   },
 });
 
+export const TecladoMayusTab = meta.story({
+  name: 'Teclado: Mayús+Tab',
+  // Un botón detrás, para volver desde él hacia atrás.
+  render: (args) => (
+    <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--espacio-4)' }}>
+      <CampoTexto {...args} />
+      <Boton variante="neutro">Siguiente</Boton>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Siguiente' })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(canvas.getByRole('textbox', { name: 'Nombre' })).toHaveFocus();
+  },
+});
+
 export const TecladoEscribir = meta.story({
   name: 'Teclado: Escribir',
   args: { defaultValue: '' },
@@ -109,10 +128,13 @@ export const LectorFoco = meta.story({
 export const LectorError = meta.story({
   name: 'Lector: error',
   args: { defaultValue: '', error: 'Escribe tu nombre.' },
-  play: async ({ userEvent }) => {
+  play: async ({ canvasElement, userEvent }) => {
     const lector = await iniciarLector();
     await lector.paso('Tab', () => userEvent.tab());
     await lector.expectAnuncio('textbox, Nombre, Como aparece en tu identificación. Escribe tu nombre., invalid');
+    // Lo decorativo no se oye: ni como imagen en el lector ni fuera de un aria-hidden.
+    await lector.expectSinAnuncio('img');
+    await expectDecorativos(canvasElement);
   },
 });
 

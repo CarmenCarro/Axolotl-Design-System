@@ -48,7 +48,7 @@ const CASOS = {
     descripcion: 'botón fuera del orden de tabulación (WCAG 2.1.1)',
     cambios: { 'Boton.tsx': ['<Button {...props}', '<Button {...props} excludeFromTabOrder'] },
     // El lector virtual tampoco llega con Tab: también fallan sus historias de foco.
-    play: ['foco', 'teclado-intro', 'teclado-espacio', 'lector-foco', 'lector-con-icono'],
+    play: ['foco', 'teclado-mayus-tab', 'teclado-intro', 'teclado-espacio', 'lector-foco', 'lector-con-icono'],
   },
   'foco-oculto': {
     descripcion: 'anillo de foco quitado (WCAG 2.4.7)',
@@ -62,6 +62,18 @@ const CASOS = {
     // aria-pressed es válido en un botón, así que axe no ve nada; el lector anuncia «not pressed».
     cambios: { 'Boton.tsx': ['<Button {...props}', '<Button {...props} aria-pressed={false}'] },
     play: ['lector-foco', 'lector-con-icono', 'lector-deshabilitado'],
+  },
+  'icono-visible': {
+    descripcion: 'icono propio sin aria-hidden (WCAG 1.1.1), que ni axe ni el lector virtual ven',
+    // Un svg sin nombre no lo anuncia Guidepup, pero VoiceOver o NVDA pueden decir «imagen».
+    cambios: {
+      'Boton.tsx': ['<span className="boton-ds__icono" aria-hidden="true">', '<span className="boton-ds__icono">'],
+      'Boton.stories.tsx': [
+        "args: { children: 'Conocerle', icono: <Icono nombre=\"heart\" /> },",
+        "args: { children: 'Conocerle', icono: <svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" /></svg> },",
+      ],
+    },
+    play: ['lector-con-icono'],
   },
   objetivo: {
     descripcion: 'botón más bajo que --objetivo-minimo (WCAG 2.5.8)',

@@ -87,7 +87,8 @@ Sigue [references/historias.md](references/historias.md) y la plantilla [Boton.s
 - `Vacio` (`name: 'Vacío'`) si la componente tiene estado vacío.
 - Una por fila del contrato de teclado, con `play`, `userEvent.tab()` o `userEvent.keyboard()` y `expect`.
 - `MatrizVariantes` (todas las variantes por todos los estados que se pueden pintar) y `ModoOscuro` (`globals: { theme: 'oscuro' }`, con `tags: ['!dev']` para que no salga en el menú lateral).
-- Lo que axe no mira: `Foco` llama a `expectAnilloDeFoco` y `MatrizVariantes` a `expectObjetivoMinimo` (`src/componentes/_pruebas/accesibilidad.ts`).
+- Lo que axe no mira: `Foco` llama a `expectAnilloDeFoco`, `MatrizVariantes` a `expectObjetivoMinimo` y, si hay iconos, una historia de lector a `expectDecorativos` (`src/componentes/_pruebas/accesibilidad.ts`).
+- `TecladoMayusTab` en toda componente interactiva: Mayús+Tab va siempre en el contrato.
 - Lo que oye un lector de pantalla: una historia `Lector…` por cada momento planificado en el paso 3, con `iniciarLector` y `lector.expectAnuncio` (`src/componentes/_pruebas/lector.ts`; ver [references/historias.md](references/historias.md#lector-de-pantalla)). Escribe primero la historia, ábrela en Storybook y compara la pestaña «Lector de pantalla» con lo planificado: si el contenido coincide, copia la frase exacta en `anuncio`; si falta o sobra algo, es un fallo de la componente (ver «Buenas prácticas» en [references/lector.md](references/lector.md)).
 
 ### 7. Página de especificación

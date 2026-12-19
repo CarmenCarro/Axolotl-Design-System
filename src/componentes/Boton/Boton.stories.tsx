@@ -1,6 +1,6 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { expectAnilloDeFoco, expectDecorativos, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
 import { Icono } from '../Icono';
 import { Boton } from './Boton';
@@ -50,6 +50,24 @@ export const Foco = meta.story({
   },
 });
 
+export const TecladoMayusTab = meta.story({
+  name: 'Teclado: Mayús+Tab',
+  // Un segundo botón detrás, para volver desde él hacia atrás.
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--espacio-4)' }}>
+      <Boton {...args} />
+      <Boton variante="neutro">Cancelar</Boton>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Cancelar' })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(canvas.getByRole('button', { name: 'Enviar solicitud' })).toHaveFocus();
+  },
+});
+
 export const TecladoIntro = meta.story({
   name: 'Teclado: Intro',
   play: async ({ canvas, userEvent, args }) => {
@@ -84,10 +102,13 @@ export const LectorFoco = meta.story({
 export const LectorConIcono = meta.story({
   name: 'Lector: con icono',
   args: { children: 'Conocerle', icono: <Icono nombre="heart" /> },
-  play: async ({ userEvent }) => {
+  play: async ({ canvasElement, userEvent }) => {
     const lector = await iniciarLector();
     await lector.paso('Tab', () => userEvent.tab());
     await lector.expectAnuncio('button, Conocerle');
+    // Lo decorativo no se oye: ni como imagen en el lector ni fuera de un aria-hidden.
+    await lector.expectSinAnuncio('img');
+    await expectDecorativos(canvasElement);
   },
 });
 

@@ -1,5 +1,6 @@
 import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import { expectDecorativos } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
 import { EstadoAdopcion } from './EstadoAdopcion';
 
@@ -31,10 +32,13 @@ export const Adoptado = meta.story({ args: { estado: 'adoptado' } });
 export const LectorLectura = meta.story({
   name: 'Lector: lectura',
   args: { estado: 'buscando' },
-  play: async () => {
+  play: async ({ canvasElement }) => {
     const lector = await iniciarLector();
     await lector.leerSiguiente();
     await lector.expectAnuncio('Buscando familia');
+    // Lo decorativo no se oye: ni como imagen en el lector ni fuera de un aria-hidden.
+    await lector.expectSinAnuncio('img');
+    await expectDecorativos(canvasElement);
   },
 });
 

@@ -13,6 +13,7 @@ export const accesibilidad = {
   interactiva: true,
   teclado: [
     { teclas: 'Tab', accion: 'Lleva el foco al botón y muestra el anillo de foco.', historia: 'Foco' },
+    { teclas: 'Mayús+Tab', accion: 'Vuelve al botón desde el elemento siguiente: el orden inverso es el mismo.', historia: 'TecladoMayusTab' },
     { teclas: 'Intro', accion: 'Lanza la acción.', historia: 'TecladoIntro' },
     { teclas: 'Espacio', accion: 'Lanza la acción.', historia: 'TecladoEspacio' },
   ],
