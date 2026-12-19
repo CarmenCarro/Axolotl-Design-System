@@ -43,7 +43,7 @@ export const ficha = {
       'No quites el subrayado en el estado normal.',
     ],
   },
-  ejemplo: `import { Enlace } from '@axolotl/ds';
+  ejemplo: `import { Enlace } from '@axolotl-ds/react';
 
 <Enlace href="https://…" externo>
   Portal de transparencia

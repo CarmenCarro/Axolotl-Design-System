@@ -321,8 +321,8 @@ describe('Documentación', () => {
     fallaCon({ [FICHA]: sustituye("historia: 'Neutro'", "historia: 'NoExiste'") }, /la variante «Neutro» apunta a la historia NoExiste/);
   });
 
-  test("falla si el ejemplo de la Ficha no importa de '@axolotl/ds'", () => {
-    fallaCon({ [FICHA]: sustituye("from '@axolotl/ds'", "from './componentes'") }, /el ejemplo tiene que importar de '@axolotl\/ds'/);
+  test("falla si el ejemplo de la Ficha no importa de '@axolotl-ds/react'", () => {
+    fallaCon({ [FICHA]: sustituye("from '@axolotl-ds/react'", "from './componentes'") }, /el ejemplo tiene que importar de '@axolotl-ds\/react'/);
   });
 
   test('falla si la Ficha no tiene «No hagas»', () => {

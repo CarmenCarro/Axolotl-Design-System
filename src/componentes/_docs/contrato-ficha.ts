@@ -42,6 +42,6 @@ export type FichaComponente = {
   };
   anatomia: ParteFicha[];
   uso: { haz: string[]; noHagas: string[] };
-  /** Ejemplo de uso, con el import desde '@axolotl/ds'. */
+  /** Ejemplo de uso, con el import desde '@axolotl-ds/react'. */
   ejemplo: string;
 };

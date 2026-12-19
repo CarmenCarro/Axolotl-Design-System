@@ -46,7 +46,7 @@ export const ficha = {
       'No pongas más de cuatro etiquetas por tarjeta.',
     ],
   },
-  ejemplo: `import { Etiqueta } from '@axolotl/ds';
+  ejemplo: `import { Etiqueta } from '@axolotl-ds/react';
 
 <ul aria-label="Características">
   <li><Etiqueta icono="venus">Hembra</Etiqueta></li>

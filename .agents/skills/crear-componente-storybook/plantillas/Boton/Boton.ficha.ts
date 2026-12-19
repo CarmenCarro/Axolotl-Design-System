@@ -56,7 +56,7 @@ export const ficha = {
       'No deshabilites el botón para validar: deja que se pulse y explica el error.',
     ],
   },
-  ejemplo: `import { Boton } from '@axolotl/ds';
+  ejemplo: `import { Boton } from '@axolotl-ds/react';
 
 <Boton variante="principal" onPress={enviar}>
   Enviar solicitud

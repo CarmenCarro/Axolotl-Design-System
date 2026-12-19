@@ -50,7 +50,7 @@ export const ficha = {
       'No uses un botón para navegar a otra página; usa Enlace.',
     ],
   },
-  ejemplo: `import { Boton, Icono } from '@axolotl/ds';
+  ejemplo: `import { Boton, Icono } from '@axolotl-ds/react';
 
 <Boton variante="principal" icono={<Icono nombre="heart" />}>
   Enviar solicitud

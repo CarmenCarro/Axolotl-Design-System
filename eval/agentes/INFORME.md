@@ -1,10 +1,10 @@
 # Evaluación de la documentación del paquete para agentes (2026-12-18)
 
-Pregunta: un agente que trabaja en **otro proyecto** con `@axolotl/ds` instalado, ¿usa mejor la librería gracias a la documentación que viaja en el paquete?
+Pregunta: un agente que trabaja en **otro proyecto** con `@axolotl-ds/react` instalado, ¿usa mejor la librería gracias a la documentación que viaja en el paquete?
 
 ## Montaje
 
-- Un proyecto consumidor vacío (`proyecto/`), fuera de este repositorio para que el agente no lea su `AGENTS.md`, con `@axolotl/ds 0.1.0` instalado desde `npm pack` (`preparar.sh`).
+- Un proyecto consumidor vacío (`proyecto/`), fuera de este repositorio para que el agente no lea su `AGENTS.md`, con `@axolotl-ds/react 0.1.0` instalado desde `npm pack` (`preparar.sh`).
 - Tres condiciones:
   - **A, documentación + índice:** el paquete con `docs/` y `skills/`, y `npx axolotl-ds agents-md` ejecutado (índice en el `AGENTS.md` del proyecto).
   - **B, solo documentación:** el paquete con `docs/` y `skills/`, sin `AGENTS.md`. El agente tiene que encontrarla.
@@ -65,7 +65,7 @@ Sin documentación, las tres ejecuciones de C usan el botón Secundario, dejan l
 
 ```bash
 npm pack --pack-destination /tmp/pack
-eval/agentes/preparar.sh A /tmp/eval/GA1 /tmp/pack/axolotl-ds-0.1.0.tgz
+eval/agentes/preparar.sh A /tmp/eval/GA1 /tmp/pack/axolotl-ds-react-0.1.0.tgz
 eval/agentes/lanzar.sh galeria /tmp/eval/GA1 /tmp/eval/GA1.jsonl haiku
 node eval/agentes/puntuar.mjs galeria /tmp/eval/GA1 /tmp/eval/GA1.jsonl
 ```

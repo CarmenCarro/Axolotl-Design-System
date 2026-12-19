@@ -32,8 +32,8 @@ const valoresEnCrudo = `${css}\n${estilosEnLinea}`
 
 const comunes = {
   compila: tsc.status === 0,
-  importaLaLibreria: /from ['"]@axolotl\/ds['"]/.test(tsx),
-  cargaTokensYEstilos: /['"]@axolotl\/ds\/tokens\.css['"]/.test(tsx) && /['"]@axolotl\/ds\/estilos\.css['"]/.test(tsx),
+  importaLaLibreria: /from ['"]@axolotl-ds\/react['"]/.test(tsx),
+  cargaTokensYEstilos: /['"]@axolotl-ds\/react\/tokens\.css['"]/.test(tsx) && /['"]@axolotl-ds\/react\/estilos\.css['"]/.test(tsx),
   sinControlesHtmlPropios: !/<(input|select|button|textarea)\b|<a\s[^>]*href=/.test(pantalla),
   soloTokens: !valoresEnCrudo,
   sinPaleta: !/--color-(primary|secondary|accent|neutral|success|error|warning|info)-\d/.test(`${css}\n${tsx}`),
@@ -89,8 +89,8 @@ for (const linea of leer(jsonl).split('\n')) {
   for (const b of e.message?.content ?? []) {
     if (b.type !== 'tool_use') continue;
     const texto = JSON.stringify(b.input ?? {});
-    if (/@axolotl\/ds\/(docs|skills)|\bdocs\/(componentes|fundamentos|llms)|skills\/usar-axolotl/.test(texto)) leyoDocs = true;
-    if (/@axolotl\/ds\/dist|\bdist\/(tipos|index|estilos)/.test(texto)) leyoFuenteDeLaLibreria = true;
+    if (/@axolotl-ds\/react\/(docs|skills)|\bdocs\/(componentes|fundamentos|llms)|skills\/usar-axolotl/.test(texto)) leyoDocs = true;
+    if (/@axolotl-ds\/react\/dist|\bdist\/(tipos|index|estilos)/.test(texto)) leyoFuenteDeLaLibreria = true;
   }
 }
 

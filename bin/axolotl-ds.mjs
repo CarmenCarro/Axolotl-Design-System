@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// CLI de @axolotl/ds para el proyecto que instala la librería.
+// CLI de @axolotl-ds/react para el proyecto que instala la librería.
 //
 //   npx axolotl-ds agents-md [--archivo AGENTS.md]
 //     Añade al AGENTS.md del proyecto (o lo crea) un bloque con el índice comprimido de la documentación
-//     de la versión instalada, que apunta a node_modules/@axolotl/ds/docs. Si ya está, lo sustituye.
+//     de la versión instalada, que apunta a node_modules/@axolotl-ds/react/docs. Si ya está, lo sustituye.
 //     Si no hay CLAUDE.md, crea uno que importa AGENTS.md, para Claude Code.
 //   npx axolotl-ds docs
 //     Escribe la ruta de la documentación de la versión instalada.
@@ -22,7 +22,7 @@ const FIN = '<!-- axolotl-ds:fin -->';
 function carpetaPaquete(cwd) {
   try {
     const requerir = createRequire(path.join(cwd, 'package.json'));
-    return path.dirname(requerir.resolve('@axolotl/ds/package.json'));
+    return path.dirname(requerir.resolve('@axolotl-ds/react/package.json'));
   } catch {
     return path.resolve(import.meta.dirname, '..');
   }
@@ -33,7 +33,7 @@ function agentsMd(cwd, archivo) {
   const docs = path.join(paquete, 'docs');
   const plantilla = path.join(docs, 'agents-md.md');
   if (!existsSync(plantilla)) {
-    console.error(`No encuentro ${plantilla}. ¿Está instalado @axolotl/ds?`);
+    console.error(`No encuentro ${plantilla}. ¿Está instalado @axolotl-ds/react?`);
     process.exit(1);
   }
   const destino = path.resolve(cwd, archivo);
@@ -50,7 +50,7 @@ function agentsMd(cwd, archivo) {
   else if (actual.trim()) nuevo = `${actual.trimEnd()}\n\n${bloque}\n`;
   else nuevo = `# Instrucciones para agentes\n\n${bloque}\n`;
   writeFileSync(destino, nuevo);
-  console.log(`${path.relative(cwd, destino) || archivo}: índice de @axolotl/ds ${i !== -1 ? 'actualizado' : 'añadido'} (docs en ${raiz}).`);
+  console.log(`${path.relative(cwd, destino) || archivo}: índice de @axolotl-ds/react ${i !== -1 ? 'actualizado' : 'añadido'} (docs en ${raiz}).`);
 
   const claude = path.join(path.dirname(destino), 'CLAUDE.md');
   if (!existsSync(claude) && path.basename(destino) === 'AGENTS.md') {
