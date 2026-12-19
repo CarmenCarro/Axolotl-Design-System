@@ -1,7 +1,8 @@
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { expectAnilloDeFoco, expectDecorativos, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
+import { Boton } from '../Boton';
 import { Selector } from './Selector';
 
 const TAMANOS = ['Todos', 'Chico', 'Mediano', 'Grande'];
@@ -61,6 +62,24 @@ export const Foco = meta.story({
     const boton = canvas.getByRole('button', { name: /Tamaño/ });
     await expect(boton).toHaveFocus();
     await expectAnilloDeFoco(boton);
+  },
+});
+
+export const TecladoMayusTab = meta.story({
+  name: 'Teclado: Mayús+Tab',
+  // Un botón detrás, para volver desde él hacia atrás.
+  render: (args) => (
+    <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--espacio-4)' }}>
+      <Selector {...args} />
+      <Boton variante="neutro">Siguiente</Boton>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Siguiente' })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(canvas.getByRole('button', { name: /Tamaño/ })).toHaveFocus();
   },
 });
 
@@ -191,10 +210,13 @@ export const LectorFoco = meta.story({
 export const LectorError = meta.story({
   name: 'Lector: error',
   args: { etiqueta: 'Alcaldía', opciones: ALCALDIAS, defaultValue: undefined, error: 'Elige una alcaldía.' },
-  play: async ({ userEvent }) => {
+  play: async ({ canvasElement, userEvent }) => {
     const lector = await iniciarLector();
     await lector.paso('Tab', () => userEvent.tab());
     await lector.expectAnuncio('button, Selecciona una opción Alcaldía, Elige una alcaldía., not expanded, has popup listbox');
+    // Lo decorativo no se oye: ni como imagen en el lector ni fuera de un aria-hidden.
+    await lector.expectSinAnuncio('img');
+    await expectDecorativos(canvasElement);
   },
 });
 

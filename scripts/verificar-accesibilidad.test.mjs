@@ -191,6 +191,20 @@ describe('Contrato: teclado, ARIA y WCAG', () => {
 });
 
 describe('Historias: cada tecla se prueba', () => {
+  test('falla si es interactiva y el contrato no tiene la fila Mayús+Tab', () => {
+    fallaCon(
+      { [CONTRATO]: (t) => t.replace(/\n    \{ teclas: 'Mayús\+Tab'[^\n]*\n/, '\n') },
+      /no tiene la fila «Mayús\+Tab»/,
+    );
+  });
+
+  test('falla si la historia de Mayús+Tab no pulsa Mayús+Tab', () => {
+    fallaCon(
+      { [HISTORIAS]: sustituye('await userEvent.tab({ shift: true });', 'await userEvent.tab();') },
+      /Teclado «Mayús\+Tab»: TecladoMayusTab no pulsa Mayús\+Tab/,
+    );
+  });
+
   test('falla si una tecla apunta a una historia que no existe', () => {
     fallaCon(
       { [CONTRATO]: sustituye("historia: 'TecladoEspacio'", "historia: 'TecladoInventado'") },
@@ -360,5 +374,25 @@ describe('Lector de pantalla: cada anuncio se prueba', () => {
       { [CONTRATO]: sustituye("anuncio: 'button, Conocerle'", "anuncio: 'button, Conocer a Blanca'") },
       /LectorConIcono no comprueba el anuncio «button, Conocer a Blanca»/,
     );
+  });
+});
+
+describe('Historias: lo decorativo no se oye', () => {
+  test('falla si tiene iconos y ninguna historia usa lector.expectSinAnuncio', () => {
+    fallaCon({ [HISTORIAS]: sustituye("    await lector.expectSinAnuncio('img');\n", '') }, /ninguna historia comprueba que no se oyen/);
+  });
+
+  test('falla si tiene iconos y ninguna historia usa expectDecorativos', () => {
+    fallaCon({ [HISTORIAS]: sustituye('    await expectDecorativos(canvasElement);\n', '') }, /ninguna historia comprueba que están ocultos/);
+  });
+
+  test('una componente sin iconos no las necesita', () => {
+    const dir = copia({
+      'Boton.tsx': (t) => t.replace(/\s*\{icono && \([\s\S]*?\)\}/, '').replaceAll('aria-hidden', 'data-x'),
+      [HISTORIAS]: (t) =>
+        t.replace("    await lector.expectSinAnuncio('img');\n", '').replace('    await expectDecorativos(canvasElement);\n', ''),
+    });
+    const { codigo, salida } = verifica(dir);
+    assert.equal(codigo, 0, salida);
   });
 });

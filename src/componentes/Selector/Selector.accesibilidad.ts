@@ -12,6 +12,7 @@ export const accesibilidad = {
   interactiva: true,
   teclado: [
     { teclas: 'Tab', accion: 'Lleva el foco al botón del selector.', historia: 'Foco' },
+    { teclas: 'Mayús+Tab', accion: 'Vuelve al botón del selector desde el elemento siguiente: el orden inverso es el mismo.', historia: 'TecladoMayusTab' },
     {
       teclas: 'Intro, Espacio, Flecha abajo o Flecha arriba',
       accion: 'Con la lista cerrada, la abre con el foco en la opción elegida.',

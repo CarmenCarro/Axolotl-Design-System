@@ -10,6 +10,9 @@
 //   y tienen una historia en modo oscuro.
 // - Si es interactiva, alguna historia comprueba el anillo de foco y el objetivo mínimo
 //   (expectAnilloDeFoco y expectObjetivoMinimo de src/componentes/_pruebas), que axe no mira.
+// - Si es interactiva, el contrato tiene la fila Mayús+Tab y su historia pulsa Mayús+Tab.
+// - Si tiene iconos (aria-hidden o <Icono> en Nombre.tsx), las historias comprueban que no se oyen
+//   (lector.expectSinAnuncio) y que están ocultos (expectDecorativos).
 // - La documentación pinta el contrato (<Accesibilidad />).
 // - El CSS solo usa tokens: ni colores ni medidas escritos a mano (scripts/verificar-tokens.mjs).
 //
@@ -103,6 +106,9 @@ async function revisar(dir) {
   for (const p of practicas) if (!PRACTICAS.has(p)) errores.push(`Práctica de la APG desconocida: ${p}`);
   if (typeof interactiva !== 'boolean') errores.push('Falta `interactiva` (true o false)');
   if (interactiva && teclado.length === 0) errores.push('Es interactiva y el contrato no tiene filas de teclado');
+  // Tab y Mayús+Tab van siempre en lo que recibe foco (references/apg.md de crear-componente-storybook).
+  const filaMayusTab = teclado.find((f) => /^Mayús\s*\+\s*Tab$/i.test(f.teclas?.trim() ?? ''));
+  if (interactiva && !filaMayusTab) errores.push('Es interactiva y el contrato no tiene la fila «Mayús+Tab»');
   if (aria.length === 0) errores.push('El contrato no tiene roles, estados ni propiedades (aria)');
   if (lector.length === 0) errores.push('El contrato no dice qué anuncia el lector de pantalla (lector)');
   if (wcag.length === 0) errores.push('El contrato no cita criterios WCAG');
@@ -129,6 +135,12 @@ async function revisar(dir) {
         errores.push(`Teclado «${fila.teclas}»: ${fila.historia} no pulsa ninguna tecla (userEvent.keyboard o userEvent.tab)`);
       }
     }
+    if (filaMayusTab) {
+      const bloque = bloqueHistoria(historias, filaMayusTab.historia);
+      if (bloque && !/userEvent\.tab\(\s*\{\s*shift\s*:\s*true\s*\}\s*\)/.test(bloque)) {
+        errores.push(`Teclado «Mayús+Tab»: ${filaMayusTab.historia} no pulsa Mayús+Tab (userEvent.tab({ shift: true }))`);
+      }
+    }
     for (const fila of lector) {
       const bloque = bloqueHistoria(historias, fila.historia);
       const donde = `Lector «${fila.momento}»`;
@@ -150,6 +162,20 @@ async function revisar(dir) {
     );
     if (interactiva && !eximeObjetivo && !/\bexpectObjetivoMinimo\(/.test(historias)) {
       errores.push(`${nombre}.stories.tsx: ninguna historia comprueba el objetivo mínimo (expectObjetivoMinimo)`);
+    }
+  }
+
+  // Lo decorativo no se oye: si la componente pinta iconos, se comprueba con el lector y con el DOM.
+  if (existsSync(archivo('.tsx')) && existsSync(archivo('.stories.tsx'))) {
+    const fuente = readFileSync(archivo('.tsx'), 'utf8');
+    const historias = readFileSync(archivo('.stories.tsx'), 'utf8');
+    if (/aria-hidden|<Icono\b/.test(fuente)) {
+      if (!/\.expectSinAnuncio\(/.test(historias)) {
+        errores.push(`${nombre}.stories.tsx: tiene iconos y ninguna historia comprueba que no se oyen (lector.expectSinAnuncio)`);
+      }
+      if (!/\bexpectDecorativos\(/.test(historias)) {
+        errores.push(`${nombre}.stories.tsx: tiene iconos y ninguna historia comprueba que están ocultos (expectDecorativos)`);
+      }
     }
   }
 

@@ -12,6 +12,7 @@ export const accesibilidad = {
   interactiva: true,
   teclado: [
     { teclas: 'Tab', accion: 'Lleva el foco al enlace.', historia: 'Foco' },
+    { teclas: 'Mayús+Tab', accion: 'Vuelve al enlace desde el elemento siguiente: el orden inverso es el mismo.', historia: 'TecladoMayusTab' },
     { teclas: 'Intro', accion: 'Lo sigue: va a su destino.', historia: 'TecladoIntro' },
     {
       teclas: 'Mayúsculas + F10',

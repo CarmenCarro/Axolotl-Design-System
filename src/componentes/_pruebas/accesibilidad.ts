@@ -41,3 +41,20 @@ export async function expectObjetivoMinimo(elementos: Element | Element[]) {
     );
   }
 }
+
+/**
+ * WCAG 1.1.1 y práctica hiding-semantics de la APG: los iconos (svg) dentro de `raiz` son decorativos
+ * y están ocultos a los lectores de pantalla (dentro de un aria-hidden="true").
+ *
+ * El lector virtual no anuncia un svg sin nombre, así que `expectSinAnuncio` no ve un icono que se ha
+ * quedado sin aria-hidden; VoiceOver y NVDA sí pueden decir «imagen». Esta comprobación sí lo ve.
+ * Falla también si no hay ningún icono: así no pasa en una historia que no lo pinta.
+ */
+export async function expectDecorativos(raiz: Element) {
+  const iconos = [...raiz.querySelectorAll('svg')];
+  await expect(iconos.length, 'No hay ningún icono que comprobar en esta historia').toBeGreaterThan(0);
+  for (const icono of iconos) {
+    const clase = icono.getAttribute('class') ?? 'svg';
+    await expect(icono.closest('[aria-hidden="true"]'), `El icono «${clase}» no está oculto con aria-hidden="true"`).not.toBeNull();
+  }
+}

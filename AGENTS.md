@@ -17,10 +17,21 @@ Para pasar una componente de Figma a código y a Storybook, invoca `/crear-compo
 
 - Ninguna componente está terminada sin su contrato APG y sin una historia con `play` por cada tecla del contrato.
 - Las historias de componentes llevan `parameters: { a11y: { test: 'error' } }`: una violación de axe hace fallar el test.
-- Lo que axe no mira se prueba en los `play` con `expectAnilloDeFoco` y `expectObjetivoMinimo` (`src/componentes/_pruebas/accesibilidad.ts`).
+- Lo que axe no mira se prueba en los `play` con `expectAnilloDeFoco`, `expectObjetivoMinimo` y, si hay iconos, `expectDecorativos` (`src/componentes/_pruebas/accesibilidad.ts`).
 - Lo que oye un lector de pantalla se prueba con el lector virtual: cada fila `lector` del contrato tiene una historia que la comprueba con `iniciarLector` y `lector.expectAnuncio` (`src/componentes/_pruebas/lector.ts`). La transcripción se ve en la pestaña «Lector de pantalla» de Storybook (`.storybook/lector/`).
 - `npm run a11y:contratos` comprueba todo esto en `src/componentes/`.
 - Si cambias el verificador o la plantilla de la skill, pasa `npm run test:reglas` y `npm run test:puerta`.
+
+## Auditoría de accesibilidad
+
+Cuando la usuaria pida auditar o revisar la accesibilidad de una componente, lanza el subagente `auditor-accesibilidad` (`.claude/agents/auditor-accesibilidad.md`). Revisa la componente de forma independiente y con el contexto limpio, en código, en Figma o en ambos.
+
+- Pásale **solo** el nombre de la componente y el alcance (código, Figma o ambos). Nada de qué se hizo, por qué ni qué está ya comprobado: eso es justo el sesgo que se quiere evitar.
+- Es de solo lectura: no tiene terminal ni herramientas de escritura, y `scripts/hooks/auditor-solo-lectura.mjs` bloquea todo lo demás. No le des más herramientas.
+- No arregla nada. Quien construye lee el informe y arregla. Para volver a auditar, lanza un auditor nuevo, no le escribas al anterior.
+- Para que pueda mirar Storybook, arranca antes `storybook-worktree` con `preview_start`.
+- Enseña el informe a la usuaria tal cual, con su veredicto y lo que no pudo comprobar.
+- Si cambias el hook, pasa `npm run test:auditor`.
 
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->

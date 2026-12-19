@@ -10,6 +10,7 @@ export const accesibilidad = {
   interactiva: true,
   teclado: [
     { teclas: 'Tab', accion: 'Lleva el foco al campo y, otra vez, lo saca.', historia: 'Foco' },
+    { teclas: 'Mayús+Tab', accion: 'Vuelve al campo desde el elemento siguiente: el orden inverso es el mismo.', historia: 'TecladoMayusTab' },
     { teclas: 'Escribir', accion: 'Edita el valor.', historia: 'TecladoEscribir' },
   ],
   aria: [
