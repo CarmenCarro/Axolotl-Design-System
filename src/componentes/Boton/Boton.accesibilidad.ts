@@ -38,11 +38,11 @@ export const accesibilidad = {
       atributo: 'disabled',
       nota: 'Con isDisabled. Sale del orden de tabulación, como recomienda la APG para botones nativos.',
     },
-    { elemento: 'icono', atributo: 'aria-hidden="true"', nota: 'El icono es decorativo: el nombre ya lo da el texto.' },
+    { elemento: 'icono', atributo: 'aria-hidden="true"', nota: 'Los iconos, izquierdo y derecho, son decorativos: el nombre ya lo da el texto.' },
   ],
   lector: [
     { momento: 'Llega con Tab: oye que es un botón y su nombre.', anuncio: 'button, Enviar solicitud', historia: 'LectorFoco' },
-    { momento: 'Llega con Tab a un botón con icono: oye el nombre y no el icono.', anuncio: 'button, Conocerle', historia: 'LectorConIcono' },
+    { momento: 'Llega con Tab a un botón con iconos: oye el nombre y no los iconos.', anuncio: 'button, Conocerle', historia: 'LectorConIcono' },
     {
       momento: 'Lee un botón deshabilitado con el cursor del lector (no recibe foco): oye que no está disponible.',
       anuncio: 'button, Enviar solicitud, disabled',

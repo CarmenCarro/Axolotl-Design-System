@@ -9,14 +9,15 @@
   color: var(--color-texto-neutra-primaria);
 }
 
-/* Botón del selector: 44 px de alto como mínimo, borde UI/Borde de 1 px. */
+/* Botón del selector: 44 px de alto como mínimo, borde UI/Borde de 1 px.
+   Relleno espacio/3 a la izquierda y espacio/2 a la derecha, junto a la flecha, como en Figma. */
 .selector-ds__caja {
   box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: var(--espacio-2);
   min-block-size: var(--objetivo-minimo);
-  padding-inline: var(--espacio-3);
+  padding-inline: var(--espacio-3) var(--espacio-2);
   border: var(--borde-ancho) solid var(--color-ui-borde);
   border-radius: var(--radio-control);
   background-color: var(--color-fondos-neutro-base);
@@ -25,9 +26,13 @@
   cursor: pointer;
 }
 
+/* El valor va en una línea y se corta con «…» si no cabe, como en Figma. */
 .selector-ds__valor {
   flex: 1;
   min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Foco y Abierto: borde de 2 px en Bordes/Foco. El foco de teclado añade el anillo. */
@@ -69,12 +74,13 @@
   cursor: default;
 }
 
-/* Lista: tan ancha como el botón, separada espacio/1, con la sombra de las capas flotantes. */
+/* Lista: tan ancha como el botón, separada espacio/1, con la sombra de las capas flotantes.
+   Relleno espacio/1 solo arriba y abajo: las opciones ocupan todo el ancho, como en Figma. */
 .selector-ds__lista {
   box-sizing: border-box;
   inline-size: var(--trigger-width);
   margin-block-start: var(--espacio-1);
-  padding: var(--espacio-1);
+  padding-block: var(--espacio-1);
   border: var(--borde-ancho) solid var(--color-bordes-neutro-base);
   border-radius: var(--radio-control);
   background-color: var(--color-fondos-neutro-base);

@@ -77,9 +77,10 @@
   color: var(--color-ui-texto-deshabilitado);
 }
 
-/* Solo lectura: sin borde, fondo Neutro/Sutil. Se puede seleccionar y copiar. */
+/* Solo lectura: sin borde, fondo Neutro/Sutil. Se puede seleccionar y copiar.
+   Sin borde de verdad (no transparente): el valor empieza a espacio/3 del lado, como en Figma. */
 .campo-texto-ds[data-readonly] .campo-texto-ds__caja {
-  border-color: transparent;
+  border: none;
   background-color: var(--color-fondos-neutro-sutil);
   color: var(--color-ui-texto-solo-lectura);
 }

@@ -12,6 +12,7 @@ export const ficha = {
     resumen: 'Cinco estados. Propiedades: Etiqueta, Valor, Ayuda, Mensaje de error, Con ayuda, Opcional, Con icono.',
     lista: [
       { nombre: 'Normal', historia: 'Normal' },
+      { nombre: 'Foco', historia: 'Foco' },
       { nombre: 'Error', historia: 'ErrorCampo' },
       { nombre: 'Deshabilitado', historia: 'Deshabilitado' },
       {
@@ -19,8 +20,6 @@ export const ficha = {
         historia: 'SoloLectura',
         explicacion: 'Para los datos que vienen de la cuenta: se pueden leer y copiar, pero no cambiar.',
       },
-      { nombre: 'Opcional', historia: 'Opcional' },
-      { nombre: 'Con icono', historia: 'ConIcono', explicacion: 'Muestra la lupa, para búsquedas.' },
     ],
   },
   anatomia: [

@@ -45,14 +45,28 @@ export const LectorDecorativo = meta.story({
   },
 });
 
-/* ---------- Revisión visual: los 21 iconos de la variante «Nombre», en claro y en oscuro ---------- */
+/* ---------- Revisión visual: los 26 iconos de la variante «Nombre», en claro y en oscuro ---------- */
 
-function Matriz() {
+function Rejilla() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, max-content)', gap: 'var(--espacio-5)' }}>
       {NOMBRES_ICONO.map((nombre) => (
         <Icono key={nombre} nombre={nombre} />
       ))}
+    </div>
+  );
+}
+
+/** Las dos columnas de la Matriz de Figma: sobre fondo base y sobre marca. */
+function Matriz() {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--espacio-5)' }}>
+      <div style={{ padding: 'var(--espacio-4)', borderRadius: 'var(--radio-tarjeta)', backgroundColor: 'var(--color-fondos-neutro-base)', color: 'var(--color-texto-neutra-primaria)' }}>
+        <Rejilla />
+      </div>
+      <div style={{ padding: 'var(--espacio-4)', borderRadius: 'var(--radio-tarjeta)', backgroundColor: 'var(--color-fondos-marca-base)', color: 'var(--color-texto-sobre-marca)' }}>
+        <Rejilla />
+      </div>
     </div>
   );
 }

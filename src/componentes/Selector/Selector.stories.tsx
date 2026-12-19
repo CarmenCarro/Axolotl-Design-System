@@ -2,7 +2,9 @@ import { expect, fn, screen, waitFor } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { expectAnilloDeFoco, expectDecorativos, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
+import { ListBox, ListBoxItem } from 'react-aria-components';
 import { Boton } from '../Boton';
+import { Icono } from '../Icono';
 import { Selector } from './Selector';
 
 const TAMANOS = ['Todos', 'Chico', 'Mediano', 'Grande'];
@@ -253,12 +255,36 @@ export const LectorEscape = meta.story({
 
 /* ---------- Revisión visual: la Matriz de la Ficha, en claro y en oscuro ---------- */
 
+/** Abierto sin popover: la lista estática, con los mismos estilos, para que la Matriz no bloquee la página. */
+function SelectorAbierto() {
+  return (
+    <div>
+      <Selector etiqueta="Edad" opciones={TAMANOS} defaultValue="Todos" />
+      <div className="selector-ds__lista" style={{ inlineSize: '100%' }}>
+        <ListBox aria-label="Edad" className="selector-ds__opciones" selectionMode="single" defaultSelectedKeys={['Todos']}>
+          {TAMANOS.map((opcion) => (
+            <ListBoxItem key={opcion} id={opcion} className="selector-ds__opcion">
+              {({ isSelected }) => (
+                <>
+                  <span className={isSelected ? 'cuerpo-fuerte' : 'cuerpo-base'}>{opcion}</span>
+                  {isSelected && <Icono nombre="check" />}
+                </>
+              )}
+            </ListBoxItem>
+          ))}
+        </ListBox>
+      </div>
+    </div>
+  );
+}
+
 function Matriz() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--espacio-5)' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', alignItems: 'start', gap: 'var(--espacio-5)' }}>
       <Selector etiqueta="Tamaño" opciones={TAMANOS} defaultValue="Todos" />
       <Selector etiqueta="Alcaldía" opciones={ALCALDIAS} error="Elige una alcaldía." />
       <Selector etiqueta="Tamaño" opciones={TAMANOS} defaultValue="Todos" isDisabled />
+      <SelectorAbierto />
     </div>
   );
 }

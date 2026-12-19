@@ -1,12 +1,17 @@
-/* Icono · solo tokens. 24 px, la altura de la línea de Cuerpo/Base, como en Figma.
-   El trazo es borde/ancho-fuerte; en un SVG con viewBox de 24 se escala con el icono.
+/* Icono · solo tokens. Por defecto, icono/tamano/base (24 px) con trazo icono/peso/medio (1,5 px), como en Figma.
+   El trazo no escala con el icono (non-scaling-stroke): mide lo mismo a 24 que a 16 px.
+   Las componentes que lo usan más pequeño (Etiqueta, Estado de adopción) cambian tamaño y trazo.
    El color es currentColor: el del texto que lo acompaña. */
 
 .icono-ds {
   display: inline-block;
   flex-shrink: 0;
-  inline-size: var(--tipo-interlineado-base);
-  block-size: var(--tipo-interlineado-base);
-  stroke-width: var(--borde-ancho-fuerte);
+  inline-size: var(--icono-tamano-base);
+  block-size: var(--icono-tamano-base);
+  stroke-width: var(--icono-peso-medio);
   vertical-align: middle;
+}
+
+.icono-ds * {
+  vector-effect: non-scaling-stroke;
 }

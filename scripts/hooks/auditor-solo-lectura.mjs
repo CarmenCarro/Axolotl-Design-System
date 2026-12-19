@@ -18,8 +18,12 @@ const NAVEGADOR = 'mcp__Claude_Browser__';
 const FIGMA = ['mcp__figma__', 'mcp__3284ca8a-f3ca-4286-90cd-d578bfa71077__'];
 const FIGMA_LECTURA = ['create_session', 'get_metadata', 'get_screenshot', 'get_design_context', 'get_variable_defs'];
 
-/** Lo único que puede usar el auditor. Ninguna escribe archivos, ejecuta comandos ni cambia Figma. */
+/**
+ * Lo único que puede usar el auditor. Ninguna escribe archivos, ejecuta comandos ni cambia Figma.
+ * `SubagentHandback` es la que entrega el informe a quien lanzó al auditor: sin ella, el informe no llega.
+ */
 export const HERRAMIENTAS = new Set([
+  'SubagentHandback',
   'Read',
   'Grep',
   'Glob',

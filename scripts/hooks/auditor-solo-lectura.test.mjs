@@ -11,7 +11,7 @@ const HOOK = path.join(import.meta.dirname, 'auditor-solo-lectura.mjs');
 const nav = (url) => ({ tool_name: 'mcp__Claude_Browser__navigate', tool_input: { url } });
 
 describe('herramientas', () => {
-  for (const h of ['Read', 'Grep', 'Glob', 'mcp__figma__get_screenshot', 'mcp__Claude_Browser__read_page', 'mcp__Claude_Browser__computer']) {
+  for (const h of ['SubagentHandback', 'Read', 'Grep', 'Glob', 'mcp__figma__get_screenshot', 'mcp__Claude_Browser__read_page', 'mcp__Claude_Browser__computer']) {
     test(`deja ${h}`, () => assert.equal(revisar({ tool_name: h, tool_input: {} }), null));
   }
   for (const h of [
