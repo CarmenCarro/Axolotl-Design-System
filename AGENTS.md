@@ -33,6 +33,14 @@ Cuando la usuaria pida auditar o revisar la accesibilidad de una componente, lan
 - Enseña el informe a la usuaria tal cual, con su veredicto y lo que no pudo comprobar.
 - Si cambias el hook, pasa `npm run test:auditor`.
 
+## Auditoría de fidelidad con Figma
+
+Cuando la usuaria pida comparar una componente con Figma o revisar su fidelidad al diseño, lanza el subagente `auditor-fidelidad` (`.claude/agents/auditor-fidelidad.md`). Compara la página `↳ Nombre` de Figma (Ficha, maestro y fila del Índice) con el código y Storybook: nombres, props, variantes, estados, tokens, medidas, textos e imágenes.
+
+- Las mismas reglas que el auditor de accesibilidad: pásale **solo** el nombre de la componente, es de solo lectura (comparte el hook `auditor-solo-lectura.mjs`), no arregla nada y, para volver a auditar, se lanza uno nuevo.
+- No decide qué lado tiene razón: dice de qué lado parece estar el error. Antes de cambiar nada por su informe, pregunta a la usuaria (regla «si el código y Figma no coinciden, pregunta»).
+- Para que pueda mirar Storybook, arranca antes `storybook-worktree` con `preview_start`.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 

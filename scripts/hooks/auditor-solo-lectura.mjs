@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Hook PreToolUse del subagente auditor-accesibilidad (.claude/agents/auditor-accesibilidad.md).
+// Hook PreToolUse de los subagentes auditores de solo lectura (.claude/agents/):
+// auditor-accesibilidad y auditor-fidelidad. Cada uno lo declara en su frontmatter.
 // Es la segunda barrera de su modo de solo lectura (la primera es la lista `tools:` del agente):
 //
 // - Solo deja pasar las herramientas de lectura de HERRAMIENTAS. Cualquier otra (Bash, Edit, Write,

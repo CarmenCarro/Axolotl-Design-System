@@ -43,12 +43,14 @@
   color: inherit;
 }
 
-/* Foco: borde de 2 px en Bordes/Foco y anillo de --foco-ancho separado --foco-separacion. */
+/* Foco: borde de 2 px en Bordes/Foco y anillo de --foco-ancho separado --foco-separacion, con el hueco relleno. */
 .campo-texto-ds__caja:has(.campo-texto-ds__valor[data-focused]) {
   border-width: var(--borde-ancho-fuerte);
   border-color: var(--color-bordes-foco);
   outline: var(--foco-ancho) solid var(--color-bordes-foco);
   outline-offset: var(--foco-separacion);
+  /* El hueco entre el borde y el anillo es Fondos/Neutro/Base, como las dos sombras del foco en Figma. */
+  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);
 }
 
 /* Error: borde de 2 px en Bordes/Semánticos/Error, y mensaje con icono y texto en Texto/Semántica/Error. */

@@ -16,7 +16,9 @@ export function tokenEnPx(token: `--${string}`): number {
 /**
  * WCAG 2.4.7 Foco visible: el elemento con foco de teclado (o el contenedor que pinta
  * el anillo de un hijo con foco) muestra un anillo de al menos --foco-ancho,
- * separado --foco-separacion.
+ * separado --foco-separacion. El hueco va relleno con una sombra de --foco-separacion
+ * (Fondos/Neutro/Base, o el fondo sobre el que está), como las dos sombras del foco en Figma.
+ * El anillo es un outline, no otra sombra: el outline se sigue viendo en el modo de alto contraste.
  */
 export async function expectAnilloDeFoco(elemento: Element) {
   await expect(elemento.matches(':focus-within'), 'El elemento no tiene el foco').toBe(true);
@@ -29,6 +31,12 @@ export async function expectAnilloDeFoco(elemento: Element) {
     Number.parseFloat(estilo.outlineOffset),
     'El anillo de foco no está separado --foco-separacion',
   ).toBeGreaterThanOrEqual(tokenEnPx('--foco-separacion'));
+  // box-shadow calculado: «rgb(…) 0px 0px 0px 2px». El cuarto número es la extensión (spread).
+  const hueco = /\)\s+0px\s+0px\s+0px\s+([\d.]+)px/.exec(estilo.boxShadow);
+  await expect(hueco, `El hueco del foco no está relleno (box-shadow: ${estilo.boxShadow})`).not.toBeNull();
+  await expect(Number.parseFloat(hueco?.[1] ?? '0'), 'El hueco del foco es más estrecho que --foco-separacion').toBeGreaterThanOrEqual(
+    tokenEnPx('--foco-separacion'),
+  );
 }
 
 /** WCAG 2.5.8 y regla de Axolotl: todo lo que se pulsa mide al menos --objetivo-minimo de alto. */

@@ -21,6 +21,8 @@
 .boton-ds[data-focus-visible] {
   outline: var(--foco-ancho) solid var(--color-bordes-foco);
   outline-offset: var(--foco-separacion);
+  /* El hueco entre el borde y el anillo es Fondos/Neutro/Base, como las dos sombras del foco en Figma. */
+  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);
 }
 
 /* Icono: 24 px, la misma altura que la línea del texto. */
