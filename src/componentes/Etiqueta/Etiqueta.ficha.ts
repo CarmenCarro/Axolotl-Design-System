@@ -24,14 +24,14 @@ export const ficha = {
       selector: '.icono-ds',
       lado: 'arriba',
       explicacion:
-        'Icono de Lucide de 24 px: venus o mars, ruler, cake y battery en la Etiqueta; search, hourglass y heart en el Estado. Decorativo.',
+        'Icono de Lucide de 16 px (icono/tamano/pequeño) con trazo de 1 px (icono/peso/regular): venus o mars, ruler, cake y battery en la Etiqueta; search, hourglass y heart en el Estado. Decorativo.',
     },
     { nombre: 'Texto', selector: '.etiqueta', lado: 'abajo', explicacion: 'Estilo Etiqueta, 14 px. Es lo que da el significado.' },
     {
       nombre: 'Contenedor',
       selector: '.etiqueta-ds',
       lado: 'derecha',
-      explicacion: 'Etiqueta: fondo Neutro/Medio y radio completo. Estado: fondo, borde y texto del rol semántico.',
+      explicacion: 'Etiqueta: fondo Neutro/Intenso y radio completo. Estado: fondo y texto del rol semántico, sin borde.',
     },
   ],
   uso: {

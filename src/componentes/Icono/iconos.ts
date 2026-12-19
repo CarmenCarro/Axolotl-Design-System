@@ -1,5 +1,7 @@
 // Iconos de Lucide disponibles: la variante «Nombre» del Icono de Figma.
 import {
+  ArrowLeft,
+  ArrowRight,
   Battery,
   Cake,
   Check,
@@ -10,6 +12,7 @@ import {
   CircleCheck,
   CircleExclamationPoint,
   CircleX,
+  Dog,
   ExternalLink,
   Heart,
   Hourglass,
@@ -19,12 +22,14 @@ import {
   PawPrint,
   Ruler,
   Search,
+  SendHorizontal,
   TriangleExclamationPoint,
+  UserRound,
   Venus,
   type LucideIcon,
 } from 'lucide-react';
 
-/** Los iconos de la variante «Nombre» de Figma, con el mismo nombre que en Lucide (lucide.dev). */
+/** Los iconos de la variante «Nombre» de Figma, con el mismo nombre que en Lucide (lucide.dev) */
 export const ICONOS = {
   heart: Heart,
   'circle-check': CircleCheck,
@@ -47,6 +52,11 @@ export const ICONOS = {
   ruler: Ruler,
   cake: Cake,
   battery: Battery,
+  dog: Dog,
+  'user-round': UserRound,
+  'arrow-left': ArrowLeft,
+  'arrow-right': ArrowRight,
+  'send-horizontal': SendHorizontal,
 } satisfies Record<string, LucideIcon>;
 
 export type NombreIcono = keyof typeof ICONOS;

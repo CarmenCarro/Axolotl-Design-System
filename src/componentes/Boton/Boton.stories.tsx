@@ -20,10 +20,22 @@ export const Secundario = meta.story({ args: { variante: 'secundario' } });
 
 export const Neutro = meta.story({ args: { variante: 'neutro', children: 'Cancelar' } });
 
-export const ConIcono = meta.story({
-  name: 'Con icono',
+export const ConIconoIzquierdo = meta.story({
+  name: 'Icono izquierdo',
   // Como en Figma: el Icono «heart» antes del texto.
-  args: { icono: <Icono nombre="heart" /> },
+  args: { iconoIzquierdo: <Icono nombre="heart" /> },
+});
+
+export const ConIconoDerecho = meta.story({
+  name: 'Icono derecho',
+  // Propiedad «Icono derecho» de Figma: el Icono después del texto.
+  args: { children: 'Continuar', iconoDerecho: <Icono nombre="chevron-right" /> },
+  play: async ({ canvas, canvasElement }) => {
+    const boton = canvas.getByRole('button', { name: 'Continuar' });
+    // El icono va después del texto y no cambia el nombre accesible.
+    await expect(boton.lastElementChild).toHaveClass('boton-ds__icono--derecho');
+    await expectDecorativos(canvasElement);
+  },
 });
 
 /* ---------- Estados de Figma ---------- */
@@ -101,7 +113,7 @@ export const LectorFoco = meta.story({
 
 export const LectorConIcono = meta.story({
   name: 'Lector: con icono',
-  args: { children: 'Conocerle', icono: <Icono nombre="heart" /> },
+  args: { children: 'Conocerle', iconoIzquierdo: <Icono nombre="heart" />, iconoDerecho: <Icono nombre="chevron-right" /> },
   play: async ({ canvasElement, userEvent }) => {
     const lector = await iniciarLector();
     await lector.paso('Tab', () => userEvent.tab());

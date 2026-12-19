@@ -10,7 +10,7 @@ export const ficha = {
   figma: 'https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=2044-2',
   variantes: {
     resumen:
-      'Una variante, Nombre, con veintiún iconos de [Lucide](https://lucide.dev) y sin estados: no es interactivo. Toma el color del texto que acompaña. El nombre es el mismo en Figma, en Lucide y en la prop `nombre`.',
+      'Una variante, Nombre, con veintiséis iconos de [Lucide](https://lucide.dev) y sin estados: no es interactivo. Toma el color del texto que acompaña.',
     lista: [{ nombre: 'Nombre', historia: 'Predeterminado', sinTitulo: true }],
   },
   anatomia: [
@@ -18,13 +18,13 @@ export const ficha = {
       nombre: 'Trazo',
       selector: '.icono-ds path',
       lado: 'arriba',
-      explicacion: 'Línea redondeada de borde/ancho-fuerte (2 px) con el color del texto que acompaña.',
+      explicacion: 'Línea redondeada de icono/peso/medio (1,5 px) con el color del texto que acompaña. En Etiqueta y Estado de adopción, icono/peso/regular (1 px).',
     },
     {
       nombre: 'Caja',
       selector: '.icono-ds',
       lado: 'derecha',
-      explicacion: '24 px fijos, la altura de la línea de Cuerpo/Base, para alinearse con el texto.',
+      explicacion: 'icono/tamano/base (24 px), la altura de la línea de Cuerpo/Base, para alinearse con el texto. En Etiqueta y Estado de adopción, icono/tamano/pequeño (16 px).',
     },
   ],
   uso: {
@@ -36,10 +36,10 @@ export const ficha = {
     noHagas: [
       'No pongas un icono solo, sin texto, salvo Anterior y Siguiente de la Paginación.',
       'No uses iconos rellenos ni de otra familia: si falta uno, añádelo de Lucide al set.',
-      'No cambies el tamaño ni el grosor del trazo: siempre 24 px y borde/ancho-fuerte.',
+      'No cambies el tamaño ni el grosor del trazo a mano: usa los tokens icono/tamano e icono/peso.',
     ],
   },
   ejemplo: `import { Boton, Icono } from '@axolotl-ds/react';
 
-<Boton icono={<Icono nombre="heart" />}>Conocerle</Boton>`,
+<Boton iconoIzquierdo={<Icono nombre="heart" />}>Conocerle</Boton>`,
 } satisfies FichaComponente;

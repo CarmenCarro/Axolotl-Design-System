@@ -11,12 +11,13 @@ export const ficha = {
     resumen: 'Cinco estados, incluido Abierto con la lista de opciones. Propiedades: Etiqueta, Valor, Mensaje de error.',
     lista: [
       { nombre: 'Normal', historia: 'Normal' },
+      { nombre: 'Foco', historia: 'Foco' },
       { nombre: 'Error', historia: 'ErrorSelector' },
       { nombre: 'Deshabilitado', historia: 'Deshabilitado' },
       {
         nombre: 'Abierto',
         explicacion:
-          'La opción activa lleva fondo Neutro/Medio; la elegida, fondo de acento, negrita y una marca. Ábrelo con Intro, Espacio o las flechas.',
+          'La opción activa lleva fondo Neutro/Medio; la elegida, fondo de acento, negrita y una marca.',
       },
     ],
   },

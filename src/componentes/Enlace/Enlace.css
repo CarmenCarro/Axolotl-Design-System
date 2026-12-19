@@ -11,8 +11,8 @@
   cursor: pointer;
 }
 
-/* Sobre: el subrayado pasa a borde/ancho-fuerte (2 px). */
-.enlace-ds[data-hovered] .enlace-ds__texto {
+/* Subrayado de borde/ancho-fuerte (2 px) en todos los estados, como en el maestro de Figma. */
+.enlace-ds__texto {
   text-decoration-thickness: var(--borde-ancho-fuerte);
 }
 
@@ -38,6 +38,11 @@
 
 .enlace-ds--por-defecto[data-hovered] {
   color: var(--color-texto-neutra-primaria);
+}
+
+/* Sobre, externo: el icono va en UI/Borde, como en el maestro de Figma. */
+.enlace-ds--por-defecto[data-hovered] .icono-ds {
+  color: var(--color-ui-borde);
 }
 
 .enlace-ds--por-defecto[data-focus-visible] {

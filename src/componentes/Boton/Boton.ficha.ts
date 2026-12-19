@@ -9,12 +9,13 @@ export const ficha = {
     'Lanza una acción en la página: buscar, conocer a un ejemplar, continuar o enviar la solicitud. Si lleva a otra página sin hacer nada más, usa Enlace.',
   figma: 'https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1425',
   variantes: {
-    resumen: 'Tres variantes y cuatro estados. Propiedades: Texto, Con icono (muestra un Icono antes del texto).',
+    resumen: 'Tres variantes y cuatro estados. Propiedades: Texto, Icono izquierdo (un Icono antes del texto) e Icono derecho (un Icono después del texto).',
     lista: [
       { nombre: 'Principal', historia: 'Principal', explicacion: 'Para la acción más importante de la pantalla. Solo una por pantalla.' },
       { nombre: 'Secundario', historia: 'Secundario', explicacion: 'Para acciones de apoyo.' },
       { nombre: 'Neutro', historia: 'Neutro', explicacion: 'Para acciones repetidas en listas, como «Conocerle» en cada tarjeta.' },
-      { nombre: 'Con icono', historia: 'ConIcono' },
+      { nombre: 'Icono izquierdo', historia: 'ConIconoIzquierdo' },
+      { nombre: 'Icono derecho', historia: 'ConIconoDerecho' },
       {
         nombre: 'Deshabilitado',
         historia: 'Deshabilitado',
@@ -23,7 +24,7 @@ export const ficha = {
     ],
   },
   anatomia: [
-    { nombre: 'Icono', selector: '.boton-ds__icono', lado: 'arriba', explicacion: 'Opcional y decorativo. El nombre lo da el texto.' },
+    { nombre: 'Icono', selector: '.boton-ds__icono', lado: 'arriba', explicacion: 'Opcional y decorativo, a la izquierda o a la derecha del texto. El nombre lo da el texto.' },
     {
       nombre: 'Texto',
       selector: '.boton-ds__texto',
@@ -52,7 +53,7 @@ export const ficha = {
   },
   ejemplo: `import { Boton, Icono } from '@axolotl-ds/react';
 
-<Boton variante="principal" icono={<Icono nombre="heart" />}>
+<Boton variante="principal" iconoIzquierdo={<Icono nombre="heart" />}>
   Enviar solicitud
 </Boton>`,
 } satisfies FichaComponente;

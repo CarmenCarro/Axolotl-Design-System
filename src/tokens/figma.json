@@ -1620,6 +1620,46 @@
       "grupo": "Ancho",
       "unidad": "rem",
       "uso": "Ancho máximo de la página entera."
+    },
+    {
+      "nombre": "icono/tamano/base",
+      "css": "--icono-tamano-base",
+      "px": 24,
+      "grupo": "Icono",
+      "unidad": "rem",
+      "uso": "Tamaño de los iconos junto a Cuerpo/Base: botones, campos, enlaces."
+    },
+    {
+      "nombre": "icono/tamano/pequeño",
+      "css": "--icono-tamano-pequeno",
+      "px": 16,
+      "grupo": "Icono",
+      "unidad": "rem",
+      "uso": "Tamaño de los iconos dentro de etiquetas y estados."
+    },
+    {
+      "nombre": "icono/peso/regular",
+      "css": "--icono-peso-regular",
+      "px": 1,
+      "grupo": "Icono",
+      "unidad": "rem",
+      "uso": "Trazo de los iconos de 16 px."
+    },
+    {
+      "nombre": "icono/peso/medio",
+      "css": "--icono-peso-medio",
+      "px": 1.5,
+      "grupo": "Icono",
+      "unidad": "rem",
+      "uso": "Trazo de los iconos de 24 px."
+    },
+    {
+      "nombre": "icono/peso/fuerte",
+      "css": "--icono-peso-fuerte",
+      "px": 2,
+      "grupo": "Icono",
+      "unidad": "rem",
+      "uso": "Trazo de énfasis."
     }
   ],
   "estilosTexto": [
@@ -1689,7 +1729,7 @@
       "familia": "--tipografia-cuerpo",
       "tamano": "--tipo-tamano-pequeno",
       "interlineado": "--tipo-interlineado-pequeno",
-      "peso": "--tipo-peso-medio",
+      "peso": "--tipo-peso-regular",
       "subrayado": false,
       "uso": "Etiquetas de campos, chips y estados."
     },

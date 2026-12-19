@@ -8,7 +8,16 @@
   padding-block: var(--espacio-1);
   padding-inline: var(--espacio-2) var(--espacio-3);
   border-radius: var(--radio-completo);
-  background-color: var(--color-fondos-neutro-medio);
+  background-color: var(--color-fondos-neutro-intenso);
   color: var(--color-texto-neutra-primaria);
   white-space: nowrap;
+}
+
+/* Icono: icono/tamano/pequeño (16 px) con trazo icono/peso/regular (1 px), como en Figma. */
+.etiqueta-ds .icono-ds {
+  inline-size: var(--icono-tamano-pequeno);
+  block-size: var(--icono-tamano-pequeno);
+  stroke-width: var(--icono-peso-regular);
+  /* El icono va en UI/Borde, como en el maestro de Figma. Es decorativo: el texto dice lo mismo. */
+  color: var(--color-ui-borde);
 }

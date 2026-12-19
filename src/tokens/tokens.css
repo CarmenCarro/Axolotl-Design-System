@@ -271,6 +271,11 @@
   --ancho-contenido: 40rem; /* ancho/contenido · 640 px */
   --ancho-tarjeta: 16rem; /* ancho/tarjeta · 256 px */
   --ancho-pagina: 75rem; /* ancho/pagina · 1200 px */
+  --icono-tamano-base: 1.5rem; /* icono/tamano/base · 24 px */
+  --icono-tamano-pequeno: 1rem; /* icono/tamano/pequeño · 16 px */
+  --icono-peso-regular: 0.0625rem; /* icono/peso/regular · 1 px */
+  --icono-peso-medio: 0.0938rem; /* icono/peso/medio · 1.5 px */
+  --icono-peso-fuerte: 0.125rem; /* icono/peso/fuerte · 2 px */
 }
 
 /* Estilos de texto */
@@ -333,7 +338,7 @@
   font-family: var(--tipografia-cuerpo);
   font-size: var(--tipo-tamano-pequeno);
   line-height: var(--tipo-interlineado-pequeno);
-  font-weight: var(--tipo-peso-medio);
+  font-weight: var(--tipo-peso-regular);
   letter-spacing: 0;
 }
 
