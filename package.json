@@ -1,8 +1,59 @@
 {
-  "name": "axolotl",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@axolotl/ds",
+  "version": "0.1.0",
+  "description": "Librería de componentes React accesibles del sistema de diseño Axolotl, con su documentación para personas y agentes.",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarmenCarro/Axolotl-Design-System.git"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "react-aria",
+    "accesibilidad",
+    "axolotl",
+    "llms.txt",
+    "agent-skills",
+    "tanstack-intent"
+  ],
+  "files": [
+    "dist",
+    "docs",
+    "skills",
+    "bin"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./dist/fuentes.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tipos/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./estilos.css": "./dist/estilos.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css",
+    "./fuentes": "./dist/fuentes.js",
+    "./package.json": "./package.json",
+    "./docs/*": "./docs/*",
+    "./skills/*": "./skills/*"
+  },
+  "types": "./dist/tipos/index.d.ts",
+  "bin": {
+    "axolotl-ds": "bin/axolotl-ds.mjs"
+  },
+  "agents": {
+    "docs": "./docs/llms.txt",
+    "manifest": "./docs/manifest.json",
+    "agentsMd": "./docs/agents-md.md",
+    "skills": "./skills"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -10,21 +61,26 @@
     "lint:tokens": "node scripts/verificar-tokens.mjs",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "storybook build && npm run docs:agentes && cp -R docs/. storybook-static/",
     "tokens": "node scripts/build-tokens.mjs",
     "test": "vitest --project storybook run",
     "a11y:contratos": "node scripts/verificar-accesibilidad.mjs",
     "test:reglas": "node --test scripts/verificar-accesibilidad.test.mjs",
     "test:puerta": "node --test scripts/puerta-accesibilidad.test.mjs",
-    "test:auditor": "node --test scripts/hooks/auditor-solo-lectura.test.mjs"
+    "test:auditor": "node --test scripts/hooks/auditor-solo-lectura.test.mjs",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/rematar-dist.mjs",
+    "prepack": "npm run build:lib && npm run docs:agentes",
+    "docs:agentes": "node scripts/generar-docs-agentes.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "dependencies": {
     "@fontsource/cabin": "^5.3.1",
     "@fontsource/roboto": "^5.3.1",
     "lucide-react": "^1.91.0",
-    "react": "^19.3.1",
-    "react-aria-components": "^1.23.0",
-    "react-dom": "^19.3.1"
+    "react-aria-components": "^1.23.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
@@ -43,7 +99,9 @@
     "@vitest/coverage-v8": "latest",
     "oxlint": "^1.94.0",
     "playwright": "latest",
+    "react": "^19.3.1",
     "react-docgen": "^8.0.2",
+    "react-dom": "^19.3.1",
     "storybook": "^11.0.5",
     "stylelint": "^17.16.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

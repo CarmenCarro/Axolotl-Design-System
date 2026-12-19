@@ -13,6 +13,7 @@ export const accesibilidad = {
   interactiva: true,
   teclado: [
     { teclas: 'Tab', accion: 'Lleva el foco al botón y muestra el anillo de foco.', historia: 'Foco' },
+    { teclas: 'Mayús+Tab', accion: 'Vuelve al botón desde el elemento siguiente: el orden inverso es el mismo.', historia: 'TecladoMayusTab' },
     { teclas: 'Intro', accion: 'Lanza la acción.', historia: 'TecladoIntro' },
     { teclas: 'Espacio', accion: 'Lanza la acción.', historia: 'TecladoEspacio' },
   ],
@@ -33,6 +34,15 @@ export const accesibilidad = {
       nota: 'Con isDisabled. Sale del orden de tabulación, como recomienda la APG para botones nativos.',
     },
     { elemento: 'icono', atributo: 'aria-hidden="true"', nota: 'El icono es decorativo: el nombre ya lo da el texto.' },
+  ],
+  lector: [
+    { momento: 'Llega con Tab: oye que es un botón y su nombre.', anuncio: 'button, Enviar solicitud', historia: 'LectorFoco' },
+    { momento: 'Llega con Tab a un botón con icono: oye el nombre y no el icono.', anuncio: 'button, Conocerle', historia: 'LectorConIcono' },
+    {
+      momento: 'Lee un botón deshabilitado con el cursor del lector (no recibe foco): oye que no está disponible.',
+      anuncio: 'button, Enviar solicitud, disabled',
+      historia: 'LectorDeshabilitado',
+    },
   ],
   wcag: ['1.4.3', '1.4.11', '2.1.1', '2.4.7', '2.5.3', '2.5.8', '4.1.2'],
   desviaciones: [],

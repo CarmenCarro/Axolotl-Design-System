@@ -1,32 +1,20 @@
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
-import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas } from '../_docs/Ficha';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas, Variantes } from '../_docs/Ficha';
+import { ficha } from './EstadoAdopcion.ficha';
 import { accesibilidad } from './EstadoAdopcion.accesibilidad';
 import { EstadoAdopcion } from './EstadoAdopcion';
 import * as EstadoAdopcionStories from './EstadoAdopcion.stories';
 
 <Meta of={EstadoAdopcionStories} name="Especificación" />
 
-<CabeceraFicha
-  nombre="Estado de adopción"
-  descripcion="Estado de adopción dice si busca familia, si ya está en proceso o si fue adoptado. Para los atributos del ejemplar, usa Etiqueta."
-  figma="https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1430"
-/>
+<CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
 
 ## Variantes
 
-Estado de adopción tiene tres variantes. Texto, icono y color dicen lo mismo, así que no depende solo del color (1.4.1).
-
-### Buscando familia
-
-<Canvas of={EstadoAdopcionStories.BuscandoFamilia} />
-
-### En proceso de adopción
-
-<Canvas of={EstadoAdopcionStories.EnProceso} />
-
-### Adoptado
-
-<Canvas of={EstadoAdopcionStories.Adoptado} />
+<Variantes
+  variantes={ficha.variantes}
+  historias={EstadoAdopcionStories}
+/>
 
 ### Matriz en claro y en oscuro
 
@@ -38,27 +26,12 @@ Estado de adopción tiene tres variantes. Texto, icono y color dicen lo mismo, a
 
 <Anatomia
   ejemplo={<EstadoAdopcion estado="buscando" />}
-  partes={[
-    { nombre: 'Icono', selector: '.icono-ds', lado: 'arriba', explicacion: 'Icono de Lucide de 24 px: venus o mars, ruler, cake y battery en la Etiqueta; search, hourglass y heart en el Estado. Decorativo.' },
-    { nombre: 'Texto', selector: '.etiqueta', lado: 'abajo', explicacion: 'Estilo Etiqueta, 14 px. Es lo que da el significado.' },
-    { nombre: 'Contenedor', selector: '.estado-adopcion-ds', lado: 'derecha', explicacion: 'Etiqueta: fondo Neutro/Medio y radio completo. Estado: fondo, borde y texto del rol semántico.' },
-  ]}
+  partes={ficha.anatomia}
 />
 
 ## Uso
 
-<HazNoHagas
-  haz={[
-    'Escribe el valor completo: «Energía media», no solo «Media».',
-    'Muestra el estado al inicio de la tarjeta para que se lea antes del botón.',
-    'Agrupa las etiquetas en una lista (ul) con nombre: «Características».',
-  ]}
-  noHagas={[
-    'No uses etiquetas como botones o filtros: no son interactivas.',
-    'No dependas solo del color o del icono para el estado.',
-    'No pongas más de cuatro etiquetas por tarjeta.',
-  ]}
-/>
+<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />
 
 ## Accesibilidad
 
@@ -66,11 +39,6 @@ Estado de adopción tiene tres variantes. Texto, icono y color dicen lo mismo, a
 
 ## Código
 
-<Source
-  language="tsx"
-  code={`import { EstadoAdopcion } from './componentes';
-
-<EstadoAdopcion estado="buscando" />`}
-/>
+<Source language="tsx" code={ficha.ejemplo} />
 
 <Controls of={EstadoAdopcionStories.BuscandoFamilia} />

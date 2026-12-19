@@ -33,3 +33,7 @@ debug-storybook.log
 src/componentes/_puerta-*/
 # Copias temporales de scripts/verificar-accesibilidad.test.mjs
 src/componentes/_reglas-*/
+
+# Documentación del paquete: la genera scripts/generar-docs-agentes.mjs
+/docs
+/skills

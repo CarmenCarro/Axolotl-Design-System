@@ -9,6 +9,45 @@ Librería de componentes en React para el sistema de diseño Axolotl, documentad
 - **Modos:** claro y oscuro.
 - **Fuente de verdad:** el diseño está en Figma. El código usa los mismos nombres que Figma y solo tokens.
 
+## Usar la librería en otro proyecto
+
+<!-- El generador de la documentación para agentes (scripts/generar-docs-agentes.mjs) copia esta sección tal cual. -->
+
+```bash
+npm install @axolotl/ds
+```
+
+Carga una vez, en la entrada de la aplicación, las fuentes, los tokens, los estilos base y los de los componentes:
+
+```tsx
+import '@axolotl/ds/fuentes';     // Cabin y Roboto
+import '@axolotl/ds/tokens.css';  // todos los tokens, en claro y en oscuro
+import '@axolotl/ds/base.css';    // fondo, texto y anillo de foco de la página
+import '@axolotl/ds/estilos.css'; // estilos de los componentes
+
+import { Boton } from '@axolotl/ds';
+```
+
+El modo se elige con `data-theme="light"` o `data-theme="dark"` en cualquier elemento, por ejemplo en `<html>`.
+
+### Reglas
+
+- Usa los componentes de Axolotl antes que HTML propio: ya traen el patrón de la APG, el teclado y el foco.
+- Solo tokens: colores, espacios, radios y tipos salen de `var(--…)`. Nada de valores en crudo.
+- De color, usa solo roles (`--color-texto-neutra-primaria`), nunca la paleta (`--color-primary-700`): la paleta no sabe del modo oscuro.
+- Para el texto, usa las clases de los estilos de texto (`titulo-1`, `cuerpo-base`…).
+- Cada componente tiene un «Haz / No hagas» y un contrato de accesibilidad: síguelos.
+
+### Documentación de la versión instalada
+
+El paquete trae su documentación en `docs/`, generada a partir de las mismas fuentes que Storybook y con la misma versión que el código: `node_modules/@axolotl/ds/docs/llms.txt` es el índice. Para que el agente de tu proyecto la use siempre, ejecuta:
+
+```bash
+npx axolotl-ds agents-md
+```
+
+Añade a tu `AGENTS.md` (o lo crea) un índice corto que apunta a esos archivos. Vuelve a ejecutarlo al actualizar la librería.
+
 ## Empezar
 
 Necesitas Node.js 22.18 o superior (los scripts de accesibilidad leen TypeScript directamente).
@@ -30,7 +69,9 @@ Storybook se abre en http://localhost:6006.
 | `npm run test:reglas` | Prueba que cada regla de `a11y:contratos` detecta lo que debe (unos segundos). |
 | `npm run test:puerta` | Prueba de punta a punta: mete fallos reales de accesibilidad en copias del Botón de ejemplo y comprueba que los tests de Storybook las paran. |
 | `npm run tokens` | Genera `src/tokens/tokens.css` a partir de `src/tokens/figma.json`. |
-| `npm run build` | Compila el proyecto. |
+| `npm run build:lib` | Compila la librería que se publica en npm (`dist/`). |
+| `npm run docs:agentes` | Genera `docs/` y `skills/`, la documentación que viaja en el paquete, a partir de las Fichas, los contratos, las props y los tokens. |
+| `npm run build` | Compila la app de ejemplo. |
 | `npm run build-storybook` | Genera el Storybook estático en `storybook-static/`. |
 | `npm run lint` | Revisa el código con oxlint. |
 
@@ -67,14 +108,29 @@ El modo se elige con `data-theme="light"` o `data-theme="dark"` en cualquier ele
 src/
   tokens/        figma.json (copia de Figma), tokens.css (generado), fuentes
   fundamentos/   páginas de Storybook: Portada, Introducción, Color, Tipografía, Espacio y forma
-  componentes/   una carpeta por componente: Nombre.tsx, .css, .stories.tsx, .mdx y .accesibilidad.ts
-    _docs/       bloques de la página de especificación y tipo del contrato de accesibilidad
+  componentes/   una carpeta por componente: Nombre.tsx, .css, .stories.tsx, .mdx, .accesibilidad.ts y .ficha.ts
+    _docs/       bloques de la página de especificación y tipos de la Ficha y del contrato de accesibilidad
     _pruebas/    comprobaciones para los play: anillo de foco y objetivo mínimo
-scripts/         generador de tokens y verificador de contratos de accesibilidad
+agentes/skills/  plantillas de las Agent Skills que viajan en el paquete
+bin/             CLI del paquete (`npx axolotl-ds agents-md`)
+scripts/         generadores de tokens y de la documentación del paquete, y verificador de contratos
 ```
+
+## Publicar en npm
+
+```bash
+npm version minor   # o patch / major
+npm publish
+```
+
+`npm publish` ejecuta antes `prepack`: compila `dist/` y genera `docs/` y `skills/` con la versión nueva, así que la documentación siempre coincide con el código publicado. `docs/` y `skills/` no se guardan en git.
 
 ## Estado
 
 - [x] Fundamentos: color, tipografía, espacio y forma.
 - [ ] Componentes: 16 diseñados en Figma, pendientes de pasar a código.
 - [ ] Pantallas: Galería, Detalle, Formulario en 3 pasos y Confirmación.
+
+## Licencia
+
+[MIT](LICENSE).

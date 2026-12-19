@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.lib.tsbuildinfo",
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rewriteRelativeImportExtensions": false,
+    "outDir": "dist/tipos",
+    "rootDir": "src/componentes"
+  },
+  "include": ["src/componentes"],
+  "exclude": ["src/componentes/**/*.stories.tsx", "src/componentes/**/*.mdx", "src/componentes/_docs", "src/componentes/_pruebas", "src/componentes/**/*.accesibilidad.ts", "src/componentes/**/*.ficha.ts"]
+}

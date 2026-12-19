@@ -1,48 +1,20 @@
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
-import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas } from '../_docs/Ficha';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas, Variantes } from '../_docs/Ficha';
+import { ficha } from './CampoTexto.ficha';
 import { accesibilidad } from './CampoTexto.accesibilidad';
 import { CampoTexto } from './CampoTexto';
 import * as CampoTextoStories from './CampoTexto.stories';
 
 <Meta of={CampoTextoStories} name="Especificación" />
 
-<CabeceraFicha
-  nombre="Campo de texto"
-  descripcion="Pide un dato corto: nombre, calle, código postal o la búsqueda por nombre en la galería. La etiqueta siempre está visible, encima del campo."
-  figma="https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1427"
-/>
+<CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
 
 ## Variantes
 
-Cinco estados. Propiedades: Etiqueta, Valor, Ayuda, Mensaje de error, Con ayuda, Opcional, Con icono.
-
-### Normal
-
-<Canvas of={CampoTextoStories.Normal} />
-
-### Error
-
-<Canvas of={CampoTextoStories.ErrorCampo} />
-
-### Deshabilitado
-
-<Canvas of={CampoTextoStories.Deshabilitado} />
-
-### Solo lectura
-
-Para los datos que vienen de la cuenta: se pueden leer y copiar, pero no cambiar.
-
-<Canvas of={CampoTextoStories.SoloLectura} />
-
-### Opcional
-
-<Canvas of={CampoTextoStories.Opcional} />
-
-### Con icono
-
-Muestra la lupa, para búsquedas.
-
-<Canvas of={CampoTextoStories.ConIcono} />
+<Variantes
+  variantes={ficha.variantes}
+  historias={CampoTextoStories}
+/>
 
 ### Matriz en claro y en oscuro
 
@@ -58,28 +30,12 @@ Muestra la lupa, para búsquedas.
       <CampoTexto etiqueta="Nombre" ayuda="Como aparece en tu identificación." defaultValue="Francisco" error="Escribe tu nombre." />
     </div>
   }
-  partes={[
-    { nombre: 'Etiqueta', selector: '.campo-texto-ds__etiqueta', lado: 'izquierda', explicacion: 'Estilo Etiqueta. Dice qué dato se pide. «(opcional)» cuando aplique.' },
-    { nombre: 'Ayuda', selector: '.campo-texto-ds__ayuda', lado: 'derecha', explicacion: 'Formato o para qué se usa el dato. Va antes de la caja para que se lea primero.' },
-    { nombre: 'Caja', selector: '.campo-texto-ds__caja', lado: 'izquierda', explicacion: '44 px de alto, borde UI/Borde de 1 px (2 px en foco y error).' },
-    { nombre: 'Mensaje de error', selector: '.campo-texto-ds__error', lado: 'derecha', explicacion: 'Icono y texto en Texto/Semántica/Error. Dice cómo corregir, no solo qué falló.' },
-  ]}
+  partes={ficha.anatomia}
 />
 
 ## Uso
 
-<HazNoHagas
-  haz={[
-    'Escribe errores que digan cómo resolverlos: «Escribe un código postal de 5 números».',
-    'Marca solo los campos opcionales; avisa al inicio que los demás son obligatorios.',
-    'Usa Solo lectura para los datos que vienen de la cuenta, como el nombre.',
-  ]}
-  noHagas={[
-    'No uses el marcador (placeholder) como etiqueta.',
-    'No señales el error solo con el borde rojo: siempre con texto e icono.',
-    'No deshabilites campos para mostrar datos; usa Solo lectura para que se puedan leer y copiar.',
-  ]}
-/>
+<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />
 
 ## Accesibilidad
 
@@ -87,15 +43,6 @@ Muestra la lupa, para búsquedas.
 
 ## Código
 
-<Source
-  language="tsx"
-  code={`import { CampoTexto } from './componentes';
-
-<CampoTexto
-  etiqueta="Nombre"
-  ayuda="Como aparece en tu identificación."
-  error={errores.nombre}
-/>`}
-/>
+<Source language="tsx" code={ficha.ejemplo} />
 
 <Controls of={CampoTextoStories.Normal} />

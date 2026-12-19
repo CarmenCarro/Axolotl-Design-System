@@ -9,7 +9,7 @@ Esta skill hace lo contrario que `/crear-componente-figma`: lleva a código una 
 
 Archivo de Figma: [Axolotl Design System](https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System) · `fileKey` `4QaEIA6i3n4n0jaZVGMTNM`.
 
-Una componente está terminada cuando tiene estos cinco archivos en `src/componentes/<Nombre>/` y pasan todas las comprobaciones del paso 9:
+Una componente está terminada cuando tiene estos seis archivos en `src/componentes/<Nombre>/` y pasan todas las comprobaciones del paso 9:
 
 | Archivo | Qué es |
 |---|---|
@@ -17,7 +17,8 @@ Una componente está terminada cuando tiene estos cinco archivos en `src/compone
 | `<Nombre>.tsx` + `index.ts` | La componente, sobre React Aria Components. |
 | `<Nombre>.css` | Sus estilos, solo con tokens. |
 | `<Nombre>.stories.tsx` | Una historia por variante y estado, una por fila de teclado, las del lector de pantalla, la Matriz y el Modo oscuro. |
-| `<Nombre>.mdx` | La página «Especificación», con los cinco apartados de la Ficha de Figma. |
+| `<Nombre>.ficha.ts` | La **Ficha** como datos: descripción, variantes, anatomía, Haz / No hagas y ejemplo. De aquí salen la página de Storybook y la documentación que viaja en el paquete de npm. |
+| `<Nombre>.mdx` | La página «Especificación», con los cinco apartados de la Ficha de Figma. Pinta la Ficha y el contrato: no escribe textos propios. |
 
 Ejemplo completo: [plantillas/Boton/](plantillas/Boton/). Copia su **forma**, nunca su diseño: los colores, medidas y textos salen siempre de Figma.
 
@@ -93,7 +94,7 @@ Sigue [references/historias.md](references/historias.md) y la plantilla [Boton.s
 
 ### 7. Página de especificación
 
-Sigue [references/documentacion.md](references/documentacion.md) y [Boton.mdx](plantillas/Boton/Boton.mdx). Cinco apartados en el orden de la Ficha (Cabecera, Variantes, Anatomía, Uso, Accesibilidad) y Código al final. Los textos se escriben como en Figma: copia los de la Ficha y sigue `../crear-componente-figma/references/redaccion.md`.
+Sigue [references/documentacion.md](references/documentacion.md), [Boton.ficha.ts](plantillas/Boton/Boton.ficha.ts) y [Boton.mdx](plantillas/Boton/Boton.mdx). Primero escribe `<Nombre>.ficha.ts` con los textos de la Ficha; el MDX solo la pinta. Comprueba con `npm run docs:agentes` que `docs/componentes/<Nombre>.md` sale completo: es lo que leerán los agentes de los proyectos que instalen la librería. Cinco apartados en el orden de la Ficha (Cabecera, Variantes, Anatomía, Uso, Accesibilidad) y Código al final. Los textos se escriben como en Figma: copia los de la Ficha y sigue `../crear-componente-figma/references/redaccion.md`.
 
 ### 8. Ver la componente
 

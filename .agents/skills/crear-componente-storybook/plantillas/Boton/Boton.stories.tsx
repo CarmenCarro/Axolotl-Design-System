@@ -1,6 +1,7 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { expectAnilloDeFoco, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { expectAnilloDeFoco, expectDecorativos, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { iniciarLector } from '../_pruebas/lector';
 import { Icono } from '../Icono';
 import { Boton } from './Boton';
 
@@ -48,6 +49,24 @@ export const Foco = meta.story({
   },
 });
 
+export const TecladoMayusTab = meta.story({
+  name: 'Teclado: Mayús+Tab',
+  // Un segundo botón detrás, para volver desde él hacia atrás.
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--espacio-4)' }}>
+      <Boton {...args} />
+      <Boton variante="neutro">Cancelar</Boton>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Cancelar' })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(canvas.getByRole('button', { name: 'Enviar solicitud' })).toHaveFocus();
+  },
+});
+
 export const TecladoIntro = meta.story({
   name: 'Teclado: Intro',
   play: async ({ canvas, userEvent, args }) => {
@@ -65,6 +84,40 @@ export const TecladoEspacio = meta.story({
     await expect(canvas.getByRole('button', { name: 'Enviar solicitud' })).toHaveFocus();
     await userEvent.keyboard(' ');
     await expect(args.onPress).toHaveBeenCalledTimes(1);
+  },
+});
+
+/* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
+
+export const LectorFoco = meta.story({
+  name: 'Lector: foco',
+  play: async ({ userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('button, Enviar solicitud');
+  },
+});
+
+export const LectorConIcono = meta.story({
+  name: 'Lector: con icono',
+  args: { children: 'Conocerle', icono: <Icono nombre="heart" /> },
+  play: async ({ canvasElement, userEvent }) => {
+    const lector = await iniciarLector();
+    await lector.paso('Tab', () => userEvent.tab());
+    await lector.expectAnuncio('button, Conocerle');
+    // Lo decorativo no se oye: ni como imagen en el lector ni fuera de un aria-hidden.
+    await lector.expectSinAnuncio('img');
+    await expectDecorativos(canvasElement);
+  },
+});
+
+export const LectorDeshabilitado = meta.story({
+  name: 'Lector: deshabilitado',
+  args: { isDisabled: true },
+  play: async () => {
+    const lector = await iniciarLector();
+    await lector.leerSiguiente();
+    await lector.expectAnuncio('button, Enviar solicitud, disabled');
   },
 });
 

@@ -1,6 +1,7 @@
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
 import { ListBox, ListBoxItem } from 'react-aria-components';
-import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas } from '../_docs/Ficha';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas, Variantes } from '../_docs/Ficha';
+import { ficha } from './Selector.ficha';
 import { Icono } from '../Icono';
 import { accesibilidad } from './Selector.accesibilidad';
 import { Selector } from './Selector';
@@ -31,33 +32,15 @@ export const SelectorAbierto = () => (
   </div>
 );
 
-<CabeceraFicha
-  nombre="Selector"
-  descripcion="Elige una opción de una lista. Se usa en los filtros de la galería y en la alcaldía del formulario."
-  figma="https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1428"
-/>
+<CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
 
 ## Variantes
 
-Cinco estados, incluido Abierto con la lista de opciones. Propiedades: Etiqueta, Valor, Mensaje de error.
-
-### Normal
-
-<Canvas of={SelectorStories.Normal} />
-
-### Error
-
-<Canvas of={SelectorStories.ErrorSelector} />
-
-### Deshabilitado
-
-<Canvas of={SelectorStories.Deshabilitado} />
-
-### Abierto
-
-La opción activa lleva fondo Neutro/Medio; la elegida, fondo de acento, negrita y una marca. Ábrelo con Intro, Espacio o las flechas.
-
-<SelectorAbierto />
+<Variantes
+  variantes={ficha.variantes}
+  historias={SelectorStories}
+  ejemplos={{ Abierto: <SelectorAbierto /> }}
+/>
 
 ### Matriz en claro y en oscuro
 
@@ -69,27 +52,12 @@ La opción activa lleva fondo Neutro/Medio; la elegida, fondo de acento, negrita
 
 <Anatomia
   ejemplo={<SelectorAbierto />}
-  partes={[
-    { nombre: 'Etiqueta', selector: '.selector-ds__etiqueta', lado: 'izquierda', explicacion: 'Siempre visible, estilo Etiqueta.' },
-    { nombre: 'Botón del selector', selector: '.selector-ds__caja', lado: 'derecha', explicacion: '44 px de alto. Muestra la opción elegida y una flecha.' },
-    { nombre: 'Lista', selector: '.selector-ds__lista', lado: 'izquierda', explicacion: 'Opciones de 44 px. La elegida lleva fondo de acento, texto en negritas y una marca: no depende solo del color.' },
-  ]}
+  partes={ficha.anatomia}
 />
 
 ## Uso
 
-<HazNoHagas
-  haz={[
-    'Empieza con una opción neutra como «Todos» en los filtros.',
-    'Ordena las opciones de forma lógica (chico, mediano, grande).',
-    'Anuncia cuántos resultados quedan al cambiar un filtro.',
-  ]}
-  noHagas={[
-    'No uses selector para tres opciones o menos; usa radios visibles.',
-    'No cambies de página al elegir una opción.',
-    'No uses el marcador como etiqueta.',
-  ]}
-/>
+<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />
 
 ## Accesibilidad
 
@@ -97,15 +65,6 @@ La opción activa lleva fondo Neutro/Medio; la elegida, fondo de acento, negrita
 
 ## Código
 
-<Source
-  language="tsx"
-  code={`import { Selector } from './componentes';
-
-<Selector
-  etiqueta="Tamaño"
-  opciones={['Todos', 'Chico', 'Mediano', 'Grande']}
-  defaultValue="Todos"
-/>`}
-/>
+<Source language="tsx" code={ficha.ejemplo} />
 
 <Controls of={SelectorStories.Normal} />

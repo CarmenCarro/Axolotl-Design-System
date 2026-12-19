@@ -22,6 +22,14 @@ Para pasar una componente de Figma a código y a Storybook, invoca `/crear-compo
 - `npm run a11y:contratos` comprueba todo esto en `src/componentes/`.
 - Si cambias el verificador o la plantilla de la skill, pasa `npm run test:reglas` y `npm run test:puerta`.
 
+## Documentación del paquete para agentes
+
+La librería se publica en npm como `@axolotl/ds` y lleva su documentación dentro (`docs/` y `skills/`), para los agentes de los proyectos que la instalan. No se escribe a mano: `npm run docs:agentes` (`scripts/generar-docs-agentes.mjs`) la genera a partir de `Nombre.ficha.ts`, `Nombre.accesibilidad.ts`, las props de `Nombre.tsx`, `src/tokens/figma.json`, las páginas de Fundamentos y la sección «Usar la librería en otro proyecto» del README.
+
+- Los textos de la página de especificación van en `Nombre.ficha.ts`; el MDX solo los pinta. Así Storybook y los agentes leen lo mismo.
+- Si añades un bloque JSX a una página de Fundamentos, dale su traducción a Markdown en `BLOQUES` del generador: sin ella, falla.
+- Las Agent Skills del paquete se escriben en `agentes/skills/`.
+
 ## Auditoría de accesibilidad
 
 Cuando la usuaria pida auditar o revisar la accesibilidad de una componente, lanza el subagente `auditor-accesibilidad` (`.claude/agents/auditor-accesibilidad.md`). Revisa la componente de forma independiente y con el contexto limpio, en código, en Figma o en ambos.
