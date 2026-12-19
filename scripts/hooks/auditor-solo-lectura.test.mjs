@@ -1,4 +1,4 @@
-// Pruebas del hook de solo lectura del auditor de accesibilidad.
+// Pruebas del hook de solo lectura de los auditores (accesibilidad y fidelidad).
 // Uso: npm run test:auditor
 
 import assert from 'node:assert/strict';

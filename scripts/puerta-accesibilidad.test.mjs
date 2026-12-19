@@ -57,6 +57,13 @@ const CASOS = {
     },
     play: ['foco'],
   },
+  'foco-sin-hueco': {
+    descripcion: 'anillo de foco con el hueco transparente, distinto del de Figma',
+    cambios: {
+      'Boton.css': ['  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);\n', ''],
+    },
+    play: ['foco'],
+  },
   anuncio: {
     descripcion: 'botón que se anuncia como conmutador sin serlo (WCAG 4.1.2), que axe deja pasar',
     // aria-pressed es válido en un botón, así que axe no ve nada; el lector anuncia «not pressed».

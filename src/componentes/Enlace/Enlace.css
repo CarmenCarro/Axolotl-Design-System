@@ -19,6 +19,8 @@
 .enlace-ds[data-focus-visible] {
   outline: var(--foco-ancho) solid var(--color-bordes-foco);
   outline-offset: var(--foco-separacion);
+  /* El hueco entre el borde y el anillo es Fondos/Neutro/Base, como las dos sombras del foco en Figma. */
+  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);
 }
 
 /* «(se abre en otra pestaña)»: solo para lectores de pantalla. */
@@ -50,4 +52,6 @@
 
 .enlace-ds--sobre-marca[data-focus-visible] {
   outline-color: var(--color-texto-sobre-marca);
+  /* Sobre la barra de marca, el hueco es Fondos/Marca/Base y el anillo, blanco (Figma). */
+  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-marca-base);
 }
