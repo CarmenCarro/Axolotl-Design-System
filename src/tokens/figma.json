@@ -4,7 +4,7 @@
     "archivo": "Axolotl Design System",
     "url": "https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System",
     "paginaFundamentos": "https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1423",
-    "sincronizado": "2026-12-13",
+    "sincronizado": "2026-12-19",
     "portada": {
       "marca": "weAAAre",
       "titulo": "Axolotl Design System",
@@ -1596,6 +1596,30 @@
       "grupo": "Tipo",
       "unidad": null,
       "uso": null
+    },
+    {
+      "nombre": "ancho/contenido",
+      "css": "--ancho-contenido",
+      "px": 640,
+      "grupo": "Ancho",
+      "unidad": "rem",
+      "uso": "Ancho máximo de textos y formularios, para que las líneas se lean bien."
+    },
+    {
+      "nombre": "ancho/tarjeta",
+      "css": "--ancho-tarjeta",
+      "px": 256,
+      "grupo": "Ancho",
+      "unidad": "rem",
+      "uso": "Ancho mínimo de una tarjeta en una rejilla: por debajo, la rejilla pasa a menos columnas."
+    },
+    {
+      "nombre": "ancho/pagina",
+      "css": "--ancho-pagina",
+      "px": 1200,
+      "grupo": "Ancho",
+      "unidad": "rem",
+      "uso": "Ancho máximo de la página entera."
     }
   ],
   "estilosTexto": [

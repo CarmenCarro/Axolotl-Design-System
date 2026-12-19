@@ -38,3 +38,17 @@ WCAG 2.2 AA pide 24 px (criterio 2.5.8). Axolotl usa **44 px** porque su públic
 ## Borde
 
 <Bordes />
+
+## Ancho
+
+Para maquetar sin escribir medidas a mano: el ancho máximo de los textos y formularios, el ancho mínimo de una tarjeta en una rejilla y el ancho máximo de la página.
+
+```css
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--ancho-tarjeta), 1fr));
+  gap: var(--espacio-5);
+}
+```
+
+<TablaMedidas grupo="Ancho" />
