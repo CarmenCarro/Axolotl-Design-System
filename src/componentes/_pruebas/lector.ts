@@ -158,7 +158,10 @@ export class Lector {
     const cumple = ultimo.frases.includes(esperado);
     ultimo.comprobaciones.push({ esperado, cumple });
     this.#publicar();
-    await expect(ultimo.frases, `Tras «${ultimo.accion}» el lector no anunció «${esperado}»`).toContain(esperado);
+    await expect(
+      ultimo.frases,
+      `Tras «${ultimo.accion}» el lector no anunció «${esperado}». Anunció: ${JSON.stringify(ultimo.frases)}`,
+    ).toContain(esperado);
   }
 
   /** Comprueba que, en el último paso, ninguna frase contiene este texto (por ejemplo, un icono decorativo). */

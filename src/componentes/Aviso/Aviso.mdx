@@ -1,0 +1,44 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas, Variantes } from '../_docs/Ficha';
+import { ficha } from './Aviso.ficha';
+import { accesibilidad } from './Aviso.accesibilidad';
+import { Aviso } from './Aviso';
+import * as AvisoStories from './Aviso.stories';
+
+<Meta of={AvisoStories} name="Especificación" />
+
+<CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
+
+## Variantes
+
+<Variantes
+  variantes={ficha.variantes}
+  historias={AvisoStories}
+/>
+
+### Matriz en claro y en oscuro
+
+<Canvas of={AvisoStories.MatrizVariantes} />
+
+<Canvas of={AvisoStories.ModoOscuro} />
+
+## Anatomía
+
+<Anatomia
+  ejemplo={<Aviso tipo="informacion" titulo="Antes de empezar">Al continuar llenarás una solicitud que enviaremos al refugio.</Aviso>}
+  partes={ficha.anatomia}
+/>
+
+## Uso
+
+<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />
+
+## Accesibilidad
+
+<Accesibilidad contrato={accesibilidad} />
+
+## Código
+
+<Source language="tsx" code={ficha.ejemplo} />
+
+<Controls of={AvisoStories.Informacion} />

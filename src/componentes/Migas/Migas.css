@@ -1,0 +1,27 @@
+/* Migas de pan · solo tokens. Los enlaces son Enlace (tono por defecto). */
+
+.migas-ds__lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.migas-ds__item {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+/* Separador: chevron-right decorativo en UI/Borde. */
+.migas-ds__item .icono-ds {
+  color: var(--color-ui-borde);
+}
+
+/* Página actual: texto en Cuerpo/Base, Texto/Neutra/Primaria. */
+.migas-ds__actual {
+  color: var(--color-texto-neutra-primaria);
+}

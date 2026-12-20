@@ -1,0 +1,104 @@
+/* Grupo de radios · solo tokens. Los estados vienen de React Aria como atributos data-*:
+   en el Radio, [data-selected] = Marcado, [data-focus-visible] = Foco, [data-disabled] = Deshabilitado;
+   en el grupo, [data-invalid] = Error. */
+
+.grupo-radio-ds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  color: var(--color-texto-neutra-primaria);
+}
+
+/* Error: barra izquierda de 4 px (borde/ancho-acento) en Bordes/Semánticos/Error, con el contenido
+   a 20 px del borde exterior (espacio/5 menos la barra), como en los ejemplos de Figma. */
+.grupo-radio-ds[data-invalid] {
+  padding-inline-start: calc(var(--espacio-5) - var(--borde-ancho-acento));
+  border-inline-start: var(--borde-ancho-acento) solid var(--color-bordes-semanticos-error);
+}
+
+/* Ayuda: Cuerpo/Pequeño en Texto/Neutra/Secundaria. */
+.grupo-radio-ds__ayuda {
+  color: var(--color-texto-neutra-secundaria);
+}
+
+/* Error del grupo: debajo de la pregunta y la ayuda, con icono y texto en Texto/Semántica/Error. */
+.grupo-radio-ds__error {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding-block-start: var(--espacio-1);
+  color: var(--color-texto-semantica-error);
+}
+
+/* El texto del error va en Etiqueta con peso medio, como en los ejemplos de Figma. */
+.grupo-radio-ds__texto-error {
+  font-weight: var(--tipo-peso-medio);
+}
+
+.grupo-radio-ds__opciones {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: var(--espacio-1);
+}
+
+/* Fila: 44 px de alto como mínimo; control y texto son el objetivo. */
+.radio-ds {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-block-size: var(--objetivo-minimo);
+  padding-block: var(--espacio-3);
+  cursor: pointer;
+}
+
+/* Control: 24 px, borde de 2 px UI/Borde, redondo. */
+.radio-ds__control {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--icono-tamano-base);
+  block-size: var(--icono-tamano-base);
+  border: var(--borde-ancho-fuerte) solid var(--color-ui-borde);
+  border-radius: var(--radio-completo);
+  background-color: var(--color-fondos-neutro-base);
+}
+
+/* Marcado: borde Bordes/Acento/Primario y punto de 12 px en UI/Botón/Fondo/Primario. */
+.radio-ds[data-selected] .radio-ds__control {
+  border-color: var(--color-bordes-acento-primario);
+}
+
+.radio-ds[data-selected] .radio-ds__control::after {
+  content: '';
+  inline-size: var(--espacio-3);
+  block-size: var(--espacio-3);
+  border-radius: var(--radio-completo);
+  background-color: var(--color-ui-boton-fondo-primario);
+}
+
+/* Foco: anillo en el control, separado por un hueco de Fondos/Neutro/Base, como en Figma. */
+.radio-ds[data-focus-visible] .radio-ds__control {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);
+}
+
+/* Deshabilitado: colores propios, nunca opacidad. */
+.radio-ds[data-disabled] {
+  cursor: default;
+}
+
+.radio-ds[data-disabled] .radio-ds__control {
+  border-color: var(--color-bordes-neutro-base);
+  background-color: var(--color-fondos-neutro-medio);
+}
+
+.radio-ds[data-disabled][data-selected] .radio-ds__control::after {
+  background-color: var(--color-ui-texto-deshabilitado);
+}
+
+.radio-ds[data-disabled] .radio-ds__texto {
+  color: var(--color-ui-texto-deshabilitado);
+}

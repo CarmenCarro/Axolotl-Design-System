@@ -1,0 +1,60 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas, Variantes } from '../_docs/Ficha';
+import { ficha } from './GaleriaFotos.ficha';
+import { accesibilidad } from './GaleriaFotos.accesibilidad';
+import { GaleriaFotos } from './GaleriaFotos';
+import * as GaleriaFotosStories from './GaleriaFotos.stories';
+import foto1 from './ejemplos/cejitas-1.jpg';
+import foto2 from './ejemplos/cejitas-2.jpg';
+import foto3 from './ejemplos/cejitas-3.jpg';
+import foto4 from './ejemplos/cejitas-4.jpg';
+
+<Meta of={GaleriaFotosStories} name="Especificación" />
+
+<CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
+
+## Variantes
+
+<Variantes
+  variantes={ficha.variantes}
+  historias={GaleriaFotosStories}
+/>
+
+### Matriz en claro y en oscuro
+
+<Canvas of={GaleriaFotosStories.MatrizVariantes} />
+
+<Canvas of={GaleriaFotosStories.ModoOscuro} />
+
+## Anatomía
+
+<Anatomia
+  ejemplo={
+    <div style={{ inlineSize: 'calc(var(--ancho-tarjeta) * 1.5)' }}>
+      <GaleriaFotos
+        nombre="Cejitas"
+        fotos={[
+          { src: foto1, alt: 'Cejitas, perro chico de pelo largo gris y café' },
+          { src: foto2, alt: 'Cejitas sentado, con un pañuelo verde, mirando a la cámara' },
+          { src: foto3, alt: 'Cejitas tumbado, con un pañuelo verde' },
+          { src: foto4, alt: 'Cejitas en el jardín, mirando a un lado' },
+        ]}
+      />
+    </div>
+  }
+  partes={ficha.anatomia}
+/>
+
+## Uso
+
+<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />
+
+## Accesibilidad
+
+<Accesibilidad contrato={accesibilidad} />
+
+## Código
+
+<Source language="tsx" code={ficha.ejemplo} />
+
+<Controls of={GaleriaFotosStories.ConFotos} />

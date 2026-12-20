@@ -13,7 +13,7 @@ export const ficha = {
     lista: [
       { nombre: 'Principal', historia: 'Principal', explicacion: 'Para la acción más importante de la pantalla. Solo una por pantalla.' },
       { nombre: 'Secundario', historia: 'Secundario', explicacion: 'Para acciones de apoyo.' },
-      { nombre: 'Neutro', historia: 'Neutro', explicacion: 'Para acciones repetidas en listas, como «Conocerle» en cada tarjeta.' },
+      { nombre: 'Neutro', historia: 'Neutro', explicacion: 'Para acciones repetidas en listas, como «Conocer a Blanca» en cada tarjeta.' },
       { nombre: 'Icono izquierdo', historia: 'ConIconoIzquierdo' },
       { nombre: 'Icono derecho', historia: 'ConIconoDerecho' },
       {
@@ -29,7 +29,7 @@ export const ficha = {
       nombre: 'Texto',
       selector: '.boton-ds__texto',
       lado: 'abajo',
-      explicacion: 'Un verbo que dice qué pasa: «Enviar solicitud», «Conocerle». Estilo Botón.',
+      explicacion: 'Un verbo que dice qué pasa: «Enviar solicitud», «Conocer a Blanca». Estilo Botón.',
     },
     {
       nombre: 'Contenedor',
@@ -42,7 +42,7 @@ export const ficha = {
   uso: {
     haz: [
       'Una sola acción Principal por pantalla: «Continuar» o «Enviar solicitud».',
-      'Usa Neutro para acciones repetidas en listas y di a quién se refiere: «Conocerle» con aria-label «Conocer a Blanca».',
+      'Usa Neutro para acciones repetidas en listas y di a quién se refiere en el texto: «Conocer a Blanca».',
       'Deja el botón Enviar siempre activo y explica los errores al pulsarlo.',
     ],
     noHagas: [
