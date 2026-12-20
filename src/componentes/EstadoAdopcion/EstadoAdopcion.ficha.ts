@@ -35,14 +35,12 @@ export const ficha = {
   ],
   uso: {
     haz: [
-      'Escribe el valor completo: «Energía media», no solo «Media».',
+      'Usa el estado completo: «Buscando familia», «En proceso de adopción» o «Adoptado».',
       'Muestra el estado al inicio de la tarjeta para que se lea antes del botón.',
-      'Agrupa las etiquetas en una lista (ul) con nombre: «Características».',
     ],
     noHagas: [
       'No uses etiquetas como botones o filtros: no son interactivas.',
       'No dependas solo del color o del icono para el estado.',
-      'No pongas más de cuatro etiquetas por tarjeta.',
     ],
   },
   ejemplo: `import { EstadoAdopcion } from '@axolotl-ds/react';

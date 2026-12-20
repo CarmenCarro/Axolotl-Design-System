@@ -5,7 +5,7 @@ import './CampoTexto.css';
 export type CampoTextoProps = Omit<TextFieldProps, 'className' | 'style' | 'children' | 'isInvalid'> & {
   /** Etiqueta visible, siempre encima del campo. Es el nombre accesible. */
   etiqueta: string;
-  /** Ayuda: formato o para qué se usa el dato. Va antes de la caja para que se lea primero. */
+  /** Ayuda: formato o para qué se usa el dato. Va debajo de la caja. */
   ayuda?: string;
   /** Mensaje de error. Si lo hay, el campo pasa a Error. Dice cómo corregir, no solo qué falló. */
   error?: string;
@@ -23,15 +23,15 @@ export function CampoTexto({ etiqueta, ayuda, error, opcional = false, icono = f
         <span className="etiqueta">{etiqueta}</span>
         {opcional && <span className="campo-texto-ds__opcional cuerpo-pequeno"> (opcional)</span>}
       </Label>
+      <div className="campo-texto-ds__caja">
+        {icono && <Icono nombre="search" />}
+        <Input className="campo-texto-ds__valor cuerpo-base" />
+      </div>
       {ayuda && (
         <Text slot="description" className="campo-texto-ds__ayuda cuerpo-pequeno">
           {ayuda}
         </Text>
       )}
-      <div className="campo-texto-ds__caja">
-        {icono && <Icono nombre="search" />}
-        <Input className="campo-texto-ds__valor cuerpo-base" />
-      </div>
       <FieldError className="campo-texto-ds__error">
         <Icono nombre="circle-exclamation-point" />
         <span className="etiqueta">{error}</span>
