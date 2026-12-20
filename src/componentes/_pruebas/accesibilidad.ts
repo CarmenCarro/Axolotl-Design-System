@@ -20,8 +20,10 @@ export function tokenEnPx(token: `--${string}`): number {
  * (Fondos/Neutro/Base, o el fondo sobre el que está), como las dos sombras del foco en Figma.
  * El anillo es un outline, no otra sombra: el outline se sigue viendo en el modo de alto contraste.
  */
-export async function expectAnilloDeFoco(elemento: Element) {
-  await expect(elemento.matches(':focus-within'), 'El elemento no tiene el foco').toBe(true);
+export async function expectAnilloDeFoco(elemento: Element, conFoco: Element = elemento) {
+  // `conFoco`: el elemento que tiene el foco, si no está dentro del que pinta el anillo
+  // (en el Radio y la Casilla, el foco va al input nativo y el anillo, al control dibujado).
+  await expect(conFoco.matches(':focus-within'), 'El elemento no tiene el foco').toBe(true);
   const estilo = getComputedStyle(elemento);
   await expect(estilo.outlineStyle, 'El foco no tiene anillo (outline)').not.toBe('none');
   await expect(Number.parseFloat(estilo.outlineWidth), 'El anillo de foco es más fino que --foco-ancho').toBeGreaterThanOrEqual(

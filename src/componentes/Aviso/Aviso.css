@@ -1,0 +1,64 @@
+/* Aviso · solo tokens. Cada tipo usa su rol semántico en fondo, borde, icono y texto. */
+
+.aviso-ds {
+  box-sizing: border-box;
+  display: flex;
+  align-items: start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  border: var(--borde-ancho) solid;
+  /* Barra izquierda de 4 px (borde/ancho-acento). */
+  border-inline-start-width: var(--borde-ancho-acento);
+  border-radius: var(--radio-control);
+}
+
+/* El envoltorio no cuenta para la maquetación: icono y contenido son hijos directos del contenedor. */
+.aviso-ds__cuerpo {
+  display: contents;
+}
+
+.aviso-ds__contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  min-inline-size: 0;
+}
+
+.aviso-ds__titulo,
+.aviso-ds__texto p {
+  margin: 0;
+}
+
+/* Los enlaces del aviso (resumen de errores) heredan el color del rol. */
+.aviso-ds__texto a {
+  color: inherit;
+}
+
+/* Información */
+.aviso-ds--informacion {
+  border-color: var(--color-bordes-semanticos-informacion);
+  background-color: var(--color-fondos-semanticos-informacion);
+  color: var(--color-texto-semantica-informacion);
+}
+
+/* Éxito */
+.aviso-ds--exito {
+  border-color: var(--color-bordes-semanticos-exito);
+  background-color: var(--color-fondos-semanticos-exito);
+  color: var(--color-texto-semantica-exito);
+}
+
+/* Alerta */
+.aviso-ds--alerta {
+  border-color: var(--color-bordes-semanticos-alerta);
+  background-color: var(--color-fondos-semanticos-alerta);
+  color: var(--color-texto-semantica-alerta);
+}
+
+/* Error */
+.aviso-ds--error {
+  border-color: var(--color-bordes-semanticos-error);
+  background-color: var(--color-fondos-semanticos-error);
+  color: var(--color-texto-semantica-error);
+}

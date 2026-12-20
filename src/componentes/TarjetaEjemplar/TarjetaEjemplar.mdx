@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas, Variantes } from '../_docs/Ficha';
+import { ficha } from './TarjetaEjemplar.ficha';
+import { accesibilidad } from './TarjetaEjemplar.accesibilidad';
+import { TarjetaEjemplar } from './TarjetaEjemplar';
+import * as TarjetaEjemplarStories from './TarjetaEjemplar.stories';
+import blanca from './ejemplos/blanca.jpg';
+
+<Meta of={TarjetaEjemplarStories} name="Especificación" />
+
+<CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
+
+## Variantes
+
+<Variantes
+  variantes={ficha.variantes}
+  historias={TarjetaEjemplarStories}
+/>
+
+### Matriz en claro y en oscuro
+
+<Canvas of={TarjetaEjemplarStories.MatrizVariantes} />
+
+<Canvas of={TarjetaEjemplarStories.ModoOscuro} />
+
+## Anatomía
+
+<Anatomia
+  ejemplo={
+    <div style={{ inlineSize: 'var(--ancho-tarjeta)' }}>
+      <TarjetaEjemplar
+        nombre="Blanca"
+        foto={{ src: blanca, alt: 'Blanca, perra blanca con orejas café' }}
+        estado="buscando"
+        convive="niños, gatos y perros"
+        caracteristicas={[
+          { icono: 'venus', texto: 'Hembra' },
+          { icono: 'ruler', texto: 'Grande' },
+          { icono: 'cake', texto: 'Adulta' },
+          { icono: 'battery', texto: 'Energía media' },
+        ]}
+        href="#blanca"
+      />
+    </div>
+  }
+  partes={ficha.anatomia}
+/>
+
+## Uso
+
+<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />
+
+## Accesibilidad
+
+<Accesibilidad contrato={accesibilidad} />
+
+## Código
+
+<Source language="tsx" code={ficha.ejemplo} />
+
+<Controls of={TarjetaEjemplarStories.Blanca} />

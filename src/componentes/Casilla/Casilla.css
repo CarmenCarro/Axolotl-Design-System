@@ -1,0 +1,58 @@
+/* Casilla · solo tokens. Los estados vienen de React Aria como atributos data-*:
+   [data-selected] = Marcado, [data-focus-visible] = Foco, [data-disabled] = Deshabilitado. */
+
+/* Fila: 44 px de alto como mínimo; control y texto son el objetivo. */
+.casilla-ds {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-block-size: var(--objetivo-minimo);
+  padding-block: var(--espacio-3);
+  color: var(--color-texto-neutra-primaria);
+  cursor: pointer;
+}
+
+/* Control: 24 px, borde de 2 px UI/Borde, radio/control. */
+.casilla-ds__control {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--icono-tamano-base);
+  block-size: var(--icono-tamano-base);
+  border: var(--borde-ancho-fuerte) solid var(--color-ui-borde);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-base);
+}
+
+/* Marcado: relleno UI/Botón/Fondo/Primario y marca «check» en UI/Botón/Texto/Base. */
+.casilla-ds[data-selected] .casilla-ds__control {
+  border-color: transparent;
+  background-color: var(--color-ui-boton-fondo-primario);
+  color: var(--color-ui-boton-texto-base);
+}
+
+/* Foco: anillo en el control, separado por un hueco de Fondos/Neutro/Base, como en Figma. */
+.casilla-ds[data-focus-visible] .casilla-ds__control {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);
+}
+
+/* Deshabilitado: colores propios, nunca opacidad. */
+.casilla-ds[data-disabled] {
+  color: var(--color-ui-texto-deshabilitado);
+  cursor: default;
+}
+
+.casilla-ds[data-disabled] .casilla-ds__control {
+  border-color: var(--color-bordes-neutro-base);
+  background-color: var(--color-fondos-neutro-medio);
+}
+
+.casilla-ds[data-disabled][data-selected] .casilla-ds__control {
+  border-color: transparent;
+  background-color: var(--color-ui-boton-fondo-deshabilitado);
+  color: var(--color-ui-texto-deshabilitado);
+}

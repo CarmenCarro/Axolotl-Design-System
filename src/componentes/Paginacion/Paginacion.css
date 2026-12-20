@@ -1,0 +1,48 @@
+/* Paginación · solo tokens. Los estados vienen de React Aria como atributos data-*:
+   [aria-current="page"] = Actual, [data-focus-visible] = Foco, [data-disabled] = Deshabilitado. */
+
+.paginacion-ds__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Botón de página: 44 × 44 px, borde UI/Borde de 1 px, radio/control. */
+.paginacion-ds__boton {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: var(--objetivo-minimo);
+  block-size: var(--objetivo-minimo);
+  padding: 0;
+  border: var(--borde-ancho) solid var(--color-ui-borde);
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondos-neutro-base);
+  color: var(--color-texto-neutra-primaria);
+  cursor: pointer;
+}
+
+/* Actual: relleno morado y texto blanco, estilo Botón. */
+.paginacion-ds__boton[aria-current='page'] {
+  border-color: transparent;
+  background-color: var(--color-ui-boton-fondo-primario);
+  color: var(--color-ui-boton-texto-base);
+}
+
+.paginacion-ds__boton[data-focus-visible] {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+  /* El hueco entre el borde y el anillo es Fondos/Neutro/Base, como las dos sombras del foco en Figma. */
+  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);
+}
+
+/* Deshabilitado: colores propios, nunca opacidad. */
+.paginacion-ds__boton[data-disabled] {
+  border-color: var(--color-bordes-neutro-base);
+  background-color: var(--color-fondos-neutro-medio);
+  color: var(--color-ui-texto-deshabilitado);
+  cursor: default;
+}

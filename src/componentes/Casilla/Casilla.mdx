@@ -1,0 +1,44 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
+import { Accesibilidad, Anatomia, CabeceraFicha, HazNoHagas, Variantes } from '../_docs/Ficha';
+import { ficha } from './Casilla.ficha';
+import { accesibilidad } from './Casilla.accesibilidad';
+import { Casilla } from './Casilla';
+import * as CasillaStories from './Casilla.stories';
+
+<Meta of={CasillaStories} name="Especificación" />
+
+<CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
+
+## Variantes
+
+<Variantes
+  variantes={ficha.variantes}
+  historias={CasillaStories}
+/>
+
+### Matriz en claro y en oscuro
+
+<Canvas of={CasillaStories.MatrizVariantes} />
+
+<Canvas of={CasillaStories.ModoOscuro} />
+
+## Anatomía
+
+<Anatomia
+  ejemplo={<Casilla defaultSelected>He leído el aviso de privacidad.</Casilla>}
+  partes={ficha.anatomia}
+/>
+
+## Uso
+
+<HazNoHagas haz={ficha.uso.haz} noHagas={ficha.uso.noHagas} />
+
+## Accesibilidad
+
+<Accesibilidad contrato={accesibilidad} />
+
+## Código
+
+<Source language="tsx" code={ficha.ejemplo} />
+
+<Controls of={CasillaStories.Normal} />

@@ -1,0 +1,101 @@
+/* Interruptor · solo tokens. Los estados vienen de React Aria como atributos data-*:
+   [data-selected] = Encendido, [data-hovered] = Sobre, [data-focus-visible] = Foco, [data-disabled] = Deshabilitado. */
+
+/* Fila: 44 px de alto como mínimo; icono, texto y riel se pueden pulsar. */
+.interruptor-ds {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-block-size: var(--objetivo-minimo);
+  color: var(--color-ui-texto-base);
+  cursor: pointer;
+}
+
+/* Icono: UI/Borde, como en el maestro. Decorativo: el nombre lo da el texto. */
+.interruptor-ds .icono-ds {
+  color: var(--color-ui-borde);
+}
+
+.interruptor-ds__texto {
+  white-space: nowrap;
+}
+
+/* Riel: borde borde/ancho-fuerte, radio/completo, relleno espacio/1 junto al pomo y espacio/5 al otro lado.
+   Apagado: el pomo a la derecha, lejos del texto. */
+.interruptor-ds__riel {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  padding-block: var(--espacio-1);
+  padding-inline: var(--espacio-5) var(--espacio-1);
+  border: var(--borde-ancho-fuerte) solid var(--color-bordes-neutro-medio);
+  border-radius: var(--radio-completo);
+  background-color: var(--color-fondos-neutro-base);
+}
+
+/* Pomo: círculo de 24 px. */
+.interruptor-ds__pomo {
+  inline-size: var(--espacio-5);
+  block-size: var(--espacio-5);
+  border-radius: var(--radio-completo);
+  background-color: var(--color-fondos-inverso-sutil);
+}
+
+/* Apagado · Sobre */
+.interruptor-ds[data-hovered] .interruptor-ds__riel {
+  border-color: var(--color-bordes-neutro-intenso);
+  background-color: var(--color-fondos-neutro-medio);
+}
+
+.interruptor-ds[data-hovered] .interruptor-ds__pomo {
+  background-color: var(--color-fondos-inverso-medio);
+}
+
+/* Encendido: riel en color de marca y pomo blanco del lado del texto (a la izquierda). */
+.interruptor-ds[data-selected] .interruptor-ds__riel {
+  padding-inline: var(--espacio-1) var(--espacio-5);
+  border-color: var(--color-bordes-acento-primario);
+  background-color: var(--color-ui-boton-fondo-primario);
+}
+
+.interruptor-ds[data-selected] .interruptor-ds__pomo {
+  background-color: var(--color-fondos-neutro-base);
+}
+
+.interruptor-ds[data-selected][data-hovered] .interruptor-ds__riel {
+  background-color: var(--color-ui-boton-fondo-primario-sobre);
+}
+
+/* Foco: anillo de 3 px (Bordes/Foco) separado 2 px alrededor del riel. */
+.interruptor-ds[data-focus-visible] .interruptor-ds__riel {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: var(--foco-separacion);
+  box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);
+}
+
+/* Deshabilitado: colores propios, nunca opacidad. */
+.interruptor-ds[data-disabled] {
+  color: var(--color-ui-texto-deshabilitado);
+  cursor: default;
+}
+
+.interruptor-ds[data-disabled] .icono-ds {
+  color: var(--color-ui-texto-deshabilitado);
+}
+
+.interruptor-ds[data-disabled] .interruptor-ds__riel {
+  border-color: var(--color-bordes-neutro-base);
+  background-color: var(--color-fondos-neutro-medio);
+}
+
+.interruptor-ds[data-disabled] .interruptor-ds__pomo {
+  background-color: var(--color-ui-texto-deshabilitado);
+}
+
+.interruptor-ds[data-disabled][data-selected] .interruptor-ds__riel {
+  background-color: var(--color-ui-boton-fondo-deshabilitado);
+}
+
+.interruptor-ds[data-disabled][data-selected] .interruptor-ds__pomo {
+  background-color: var(--color-fondos-neutro-base);
+}
