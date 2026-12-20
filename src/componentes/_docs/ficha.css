@@ -15,12 +15,12 @@
 .ficha h1,
 .ficha h3,
 .ficha p,
-.ficha ul,
+:where(.ficha) ul,
 .ficha ol {
   margin: 0;
 }
 
-.ficha ul {
+:where(.ficha) ul {
   display: grid;
   gap: var(--espacio-2);
   padding-inline-start: var(--espacio-5);

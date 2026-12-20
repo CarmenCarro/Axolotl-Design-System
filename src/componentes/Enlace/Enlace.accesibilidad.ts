@@ -36,10 +36,10 @@ export const accesibilidad = {
     { elemento: 'el icono externo', atributo: 'aria-hidden="true"', nota: 'Icono external-link, decorativo. Lo pone el Icono.' },
   ],
   lector: [
-    { momento: 'Llega con Tab.', anuncio: 'link, Portal de transparencia', historia: 'LectorFoco' },
+    { momento: 'Llega con Tab.', anuncio: 'link, Lee qué debes tener listo antes de adoptar', historia: 'LectorFoco' },
     {
       momento: 'Llega con Tab a un enlace externo: avisa de que abre otra pestaña.',
-      anuncio: 'link, Portal de transparencia (se abre en otra pestaña)',
+      anuncio: 'link, Lee qué debes tener listo antes de adoptar (se abre en otra pestaña)',
       historia: 'LectorExterno',
     },
   ],
@@ -54,7 +54,7 @@ export const accesibilidad = {
     },
   ],
   pruebasManuales: [
-    'VoiceOver + Safari y NVDA + Firefox: anuncian «enlace, Portal de transparencia» y, en externo, «(se abre en otra pestaña)».',
+    'VoiceOver + Safari y NVDA + Firefox: anuncian «enlace, Lee qué debes tener listo antes de adoptar» y, en externo, «(se abre en otra pestaña)».',
     'Mayúsculas + F10 (o el menú contextual) muestra las opciones del navegador para el enlace.',
     'Zoom al 200 %: el subrayado y el anillo de foco siguen viéndose; el icono externo no se separa del texto.',
   ],

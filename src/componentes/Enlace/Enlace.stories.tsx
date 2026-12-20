@@ -11,7 +11,7 @@ const meta = preview.meta({
   // Cualquier violación de axe hace fallar el test, en claro y en oscuro.
   parameters: { a11y: { test: 'error' } },
   // Un destino dentro de la propia historia: así ninguna prueba sale de Storybook.
-  args: { href: '#portal-de-transparencia', children: 'Portal de transparencia', onPress: fn() },
+  args: { href: '#portal-de-transparencia', children: 'Lee qué debes tener listo antes de adoptar', onPress: fn() },
 });
 
 /* ---------- Variantes de Figma: Tono y Tipo ---------- */
@@ -24,7 +24,7 @@ export const Externo = meta.story({
   args: { externo: true, href: 'https://www.transparencia.gob.es' },
   // Externo: otra pestaña, sin acceso a esta ventana, y avisado en el nombre accesible.
   play: async ({ canvas }) => {
-    const enlace = canvas.getByRole('link', { name: 'Portal de transparencia (se abre en otra pestaña)' });
+    const enlace = canvas.getByRole('link', { name: 'Lee qué debes tener listo antes de adoptar (se abre en otra pestaña)' });
     await expect(enlace).toHaveAttribute('target', '_blank');
     await expect(enlace).toHaveAttribute('rel', 'noopener noreferrer');
   },
@@ -36,7 +36,7 @@ export const Foco = meta.story({
   // Tab: lleva el foco al enlace. Anillo de --foco-ancho separado --foco-separacion (WCAG 2.4.7).
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
-    const enlace = canvas.getByRole('link', { name: 'Portal de transparencia' });
+    const enlace = canvas.getByRole('link', { name: 'Lee qué debes tener listo antes de adoptar' });
     await expect(enlace).toHaveFocus();
     await expectAnilloDeFoco(enlace);
   },
@@ -56,7 +56,7 @@ export const TecladoMayusTab = meta.story({
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Siguiente' })).toHaveFocus();
     await userEvent.tab({ shift: true });
-    await expect(canvas.getByRole('link', { name: 'Portal de transparencia' })).toHaveFocus();
+    await expect(canvas.getByRole('link', { name: 'Lee qué debes tener listo antes de adoptar' })).toHaveFocus();
   },
 });
 
@@ -76,7 +76,7 @@ export const TecladoIntro = meta.story({
   // Intro: sigue el enlace hasta su destino.
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.tab();
-    await expect(canvas.getByRole('link', { name: 'Portal de transparencia' })).toHaveFocus();
+    await expect(canvas.getByRole('link', { name: 'Lee qué debes tener listo antes de adoptar' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect(args.onPress).toHaveBeenCalledTimes(1);
     await expect(navegar).toHaveBeenCalledWith('#portal-de-transparencia', undefined);
@@ -88,7 +88,7 @@ export const MenuContextual = meta.story({
   // Mayúsculas + F10: el menú contextual lo da el navegador porque es un <a href> nativo.
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
-    const enlace = canvas.getByRole('link', { name: 'Portal de transparencia' });
+    const enlace = canvas.getByRole('link', { name: 'Lee qué debes tener listo antes de adoptar' });
     await userEvent.keyboard('{Shift>}{F10}{/Shift}');
     await expect(enlace.tagName).toBe('A');
     await expect(enlace).toHaveAttribute('href', '#portal-de-transparencia');
@@ -103,7 +103,7 @@ export const LectorFoco = meta.story({
   play: async ({ userEvent }) => {
     const lector = await iniciarLector();
     await lector.paso('Tab', () => userEvent.tab());
-    await lector.expectAnuncio('link, Portal de transparencia');
+    await lector.expectAnuncio('link, Lee qué debes tener listo antes de adoptar');
   },
 });
 
@@ -113,7 +113,7 @@ export const LectorExterno = meta.story({
   play: async ({ canvasElement, userEvent }) => {
     const lector = await iniciarLector();
     await lector.paso('Tab', () => userEvent.tab());
-    await lector.expectAnuncio('link, Portal de transparencia (se abre en otra pestaña)');
+    await lector.expectAnuncio('link, Lee qué debes tener listo antes de adoptar (se abre en otra pestaña)');
     // Lo decorativo no se oye: ni como imagen en el lector ni fuera de un aria-hidden.
     await lector.expectSinAnuncio('img');
     await expectDecorativos(canvasElement);
@@ -130,10 +130,10 @@ function Matriz() {
       {TONOS.map((tono) => (
         <div key={tono} style={{ display: 'contents' }}>
           <Enlace tono={tono} href="#portal-de-transparencia">
-            Portal de transparencia
+            Lee qué debes tener listo antes de adoptar
           </Enlace>
           <Enlace tono={tono} href="https://www.transparencia.gob.es" externo>
-            Portal de transparencia
+            Lee qué debes tener listo antes de adoptar
           </Enlace>
         </div>
       ))}

@@ -1584,7 +1584,7 @@
     {
       "nombre": "tipo/peso/medio",
       "css": "--tipo-peso-medio",
-      "px": 500,
+      "px": 600,
       "grupo": "Tipo",
       "unidad": null,
       "uso": null

@@ -2,7 +2,7 @@ import { Icono } from '../Icono';
 import './IndicadorPasos.css';
 
 export type IndicadorPasosProps = {
-  /** El nombre de cada paso, en orden: «Tus datos», «Tu hogar», «Compromiso y envío». */
+  /** El nombre de cada paso, en orden: «Tus datos», «Tu hogar», «Compromiso». */
   pasos: string[];
   /** Paso actual, empezando por 1. Lleva aria-current="step". */
   actual: number;

@@ -46,6 +46,6 @@ export const ficha = {
   ejemplo: `import { Enlace } from '@axolotl-ds/react';
 
 <Enlace href="https://…" externo>
-  Portal de transparencia
+  Lee qué debes tener listo antes de adoptar
 </Enlace>`,
 } satisfies FichaComponente;

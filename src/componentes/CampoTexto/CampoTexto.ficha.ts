@@ -32,8 +32,8 @@ export const ficha = {
     {
       nombre: 'Ayuda',
       selector: '.campo-texto-ds__ayuda',
-      lado: 'derecha',
-      explicacion: 'Formato o para qué se usa el dato. Va antes de la caja para que se lea primero.',
+      lado: 'abajo',
+      explicacion: 'Formato o para qué se usa el dato. Va debajo de la caja.',
     },
     {
       nombre: 'Caja',

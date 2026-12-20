@@ -4,7 +4,7 @@ import { expectDecorativos } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
 import { IndicadorPasos } from './IndicadorPasos';
 
-const PASOS = ['Tus datos', 'Tu hogar', 'Compromiso y envío'];
+const PASOS = ['Tus datos', 'Tu hogar', 'Compromiso'];
 
 const meta = preview.meta({
   component: IndicadorPasos,

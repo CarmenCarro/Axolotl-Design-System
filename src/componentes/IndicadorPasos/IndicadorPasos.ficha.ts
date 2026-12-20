@@ -46,5 +46,5 @@ export const ficha = {
   },
   ejemplo: `import { IndicadorPasos } from '@axolotl-ds/react';
 
-<IndicadorPasos pasos={['Tus datos', 'Tu hogar', 'Compromiso y envío']} actual={2} />`,
+<IndicadorPasos pasos={['Tus datos', 'Tu hogar', 'Compromiso']} actual={2} />`,
 } satisfies FichaComponente;

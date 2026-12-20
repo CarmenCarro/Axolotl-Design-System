@@ -10,7 +10,7 @@ export type EnlaceProps = Omit<LinkProps, 'className' | 'style' | 'children' | '
   externo?: boolean;
   /** Tono de Figma. Sobre marca, para la barra de navegación morada. */
   tono?: 'por-defecto' | 'sobre-marca';
-  /** Texto visible: dice a dónde lleva («Portal de transparencia»), no «clic aquí». Es el nombre accesible. */
+  /** Texto visible: dice a dónde lleva («Lee qué debes tener listo antes de adoptar»), no «clic aquí». Es el nombre accesible. */
   children: ReactNode;
 };
 
