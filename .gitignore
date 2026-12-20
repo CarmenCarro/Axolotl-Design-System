@@ -37,3 +37,6 @@ src/componentes/_reglas-*/
 # Documentación del paquete: la genera scripts/generar-docs-agentes.mjs
 /docs
 /skills
+
+# Informes de auditorías: tienen rutas locales del ordenador, no se suben
+/auditorias

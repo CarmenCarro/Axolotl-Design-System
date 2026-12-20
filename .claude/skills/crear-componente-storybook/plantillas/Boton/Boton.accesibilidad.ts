@@ -30,14 +30,19 @@ export const accesibilidad = {
     },
     {
       elemento: 'button',
+      atributo: 'aria-label',
+      nota: 'Solo si el botón se repite en una lista: añade el objeto («Eliminar tarea 3») y contiene el texto visible (2.5.3). Lo pasa quien usa el componente.',
+    },
+    {
+      elemento: 'button',
       atributo: 'disabled',
       nota: 'Con isDisabled. Sale del orden de tabulación, como recomienda la APG para botones nativos.',
     },
-    { elemento: 'icono', atributo: 'aria-hidden="true"', nota: 'El icono es decorativo: el nombre ya lo da el texto.' },
+    { elemento: 'icono', atributo: 'aria-hidden="true"', nota: 'Los iconos, izquierdo y derecho, son decorativos: el nombre ya lo da el texto.' },
   ],
   lector: [
     { momento: 'Llega con Tab: oye que es un botón y su nombre.', anuncio: 'button, Enviar solicitud', historia: 'LectorFoco' },
-    { momento: 'Llega con Tab a un botón con icono: oye el nombre y no el icono.', anuncio: 'button, Conocerle', historia: 'LectorConIcono' },
+    { momento: 'Llega con Tab a un botón con iconos: oye el nombre y no los iconos.', anuncio: 'button, Enviar solicitud', historia: 'LectorConIcono' },
     {
       momento: 'Lee un botón deshabilitado con el cursor del lector (no recibe foco): oye que no está disponible.',
       anuncio: 'button, Enviar solicitud, disabled',

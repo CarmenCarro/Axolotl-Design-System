@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test';
+import { useLayoutEffect, useRef } from 'react';
 import preview from '../../../.storybook/preview';
 import { expectAnilloDeFoco, expectDecorativos, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
@@ -137,18 +138,40 @@ export const LectorDeshabilitado = meta.story({
 /* ---------- Revisión visual: la Matriz de la Ficha, en claro y en oscuro ---------- */
 
 const VARIANTES = ['principal', 'secundario', 'neutro'] as const;
+const ESTADOS = ['normal', 'sobre', 'foco', 'deshabilitado'] as const;
+type Estado = (typeof ESTADOS)[number];
+
+/** Atributos que React Aria pone al pasar el ratón (Sobre) o al tener el foco de teclado (Foco). */
+const ATRIBUTO_DEL_ESTADO = { sobre: 'data-hovered', foco: 'data-focus-visible' } as const;
+
+/**
+ * Pinta un Botón en un estado que no se puede forzar con props. Pone el mismo atributo que React Aria
+ * pone con el ratón o el teclado, así que el CSS del Botón pinta el estado real y la API no cambia.
+ * El play de la Matriz compara cada estado forzado con el estado real.
+ */
+function EstadoBoton({ variante, estado }: { variante: (typeof VARIANTES)[number]; estado: Estado }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const boton = ref.current?.querySelector('button');
+    if (boton && (estado === 'sobre' || estado === 'foco')) {
+      boton.setAttribute(ATRIBUTO_DEL_ESTADO[estado], 'true');
+    }
+  }, [estado]);
+  return (
+    <div ref={ref} style={{ display: 'contents' }}>
+      <Boton variante={variante} isDisabled={estado === 'deshabilitado'}>
+        Enviar solicitud
+      </Boton>
+    </div>
+  );
+}
 
 function Matriz() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', gap: 'var(--espacio-4)' }}>
-      {VARIANTES.map((variante) => (
-        <div key={variante} style={{ display: 'contents' }}>
-          <Boton variante={variante}>Enviar solicitud</Boton>
-          <Boton variante={variante} isDisabled>
-            Enviar solicitud
-          </Boton>
-        </div>
-      ))}
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, max-content)', gap: 'var(--espacio-4)' }}>
+      {VARIANTES.map((variante) =>
+        ESTADOS.map((estado) => <EstadoBoton key={`${variante}-${estado}`} variante={variante} estado={estado} />),
+      )}
     </div>
   );
 }
@@ -156,9 +179,24 @@ function Matriz() {
 export const MatrizVariantes = meta.story({
   name: 'Matriz',
   render: () => <Matriz />,
-  // WCAG 2.5.8: todas las variantes y estados miden al menos --objetivo-minimo.
-  play: async ({ canvas }) => {
-    await expectObjetivoMinimo(canvas.getAllByRole('button'));
+  play: async ({ canvas, userEvent }) => {
+    const botones = canvas.getAllByRole('button');
+    // WCAG 2.5.8: todas las variantes y estados miden al menos --objetivo-minimo.
+    await expectObjetivoMinimo(botones);
+    for (const fila of VARIANTES.keys()) {
+      const [normal, sobre, foco, deshabilitado] = botones.slice(fila * ESTADOS.length, (fila + 1) * ESTADOS.length);
+      await expect(deshabilitado).toBeDisabled();
+      await expect(sobre).toHaveAttribute('data-hovered');
+      await expect(foco).toHaveAttribute('data-focus-visible');
+      await expect(getComputedStyle(foco).outlineStyle).not.toBe('none');
+      // El Sobre forzado tiene que pintarse igual que el Sobre real, con el ratón encima de lo normal.
+      const reposo = getComputedStyle(normal).backgroundColor;
+      await userEvent.hover(normal);
+      const real = getComputedStyle(normal).backgroundColor;
+      await expect(real, 'El Sobre real no cambia el fondo').not.toBe(reposo);
+      await expect(getComputedStyle(sobre).backgroundColor, 'El Sobre forzado no se pinta como el real').toBe(real);
+      await userEvent.unhover(normal);
+    }
   },
 });
 
