@@ -391,7 +391,7 @@ describe('Lector de pantalla: cada anuncio se prueba', () => {
 
   test('falla si cambia el anuncio del contrato y no la historia', () => {
     fallaCon(
-      { [CONTRATO]: sustituye("anuncio: 'button, Conocerle'", "anuncio: 'button, Conocer a Blanca'") },
+      { [CONTRATO]: sustituye("anuncio: 'button, Enviar solicitud', historia: 'LectorConIcono'", "anuncio: 'button, Conocer a Blanca', historia: 'LectorConIcono'") },
       /LectorConIcono no comprueba el anuncio «button, Conocer a Blanca»/,
     );
   });
@@ -403,12 +403,12 @@ describe('Historias: lo decorativo no se oye', () => {
   });
 
   test('falla si tiene iconos y ninguna historia usa expectDecorativos', () => {
-    fallaCon({ [HISTORIAS]: sustituye('    await expectDecorativos(canvasElement);\n', '') }, /ninguna historia comprueba que están ocultos/);
+    fallaCon({ [HISTORIAS]: (texto) => texto.replaceAll('    await expectDecorativos(canvasElement);\n', '') }, /ninguna historia comprueba que están ocultos/);
   });
 
   test('una componente sin iconos no las necesita', () => {
     const dir = copia({
-      'Boton.tsx': (t) => t.replace(/\s*\{icono && \([\s\S]*?\)\}/, '').replaceAll('aria-hidden', 'data-x'),
+      'Boton.tsx': (t) => t.replace(/\s*\{iconoIzquierdo && \([\s\S]*?\)\}/, '').replace(/\s*\{iconoDerecho && \([\s\S]*?\)\}/, '').replaceAll('aria-hidden', 'data-x'),
       [HISTORIAS]: (t) =>
         t.replace("    await lector.expectSinAnuncio('img');\n", '').replace('    await expectDecorativos(canvasElement);\n', ''),
     });

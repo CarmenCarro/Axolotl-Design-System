@@ -3,16 +3,18 @@
    La clase .boton es el estilo de texto «Botón» de Figma. */
 
 .boton-ds {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--espacio-2);
   min-block-size: var(--objetivo-minimo);
-  /* 48 px: el borde de 2 px va dentro del relleno de espacio/3, como en Figma. */
+  /* 48 px de alto: el borde de 2 px va dentro del relleno (espacio/3 arriba y abajo, espacio/5 a los lados), como en Figma. */
   padding-block: calc(var(--espacio-3) - var(--borde-ancho-fuerte));
-  padding-inline: var(--espacio-5);
+  padding-inline: calc(var(--espacio-5) - var(--borde-ancho-fuerte));
   border: var(--borde-ancho-fuerte) solid transparent;
   border-radius: var(--radio-control);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -23,8 +25,16 @@
   box-shadow: 0 0 0 var(--foco-separacion) var(--color-fondos-neutro-base);
 }
 
+/* Iconos izquierdo y derecho: icono/tamano/base (24 px), la misma altura que la línea del texto. */
 .boton-ds__icono {
   display: inline-flex;
+  inline-size: var(--icono-tamano-base);
+  block-size: var(--icono-tamano-base);
+}
+
+.boton-ds__icono > svg {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 /* Principal */
@@ -64,4 +74,10 @@
   background-color: var(--color-ui-boton-fondo-deshabilitado);
   color: var(--color-ui-texto-deshabilitado);
   cursor: not-allowed;
+}
+
+/* Secundario deshabilitado: mantiene el fondo y el borde pasa a neutro, como en Figma. */
+.boton-ds--secundario[data-disabled] {
+  border-color: var(--color-bordes-neutro-base);
+  background-color: var(--color-fondos-neutro-base);
 }

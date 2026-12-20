@@ -20,10 +20,22 @@ export const Secundario = meta.story({ args: { variante: 'secundario' } });
 
 export const Neutro = meta.story({ args: { variante: 'neutro', children: 'Cancelar' } });
 
-export const ConIcono = meta.story({
-  name: 'Con icono',
-  // El Icono de Lucide que se usa en Figma, antes del texto.
-  args: { icono: <Icono nombre="heart" /> },
+export const ConIconoIzquierdo = meta.story({
+  name: 'Icono izquierdo',
+  // Como en Figma: el Icono «heart» antes del texto.
+  args: { iconoIzquierdo: <Icono nombre="heart" /> },
+});
+
+export const ConIconoDerecho = meta.story({
+  name: 'Icono derecho',
+  // Propiedad «Icono derecho» de Figma: el Icono después del texto.
+  args: { children: 'Continuar', iconoDerecho: <Icono nombre="chevron-right" /> },
+  play: async ({ canvas, canvasElement }) => {
+    const boton = canvas.getByRole('button', { name: 'Continuar' });
+    // El icono va después del texto y no cambia el nombre accesible.
+    await expect(boton.lastElementChild).toHaveClass('boton-ds__icono--derecho');
+    await expectDecorativos(canvasElement);
+  },
 });
 
 /* ---------- Estados de Figma ---------- */
@@ -43,6 +55,7 @@ export const Foco = meta.story({
   play: async ({ canvas, userEvent }) => {
     const boton = canvas.getByRole('button', { name: 'Enviar solicitud' });
     await userEvent.tab();
+    await expect(boton).toHaveFocus();
     await expect(boton).toHaveAttribute('data-focus-visible');
     // WCAG 2.4.7: el anillo se ve, con el ancho y la separación de los tokens.
     await expectAnilloDeFoco(boton);
@@ -100,11 +113,11 @@ export const LectorFoco = meta.story({
 
 export const LectorConIcono = meta.story({
   name: 'Lector: con icono',
-  args: { children: 'Conocerle', icono: <Icono nombre="heart" /> },
+  args: { children: 'Enviar solicitud', iconoIzquierdo: <Icono nombre="heart" />, iconoDerecho: <Icono nombre="chevron-right" /> },
   play: async ({ canvasElement, userEvent }) => {
     const lector = await iniciarLector();
     await lector.paso('Tab', () => userEvent.tab());
-    await lector.expectAnuncio('button, Conocerle');
+    await lector.expectAnuncio('button, Enviar solicitud');
     // Lo decorativo no se oye: ni como imagen en el lector ni fuera de un aria-hidden.
     await lector.expectSinAnuncio('img');
     await expectDecorativos(canvasElement);

@@ -129,8 +129,9 @@ Publica GitHub Actions (`.github/workflows/publicar.yml`) al publicar una Releas
 ## Estado
 
 - [x] Fundamentos: color, tipografía, espacio y forma.
-- [ ] Componentes: 16 diseñados en Figma, pendientes de pasar a código.
-- [ ] Pantallas: Galería, Detalle, Formulario en 3 pasos y Confirmación.
+- [x] Componentes: las 16 están en código y en Storybook: Botón, Enlace, Campo de texto, Selector, Opción (GrupoRadio / Radio y Casilla), Interruptor, Etiqueta, Estado de adopción, Aviso, Tarjeta de ejemplar, Navegación (Paginación, Migas, Indicador de pasos), Galería de fotos (GaleriaFotos / Miniatura) e Icono.
+
+Marca, Cabecera, Pie y Ajolote viven solo en Figma: no se pasan a código.
 
 ## Licencia
 

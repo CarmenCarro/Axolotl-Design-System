@@ -76,8 +76,8 @@ const CASOS = {
     cambios: {
       'Boton.tsx': ['<span className="boton-ds__icono" aria-hidden="true">', '<span className="boton-ds__icono">'],
       'Boton.stories.tsx': [
-        "args: { children: 'Conocerle', icono: <Icono nombre=\"heart\" /> },",
-        "args: { children: 'Conocerle', icono: <svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" /></svg> },",
+        "args: { children: 'Enviar solicitud', iconoIzquierdo: <Icono nombre=\"heart\" />, iconoDerecho: <Icono nombre=\"chevron-right\" /> },",
+        "args: { children: 'Enviar solicitud', iconoIzquierdo: <svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" /></svg>, iconoDerecho: <Icono nombre=\"chevron-right\" /> },",
       ],
     },
     play: ['lector-con-icono'],
@@ -87,7 +87,7 @@ const CASOS = {
     // Hay que quitar también el padding vertical: con él, el botón ya pasa de 44 px sin min-block-size.
     cambios: {
       'Boton.css': [
-        'min-block-size: var(--objetivo-minimo);\n  /* 48 px: el borde de 2 px va dentro del relleno de espacio/3, como en Figma. */\n  padding-block: calc(var(--espacio-3) - var(--borde-ancho-fuerte));',
+        'min-block-size: var(--objetivo-minimo);\n  /* 48 px de alto: el borde de 2 px va dentro del relleno (espacio/3 arriba y abajo, espacio/5 a los lados), como en Figma. */\n  padding-block: calc(var(--espacio-3) - var(--borde-ancho-fuerte));',
         'min-block-size: var(--espacio-6);\n  padding-block: 0;',
       ],
     },
