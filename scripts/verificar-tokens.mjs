@@ -11,7 +11,7 @@
 // Cuando el valor coincide con un token, el mensaje lo sugiere.
 //
 // Uso: node scripts/verificar-tokens.mjs [archivos o carpetas]…
-// Sin argumentos revisa src, .storybook y .agents. Sale con 1 si algo falla.
+// Sin argumentos revisa src, .storybook y .claude/skills. Sale con 1 si algo falla.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,7 @@ import stylelint from 'stylelint';
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
 const CONFIG_STYLELINT = path.join(RAIZ, '.stylelintrc.json');
-const POR_DEFECTO = ['src', '.storybook', '.agents'].map((d) => path.join(RAIZ, d));
+const POR_DEFECTO = ['src', '.storybook', '.claude/skills'].map((d) => path.join(RAIZ, d));
 const EXT_CSS = new Set(['.css']);
 const EXT_CODIGO = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.mdx']);
 const UNIDADES = 'px|rem|em|pt|pc|cm|mm|in|q|ch|ex|cap|ic|lh|rlh';

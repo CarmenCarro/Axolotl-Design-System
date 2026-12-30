@@ -47,9 +47,17 @@ export const LectorDecorativo = meta.story({
 
 /* ---------- Revisión visual: los 26 iconos de la variante «Nombre», en claro y en oscuro ---------- */
 
+// Ocho iconos por fila como mucho; en pantallas estrechas, los que quepan.
 function Rejilla() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, max-content)', gap: 'var(--espacio-5)' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 'var(--espacio-5)',
+        maxInlineSize: 'calc(var(--icono-tamano-base) * 8 + var(--espacio-5) * 7)',
+      }}
+    >
       {NOMBRES_ICONO.map((nombre) => (
         <Icono key={nombre} nombre={nombre} />
       ))}

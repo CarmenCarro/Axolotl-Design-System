@@ -28,6 +28,23 @@ export const SegundoPaso = meta.story({
 
 export const UltimoPaso = meta.story({ name: 'Último paso', args: { actual: 3 } });
 
+/* ---------- Pantalla estrecha: 320 px, lo mismo que 1280 px con zoom al 400 % (WCAG 1.4.10) ---------- */
+
+export const Movil = meta.story({
+  name: 'Móvil',
+  globals: { viewport: { value: 'mobile1' } },
+  play: async ({ canvas }) => {
+    await expect(window.innerWidth, 'La historia no se está viendo a 320 px').toBe(320);
+    await expect(document.documentElement.scrollWidth, 'La página se desplaza en horizontal').toBeLessThanOrEqual(window.innerWidth);
+    // Uno debajo de otro, y ninguno se sale de la pantalla.
+    const pasos = canvas.getAllByRole('listitem').map((paso) => paso.getBoundingClientRect());
+    for (const [i, paso] of pasos.entries()) {
+      await expect(paso.right).toBeLessThanOrEqual(window.innerWidth);
+      if (i > 0) await expect(paso.top).toBeGreaterThanOrEqual(pasos[i - 1].bottom);
+    }
+  },
+});
+
 /* ---------- Lector de pantalla: una comprobación por fila `lector` del contrato ---------- */
 
 export const LectorLectura = meta.story({

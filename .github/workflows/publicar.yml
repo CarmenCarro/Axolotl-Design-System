@@ -18,7 +18,14 @@ permissions:
   id-token: write
 
 jobs:
+  # Las mismas pruebas que en cada pull request: si algo falla, no se publica.
+  pruebas:
+    uses: ./.github/workflows/pruebas.yml
+    permissions:
+      contents: read
+
   publicar:
+    needs: pruebas
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,11 +47,6 @@ jobs:
             echo "La Release es ${{ github.event.release.tag_name }} y package.json dice $version"
             exit 1
           fi
-
-      - run: npm run lint
-      - run: npm run lint:tokens
-      - run: npm run a11y:contratos
-      - run: npm run test:reglas
 
       # prepack compila dist/ y genera docs/ y skills/ con esta versión.
       - run: npm publish --provenance --access public

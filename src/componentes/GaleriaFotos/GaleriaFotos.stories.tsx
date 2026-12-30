@@ -21,8 +21,12 @@ const meta = preview.meta({
   // Cualquier violación de axe hace fallar el test, en claro y en oscuro.
   parameters: { a11y: { test: 'error' } },
   args: { nombre: 'Cejitas', fotos: FOTOS, onSelectionChange: fn() },
-  // Del ancho del maestro.
-  decorators: [(Story) => <div style={{ maxInlineSize: 'calc(var(--ancho-tarjeta) * 1.5)' }}>{Story()}</div>],
+  // Del ancho del maestro, menos en las matrices, que ponen varias galerías (parámetro `anchoCompleto`).
+  decorators: [
+    (Story, { parameters }) => (
+      <div style={{ maxInlineSize: parameters.anchoCompleto ? 'none' : 'calc(var(--ancho-tarjeta) * 1.5)' }}>{Story()}</div>
+    ),
+  ],
 });
 
 const miniatura = (canvas: { getByRole: (r: string, o: object) => HTMLElement }, n: number) =>
@@ -165,7 +169,15 @@ export const LectorVacio = meta.story({
 
 function Matriz() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', alignItems: 'start', gap: 'var(--espacio-6)' }}>
+    <div
+      style={{
+        display: 'grid',
+        // Dos columnas del ancho del maestro si caben; en pantallas estrechas, una debajo de otra.
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, var(--ancho-tarjeta)), calc(var(--ancho-tarjeta) * 1.5)))',
+        alignItems: 'start',
+        gap: 'var(--espacio-6)',
+      }}
+    >
       <GaleriaFotos nombre="Cejitas" fotos={FOTOS} />
       <GaleriaFotos nombre="Cejitas" fotos={[]} />
     </div>
@@ -174,7 +186,7 @@ function Matriz() {
 
 export const MatrizVariantes = meta.story({
   name: 'Matriz',
-  decorators: [(Story) => <div style={{ maxInlineSize: 'none' }}>{Story()}</div>],
+  parameters: { anchoCompleto: true },
   render: () => <Matriz />,
   // WCAG 2.5.8: las miniaturas miden al menos --objetivo-minimo.
   play: async ({ canvas }) => {
@@ -188,6 +200,6 @@ export const ModoOscuro = meta.story({
   // Fuera del menú lateral: el modo se cambia en la barra superior. Sigue en la página
   // de documentación y en los tests, que pasan axe en oscuro.
   tags: ['!dev'],
-  decorators: [(Story) => <div style={{ maxInlineSize: 'none' }}>{Story()}</div>],
+  parameters: { anchoCompleto: true },
   render: () => <Matriz />,
 });

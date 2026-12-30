@@ -116,3 +116,10 @@
   background-color: var(--color-fondos-acento-primario);
   color: var(--color-texto-neutra-acento);
 }
+
+/* Foco de teclado: anillo por dentro de la opción, para que la lista no lo recorte. Se ve en todas,
+   también en la elegida: el fondo solo no llega a 3:1 (WCAG 1.4.11 y 2.4.7). */
+.selector-ds__opcion[data-focus-visible] {
+  outline: var(--foco-ancho) solid var(--color-bordes-foco);
+  outline-offset: calc(-1 * var(--foco-ancho));
+}

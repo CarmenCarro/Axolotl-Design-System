@@ -119,19 +119,21 @@ export const LectorDeshabilitado = meta.story({
 
 /* ---------- Revisión visual: la Matriz de la Ficha, en claro y en oscuro ---------- */
 
+// Cada fila se parte por su cuenta: en pantallas estrechas, sus estados siguen juntos, uno debajo de otro.
 function Matriz() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', columnGap: 'var(--espacio-7)', rowGap: 'var(--espacio-4)' }}>
-      <Interruptor>Modo oscuro</Interruptor>
-      <Interruptor icono="moon">Modo oscuro</Interruptor>
-      <Interruptor isDisabled>Modo oscuro</Interruptor>
-      <Interruptor defaultSelected>Modo oscuro</Interruptor>
-      <Interruptor defaultSelected icono="moon">
-        Modo oscuro
-      </Interruptor>
-      <Interruptor defaultSelected isDisabled>
-        Modo oscuro
-      </Interruptor>
+    <div style={{ display: 'grid', gap: 'var(--espacio-4)' }}>
+      {[false, true].map((encendido) => (
+        <div key={String(encendido)} style={{ display: 'flex', flexWrap: 'wrap', columnGap: 'var(--espacio-7)', rowGap: 'var(--espacio-4)' }}>
+          <Interruptor defaultSelected={encendido}>Modo oscuro</Interruptor>
+          <Interruptor defaultSelected={encendido} icono="moon">
+            Modo oscuro
+          </Interruptor>
+          <Interruptor defaultSelected={encendido} isDisabled>
+            Modo oscuro
+          </Interruptor>
+        </div>
+      ))}
     </div>
   );
 }

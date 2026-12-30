@@ -1,6 +1,6 @@
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { expectAnilloDeFoco, expectDecorativos, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
+import { expectAnilloDeFoco, expectAnilloInterior, expectDecorativos, expectObjetivoMinimo } from '../_pruebas/accesibilidad';
 import { iniciarLector } from '../_pruebas/lector';
 import { ListBox, ListBoxItem } from 'react-aria-components';
 import { Boton } from '../Boton';
@@ -103,15 +103,20 @@ export const TecladoAbrir = meta.story({
 
 export const TecladoFlechas = meta.story({
   name: 'Teclado: flechas',
-  // Flecha abajo o Flecha arriba: recorre las opciones.
+  // Flecha abajo o Flecha arriba: recorre las opciones. El foco se ve en todas, también en la elegida (WCAG 2.4.7).
   play: async ({ canvas, userEvent }) => {
     canvas.getByRole('button', { name: /Tamaño/ }).focus();
     await userEvent.keyboard('{Enter}');
     await lista();
+    await waitFor(() => expect(opcion('Todos')).toHaveFocus());
+    await expectAnilloInterior(opcion('Todos'));
     await userEvent.keyboard('{ArrowDown}');
     await waitFor(() => expect(opcion('Chico')).toHaveFocus());
+    await expectAnilloInterior(opcion('Chico'));
+    await expect(getComputedStyle(opcion('Todos')).outlineStyle, 'La opción sin foco conserva el anillo').toBe('none');
     await userEvent.keyboard('{ArrowUp}');
     await waitFor(() => expect(opcion('Todos')).toHaveFocus());
+    await expectAnilloInterior(opcion('Todos'));
   },
 });
 
@@ -280,7 +285,15 @@ function SelectorAbierto() {
 
 function Matriz() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', alignItems: 'start', gap: 'var(--espacio-5)' }}>
+    <div
+      style={{
+        display: 'grid',
+        // Cuatro columnas si caben; en pantallas estrechas, uno debajo de otro.
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, calc(var(--espacio-8) * 3)), 1fr))',
+        alignItems: 'start',
+        gap: 'var(--espacio-5)',
+      }}
+    >
       <Selector etiqueta="Tamaño" opciones={TAMANOS} defaultValue="Todos" />
       <Selector etiqueta="Alcaldía" opciones={ALCALDIAS} error="Elige una alcaldía." />
       <Selector etiqueta="Tamaño" opciones={TAMANOS} defaultValue="Todos" isDisabled />
@@ -295,6 +308,19 @@ export const MatrizVariantes = meta.story({
   // WCAG 2.5.8: todos los botones miden al menos --objetivo-minimo.
   play: async ({ canvas }) => {
     await expectObjetivoMinimo(canvas.getAllByRole('button'));
+  },
+});
+
+export const FocoOpcionOscuro = meta.story({
+  name: 'Foco en la opción elegida, en oscuro',
+  globals: { theme: 'oscuro' },
+  tags: ['!dev'],
+  play: async ({ canvas, userEvent }) => {
+    canvas.getByRole('button', { name: /Tamaño/ }).focus();
+    await userEvent.keyboard('{Enter}');
+    await lista();
+    await waitFor(() => expect(opcion('Todos')).toHaveFocus());
+    await expectAnilloInterior(opcion('Todos'));
   },
 });
 

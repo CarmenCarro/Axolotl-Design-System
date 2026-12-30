@@ -1,0 +1,41 @@
+# Pasa todas las pruebas en cada pull request, en main y antes de publicar en npm (lo llama publicar.yml).
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Los tests de Storybook se pasan en un Chromium de verdad.
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm run lint
+      - run: npm run lint:tokens
+      - run: npm run a11y:contratos
+      - run: npm run build
+
+      # Historias: teclado, foco, lector de pantalla y axe.
+      - run: npm test
+
+      # Pruebas de las propias reglas.
+      - run: npm run test:reglas
+      - run: npm run test:puerta
+      - run: npm run test:auditor

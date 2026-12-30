@@ -163,7 +163,15 @@ export const LectorOpcional = meta.story({
 function Matriz() {
   const comun = { etiqueta: 'Nombre', ayuda: 'Como aparece en tu identificación.', defaultValue: 'Francisco' };
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--espacio-5)' }}>
+    <div
+      style={{
+        display: 'grid',
+        // Tres columnas como mucho; en pantallas estrechas, uno debajo de otro.
+        gridTemplateColumns:
+          'repeat(auto-fit, minmax(min(100%, max(calc(var(--espacio-8) * 3), calc((100% - var(--espacio-5) * 2) / 3))), 1fr))',
+        gap: 'var(--espacio-5)',
+      }}
+    >
       <CampoTexto {...comun} />
       <CampoTexto {...comun} error="Escribe tu nombre." />
       <CampoTexto {...comun} etiqueta="Buscar por nombre" ayuda={undefined} defaultValue="" icono />

@@ -8,7 +8,7 @@ export const ficha = {
   descripcion: 'Elige una opción de una lista. Se usa en los filtros de la galería y en la alcaldía del formulario.',
   figma: 'https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1428',
   variantes: {
-    resumen: 'Cinco estados, incluido Abierto con la lista de opciones. Propiedades: Etiqueta, Valor, Mensaje de error.',
+    resumen: 'Seis estados, incluidos Abierto, con la lista de opciones, y Abierto con foco. Propiedades: Etiqueta, Valor, Mensaje de error.',
     lista: [
       { nombre: 'Normal', historia: 'Normal' },
       { nombre: 'Foco', historia: 'Foco' },
@@ -18,6 +18,11 @@ export const ficha = {
         nombre: 'Abierto',
         explicacion:
           'La opción activa lleva fondo Neutro/Medio; la elegida, fondo de acento, negrita y una marca.',
+      },
+      {
+        nombre: 'Abierto con foco',
+        explicacion:
+          'Con teclado, la opción con foco lleva además un anillo de 3 px (Bordes/Foco) por dentro, también la elegida.',
       },
     ],
   },

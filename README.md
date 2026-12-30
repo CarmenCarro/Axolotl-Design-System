@@ -122,7 +122,7 @@ Publica GitHub Actions (`.github/workflows/publicar.yml`) al publicar una Releas
 
 1. Sube la versión en `package.json` (`npm version minor --no-git-tag-version`, o `patch` / `major`) en un PR y haz el merge.
 2. En GitHub, crea una Release con la etiqueta `v` + la versión (por ejemplo `v0.2.0`) sobre `main` y publícala.
-3. El flujo comprueba que la etiqueta coincide con `package.json`, pasa lint, tokens, contratos y reglas, y publica. `prepack` compila `dist/` y genera `docs/` y `skills/` con la versión nueva, así que la documentación siempre coincide con el código publicado.
+3. El flujo pasa todas las pruebas (`.github/workflows/pruebas.yml`, las mismas de cada pull request), comprueba que la etiqueta coincide con `package.json` y publica. `prepack` compila `dist/` y genera `docs/` y `skills/` con la versión nueva, así que la documentación siempre coincide con el código publicado.
 
 `docs/` y `skills/` no se guardan en git.
 

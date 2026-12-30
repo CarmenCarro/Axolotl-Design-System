@@ -25,7 +25,6 @@
     {
       "files": [
         "src/componentes/**/*.css",
-        ".agents/skills/crear-componente-storybook/plantillas/**/*.css",
         ".claude/skills/crear-componente-storybook/plantillas/**/*.css"
       ],
       "rules": {

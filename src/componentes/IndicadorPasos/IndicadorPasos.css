@@ -14,6 +14,7 @@
 
 .indicador-pasos-ds__lista {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--espacio-4);
   margin: 0;
@@ -30,7 +31,7 @@
 }
 
 .indicador-pasos-ds__paso:last-child {
-  flex: none;
+  flex: 0 1 auto;
 }
 
 /* Marca: círculo de 32 px. */
@@ -42,10 +43,6 @@
   inline-size: var(--espacio-6);
   block-size: var(--espacio-6);
   border-radius: var(--radio-completo);
-}
-
-.indicador-pasos-ds__texto {
-  white-space: nowrap;
 }
 
 /* «, completado»: solo para lectores de pantalla. */
@@ -94,4 +91,31 @@
 
 .indicador-pasos-ds__paso--pendiente .indicador-pasos-ds__texto {
   color: var(--color-texto-neutra-secundaria);
+}
+
+/* Pantallas estrechas y zoom al 400 % (WCAG 1.4.10): los pasos van uno debajo de otro y la línea baja
+   de una marca a la siguiente. Las media queries no admiten var(): 32rem es el doble de ancho/tarjeta. */
+/* stylelint-disable-next-line unit-disallowed-list -- una media query no puede leer un token */
+@media (width < 32rem) {
+  .indicador-pasos-ds__lista {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--espacio-1);
+  }
+
+  .indicador-pasos-ds__paso,
+  .indicador-pasos-ds__paso:last-child {
+    display: grid;
+    flex: none;
+    grid-template-columns: auto 1fr;
+    gap: var(--espacio-1) var(--espacio-2);
+  }
+
+  .indicador-pasos-ds__linea {
+    justify-self: center;
+    inline-size: var(--borde-ancho-fuerte);
+    block-size: var(--espacio-4);
+    margin-inline-start: 0;
+  }
 }
