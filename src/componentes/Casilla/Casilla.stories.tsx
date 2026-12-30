@@ -115,15 +115,18 @@ export const LectorDeshabilitado = meta.story({
 
 /* ---------- Revisión visual: la Matriz de la Ficha, en claro y en oscuro ---------- */
 
+// Cada fila se parte por su cuenta: en pantallas estrechas, sus estados siguen juntos, uno debajo de otro.
 function Matriz() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', columnGap: 'var(--espacio-7)' }}>
-      <Casilla>{TEXTO}</Casilla>
-      <Casilla isDisabled>{TEXTO}</Casilla>
-      <Casilla defaultSelected>{TEXTO}</Casilla>
-      <Casilla defaultSelected isDisabled>
-        {TEXTO}
-      </Casilla>
+    <div style={{ display: 'grid' }}>
+      {[false, true].map((marcada) => (
+        <div key={String(marcada)} style={{ display: 'flex', flexWrap: 'wrap', columnGap: 'var(--espacio-7)' }}>
+          <Casilla defaultSelected={marcada}>{TEXTO}</Casilla>
+          <Casilla defaultSelected={marcada} isDisabled>
+            {TEXTO}
+          </Casilla>
+        </div>
+      ))}
     </div>
   );
 }

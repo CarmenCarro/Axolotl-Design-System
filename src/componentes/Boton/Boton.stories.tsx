@@ -166,12 +166,17 @@ function EstadoBoton({ variante, estado }: { variante: (typeof VARIANTES)[number
   );
 }
 
+// Cada fila se parte por su cuenta: en pantallas estrechas, sus estados siguen juntos, uno debajo de otro.
 function Matriz() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, max-content)', gap: 'var(--espacio-4)' }}>
-      {VARIANTES.map((variante) =>
-        ESTADOS.map((estado) => <EstadoBoton key={`${variante}-${estado}`} variante={variante} estado={estado} />),
-      )}
+    <div style={{ display: 'grid', gap: 'var(--espacio-4)' }}>
+      {VARIANTES.map((variante) => (
+        <div key={variante} style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--espacio-4)' }}>
+          {ESTADOS.map((estado) => (
+            <EstadoBoton key={estado} variante={variante} estado={estado} />
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

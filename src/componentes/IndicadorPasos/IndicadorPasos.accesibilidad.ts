@@ -22,11 +22,11 @@ export const accesibilidad = {
     { momento: 'Lee el primer paso: oye que está completado.', anuncio: ', completado', historia: 'LectorLectura' },
     { momento: 'Lee el paso actual: oye que es el paso en curso.', anuncio: 'listitem, level 1, current step, position 2, set size 3', historia: 'LectorLectura' },
   ],
-  wcag: ['1.1.1', '1.3.1', '1.4.1', '1.4.3', '1.4.11', '4.1.2'],
+  wcag: ['1.1.1', '1.3.1', '1.4.1', '1.4.3', '1.4.10', '1.4.11', '4.1.2'],
   desviaciones: [],
   pruebasManuales: [
     'VoiceOver + Safari: «Pasos de la solicitud, lista, 3 elementos»; «Tus datos, completado»; «Tu hogar, paso actual».',
     'NVDA + Firefox: «Pasos de la solicitud, lista con 3 elementos»; en el actual, «paso actual».',
-    'Zoom al 200 %: los pasos no se cortan; si no caben, pasan a otra línea.',
+    'Zoom al 400 %: los pasos no se cortan; van uno debajo de otro y la página no se desplaza en horizontal.',
   ],
 } satisfies ContratoAccesibilidad;

@@ -403,7 +403,8 @@ const SECCIONES = [
   {
     titulo: 'Componentes',
     texto: '16 componentes con ficha de uso, accesibilidad y código.',
-    estado: 'En Figma · aún sin código',
+    estado: 'En Storybook',
+    enlace: '/?path=/docs/componentes-aviso--especificación',
   },
   {
     titulo: 'Pantallas',

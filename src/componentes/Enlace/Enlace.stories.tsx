@@ -124,11 +124,12 @@ export const LectorExterno = meta.story({
 
 const TONOS = ['por-defecto', 'sobre-marca'] as const;
 
+// Cada fila se parte por su cuenta: en pantallas estrechas, sus estados siguen juntos, uno debajo de otro.
 function Matriz() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', gap: 'var(--espacio-4)' }}>
+    <div style={{ display: 'grid', gap: 'var(--espacio-4)' }}>
       {TONOS.map((tono) => (
-        <div key={tono} style={{ display: 'contents' }}>
+        <div key={tono} style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--espacio-4)' }}>
           <Enlace tono={tono} href="#portal-de-transparencia">
             Lee qué debes tener listo antes de adoptar
           </Enlace>

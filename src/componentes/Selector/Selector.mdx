@@ -32,6 +32,24 @@ export const SelectorAbierto = () => (
   </div>
 );
 
+{/* Estado Abierto con foco: un dibujo fijo, porque el foco real no se puede dejar puesto en la página. Oculto a los
+    lectores: el comportamiento de verdad está en la historia «Teclado: flechas». */}
+export const SelectorAbiertoConFoco = () => (
+  <div aria-hidden="true" className="selector-ds__lista" style={{ inlineSize: 'calc(var(--espacio-8) * 4)' }}>
+    {TAMANOS.map((opcion, i) => (
+      <div
+        key={opcion}
+        className="selector-ds__opcion"
+        data-selected={i === 0 ? true : undefined}
+        data-focus-visible={i === 0 ? true : undefined}
+      >
+        <span className={i === 0 ? 'cuerpo-fuerte' : 'cuerpo-base'}>{opcion}</span>
+        {i === 0 && <Icono nombre="check" />}
+      </div>
+    ))}
+  </div>
+);
+
 <CabeceraFicha nombre={ficha.nombre} descripcion={ficha.descripcion} estado={ficha.estado} figma={ficha.figma} />
 
 ## Variantes
@@ -39,7 +57,7 @@ export const SelectorAbierto = () => (
 <Variantes
   variantes={ficha.variantes}
   historias={SelectorStories}
-  ejemplos={{ Abierto: <SelectorAbierto /> }}
+  ejemplos={{ Abierto: <SelectorAbierto />, 'Abierto con foco': <SelectorAbiertoConFoco /> }}
 />
 
 ### Matriz en claro y en oscuro

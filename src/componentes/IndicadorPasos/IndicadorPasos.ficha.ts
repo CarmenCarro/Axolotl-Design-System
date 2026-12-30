@@ -10,11 +10,16 @@ export const ficha = {
     'Muestra en qué paso del formulario dividido en tres pasos está la persona. Es una de las tres piezas de Navegación, con Paginación y Migas de pan.',
   figma: 'https://www.figma.com/design/4QaEIA6i3n4n0jaZVGMTNM/Axolotl-Design-System?node-id=208-1433',
   variantes: {
-    resumen: 'Completado, Actual y Pendiente se distinguen por icono, número, grosor de borde y peso del texto, no solo por color.',
+    resumen: 'Completado, Actual y Pendiente se distinguen por icono, número, grosor de borde y peso del texto, no solo por color. En pantallas de menos de 512 px, los pasos van uno debajo de otro.',
     lista: [
       { nombre: 'Primer paso', historia: 'PrimerPaso' },
       { nombre: 'Segundo paso', historia: 'SegundoPaso' },
       { nombre: 'Último paso', historia: 'UltimoPaso' },
+      {
+        nombre: 'Vertical',
+        explicacion:
+          'La disposición de las pantallas de menos de 512 px y del zoom al 400 %. Cambia sola con el ancho de la pantalla: no es una prop. Se ve en la historia «Móvil».',
+      },
     ],
   },
   anatomia: [

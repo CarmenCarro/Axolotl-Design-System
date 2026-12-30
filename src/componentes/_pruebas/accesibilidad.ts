@@ -41,6 +41,30 @@ export async function expectAnilloDeFoco(elemento: Element, conFoco: Element = e
   );
 }
 
+/** Luminancia relativa (WCAG) de un color calculado opaco: «rgb(r, g, b)». */
+function luminancia(color: string): number {
+  const canales = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(color)?.slice(1).map(Number);
+  if (!canales) throw new Error(`No es un color opaco: ${color}`);
+  const [r, g, b] = canales.map((c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/**
+ * WCAG 2.4.7 y 1.4.11, para los elementos pegados unos a otros dentro de una lista, como las opciones
+ * del Selector: ahí no cabe el anillo separado de `expectAnilloDeFoco` y se pinta por dentro.
+ * Comprueba que mide al menos --foco-ancho, que no se sale del elemento y que llega a 3:1 sobre su fondo.
+ */
+export async function expectAnilloInterior(elemento: Element) {
+  await expect(elemento).toHaveFocus();
+  const estilo = getComputedStyle(elemento);
+  await expect(estilo.outlineStyle, 'El foco no tiene anillo (outline)').not.toBe('none');
+  const ancho = Number.parseFloat(estilo.outlineWidth);
+  await expect(ancho, 'El anillo de foco es más fino que --foco-ancho').toBeGreaterThanOrEqual(tokenEnPx('--foco-ancho'));
+  await expect(Number.parseFloat(estilo.outlineOffset), 'El anillo de foco se sale del elemento').toBeLessThanOrEqual(-ancho);
+  const [claro, oscuro] = [luminancia(estilo.outlineColor), luminancia(estilo.backgroundColor)].sort((a, b) => b - a);
+  await expect((claro + 0.05) / (oscuro + 0.05), 'El anillo de foco no llega a 3:1 sobre el fondo').toBeGreaterThanOrEqual(3);
+}
+
 /** WCAG 2.5.8 y regla de Axolotl: todo lo que se pulsa mide al menos --objetivo-minimo de alto. */
 export async function expectObjetivoMinimo(elementos: Element | Element[]) {
   const minimo = tokenEnPx('--objetivo-minimo');
